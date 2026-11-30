@@ -1,23 +1,23 @@
 {
- "updated": "2026-11-29T13:16:24+00:00",
+ "updated": "2026-11-30T15:16:14+00:00",
  "source": "GA4 Data API, Cloudflare GraphQL, Search Console API",
  "window": {
   "from": "2026-07-22",
-  "to": "2026-11-29"
+  "to": "2026-11-30"
  },
  "readers": {
-  "s30": 196,
-  "s60": 108,
-  "s120": 87,
-  "s240": 75,
+  "s30": 197,
+  "s60": 109,
+  "s120": 88,
+  "s240": 76,
   "bottom": 62
  },
  "raw": {
-  "ga_users": 890,
-  "sessions": 963,
-  "pageviews": 1705,
+  "ga_users": 892,
+  "sessions": 965,
+  "pageviews": 1717,
   "engagement_rate": 41,
-  "avg_engaged_seconds": 28,
+  "avg_engaged_seconds": 29,
   "excluded_datacentre": 182,
   "excluded_cities": [
    "Ashburn",
@@ -28,7 +28,7 @@
   "excluded_is_floor": true
  },
  "arrival": {
-  "direct": 616,
+  "direct": 618,
   "social": 247,
   "search": 34,
   "referral": 2,
@@ -37,75 +37,75 @@
  },
  "machines": {
   "window_days": 7,
-  "ai_fetches": 648,
-  "user_prompted": 102,
+  "ai_fetches": 516,
+  "user_prompted": 92,
   "agents": [
    [
     "Applebot",
-    117
+    85
    ],
    [
     "Amazonbot",
-    93
-   ],
-   [
-    "OAI-SearchBot",
-    88
+    84
    ],
    [
     "ChatGPT-User",
-    87
+    81
    ],
    [
-    "ClaudeBot",
-    73
+    "OAI-SearchBot",
+    76
    ],
    [
     "GPTBot",
-    72
+    66
    ],
    [
-    "Bytespider",
+    "ClaudeBot",
     39
    ],
    [
-    "CCBot",
-    25
+    "Bytespider",
+    28
    ],
    [
-    "Meta-ExternalAgent",
-    22
+    "CCBot",
+    19
    ],
    [
     "PerplexityBot",
-    17
+    14
+   ],
+   [
+    "Meta-ExternalAgent",
+    13
    ],
    [
     "Claude-User",
-    15
+    11
    ]
   ],
-  "search_crawlers": 1381,
-  "all_bot_requests": 29978,
-  "human_visits": 23,
+  "search_crawlers": 1318,
+  "all_bot_requests": 28719,
+  "human_visits": 18,
   "google_clicks": 17,
-  "google_impressions": 1460,
+  "google_impressions": 1479,
   "google_position": 10.2,
   "pages_indexed": 20,
-  "all_requests": 29978,
-  "cached_requests": 1620,
-  "unique_ips": 2908,
+  "all_requests": 28719,
+  "cached_requests": 1376,
+  "unique_ips": 2881,
   "agent_days": 7,
   "pages_with_impressions": 37,
-  "gsc_through": "2026-11-26"
+  "gsc_through": "2026-11-27"
  },
  "actions": {
   "cta": {
-   "initiative": 32,
+   "initiative": 34,
    "roundtable": 13,
    "article_open": 12,
    "book_call": 9,
-   "season_open": 7,
+   "season_open": 8,
    "download_pdf": 6,
    "newsletter": 5,
    "respond": 4,
@@ -113,9 +113,9 @@
    "partner": 2,
    "linkedin": 1
   },
-  "cta_total": 113,
-  "cta_people": 33,
-  "cta_labelled": 94,
+  "cta_total": 116,
+  "cta_people": 34,
+  "cta_labelled": 97,
   "downloads": 11,
   "film_plays": 17,
   "shares": 11,
@@ -133,11 +133,11 @@
  },
  "pages": {
   "home": 1191,
-  "initiative": 262,
+  "initiative": 266,
+  "season": 119,
   "about": 117,
-  "season": 117,
+  "other": 90,
   "article": 88,
-  "other": 83,
   "media": 72,
   "roundtable": 35,
   "campaign": 21,

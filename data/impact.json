@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-01T22:31:29+00:00",
+ "updated": "2026-12-03T03:43:57+00:00",
  "source": "GA4 Data API, Cloudflare GraphQL, Search Console API",
  "window": {
   "from": "2026-07-22",
-  "to": "2026-12-01"
+  "to": "2026-12-03"
  },
  "readers": {
   "s30": 198,
@@ -13,9 +13,9 @@
   "bottom": 62
  },
  "raw": {
-  "ga_users": 894,
-  "sessions": 971,
-  "pageviews": 1732,
+  "ga_users": 895,
+  "sessions": 972,
+  "pageviews": 1733,
   "engagement_rate": 41,
   "avg_engaged_seconds": 29,
   "excluded_datacentre": 182,
@@ -29,40 +29,40 @@
  },
  "arrival": {
   "direct": 620,
-  "social": 247,
+  "social": 248,
   "search": 34,
   "referral": 2,
-  "facebook": 155,
+  "facebook": 156,
   "linkedin": 22
  },
  "machines": {
   "window_days": 7,
-  "ai_fetches": 275,
-  "user_prompted": 11,
+  "ai_fetches": 269,
+  "user_prompted": 13,
   "agents": [
    [
     "Applebot",
-    72
-   ],
-   [
-    "GPTBot",
-    63
-   ],
-   [
-    "OAI-SearchBot",
-    61
+    73
    ],
    [
     "Amazonbot",
-    47
+    61
+   ],
+   [
+    "OAI-SearchBot",
+    59
    ],
    [
     "Bytespider",
-    18
+    33
+   ],
+   [
+    "GPTBot",
+    24
    ],
    [
     "ChatGPT-User",
-    6
+    8
    ],
    [
     "Claude-User",
@@ -70,26 +70,26 @@
    ],
    [
     "PerplexityBot",
-    2
+    4
    ],
    [
     "Meta-ExternalAgent",
-    1
+    2
    ]
   ],
-  "search_crawlers": 1153,
-  "all_bot_requests": 30446,
-  "human_visits": 20,
+  "search_crawlers": 1330,
+  "all_bot_requests": 25577,
+  "human_visits": 9,
   "google_clicks": 17,
-  "google_impressions": 1495,
-  "google_position": 10.4,
+  "google_impressions": 1527,
+  "google_position": 10.5,
   "pages_indexed": 20,
-  "all_requests": 30446,
-  "cached_requests": 1417,
-  "unique_ips": 2829,
+  "all_requests": 25577,
+  "cached_requests": 970,
+  "unique_ips": 2593,
   "agent_days": 7,
-  "pages_with_impressions": 37,
-  "gsc_through": "2026-11-28"
+  "pages_with_impressions": 39,
+  "gsc_through": "2026-11-30"
  },
  "actions": {
   "cta": {

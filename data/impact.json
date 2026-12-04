@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-03T03:43:57+00:00",
+ "updated": "2026-12-04T05:08:52+00:00",
  "source": "GA4 Data API, Cloudflare GraphQL, Search Console API",
  "window": {
   "from": "2026-07-22",
-  "to": "2026-12-03"
+  "to": "2026-12-04"
  },
  "readers": {
   "s30": 198,
@@ -13,9 +13,9 @@
   "bottom": 62
  },
  "raw": {
-  "ga_users": 895,
-  "sessions": 972,
-  "pageviews": 1733,
+  "ga_users": 897,
+  "sessions": 974,
+  "pageviews": 1735,
   "engagement_rate": 41,
   "avg_engaged_seconds": 29,
   "excluded_datacentre": 182,
@@ -28,45 +28,45 @@
   "excluded_is_floor": true
  },
  "arrival": {
-  "direct": 620,
-  "social": 248,
+  "direct": 621,
+  "social": 249,
   "search": 34,
   "referral": 2,
-  "facebook": 156,
+  "facebook": 157,
   "linkedin": 22
  },
  "machines": {
   "window_days": 7,
-  "ai_fetches": 269,
-  "user_prompted": 13,
+  "ai_fetches": 253,
+  "user_prompted": 16,
   "agents": [
    [
-    "Applebot",
-    73
-   ],
-   [
     "Amazonbot",
-    61
+    63
    ],
    [
     "OAI-SearchBot",
-    59
+    61
    ],
    [
     "Bytespider",
-    33
+    46
+   ],
+   [
+    "Applebot",
+    40
    ],
    [
     "GPTBot",
-    24
+    22
    ],
    [
     "ChatGPT-User",
-    8
+    9
    ],
    [
     "Claude-User",
-    5
+    7
    ],
    [
     "PerplexityBot",
@@ -74,22 +74,22 @@
    ],
    [
     "Meta-ExternalAgent",
-    2
+    1
    ]
   ],
-  "search_crawlers": 1330,
-  "all_bot_requests": 25577,
+  "search_crawlers": 1350,
+  "all_bot_requests": 23255,
   "human_visits": 9,
   "google_clicks": 17,
-  "google_impressions": 1527,
-  "google_position": 10.5,
+  "google_impressions": 1544,
+  "google_position": 10.6,
   "pages_indexed": 20,
-  "all_requests": 25577,
-  "cached_requests": 970,
-  "unique_ips": 2593,
+  "all_requests": 23255,
+  "cached_requests": 811,
+  "unique_ips": 2522,
   "agent_days": 7,
-  "pages_with_impressions": 39,
-  "gsc_through": "2026-11-30"
+  "pages_with_impressions": 40,
+  "gsc_through": "2026-12-01"
  },
  "actions": {
   "cta": {
@@ -124,7 +124,7 @@
   }
  },
  "pages": {
-  "home": 1207,
+  "home": 1208,
   "initiative": 266,
   "season": 130,
   "about": 117,

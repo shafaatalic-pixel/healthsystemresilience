@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-04T05:08:52+00:00",
+ "updated": "2026-12-05T13:15:06+00:00",
  "source": "GA4 Data API, Cloudflare GraphQL, Search Console API",
  "window": {
   "from": "2026-07-22",
-  "to": "2026-12-04"
+  "to": "2026-12-05"
  },
  "readers": {
   "s30": 198,
@@ -13,9 +13,9 @@
   "bottom": 62
  },
  "raw": {
-  "ga_users": 897,
-  "sessions": 974,
-  "pageviews": 1735,
+  "ga_users": 903,
+  "sessions": 980,
+  "pageviews": 1741,
   "engagement_rate": 41,
   "avg_engaged_seconds": 29,
   "excluded_datacentre": 182,
@@ -28,7 +28,7 @@
   "excluded_is_floor": true
  },
  "arrival": {
-  "direct": 621,
+  "direct": 627,
   "social": 249,
   "search": 34,
   "referral": 2,
@@ -37,24 +37,28 @@
  },
  "machines": {
   "window_days": 7,
-  "ai_fetches": 253,
-  "user_prompted": 16,
+  "ai_fetches": 290,
+  "user_prompted": 15,
   "agents": [
    [
-    "Amazonbot",
-    63
+    "OAI-SearchBot",
+    65
    ],
    [
-    "OAI-SearchBot",
-    61
+    "Amazonbot",
+    65
    ],
    [
     "Bytespider",
-    46
+    52
+   ],
+   [
+    "ClaudeBot",
+    37
    ],
    [
     "Applebot",
-    40
+    30
    ],
    [
     "GPTBot",
@@ -62,34 +66,34 @@
    ],
    [
     "ChatGPT-User",
-    9
+    8
    ],
    [
     "Claude-User",
     7
    ],
    [
-    "PerplexityBot",
-    4
+    "Meta-ExternalAgent",
+    2
    ],
    [
-    "Meta-ExternalAgent",
-    1
+    "PerplexityBot",
+    2
    ]
   ],
-  "search_crawlers": 1350,
-  "all_bot_requests": 23255,
-  "human_visits": 9,
+  "search_crawlers": 1369,
+  "all_bot_requests": 23289,
+  "human_visits": 14,
   "google_clicks": 17,
-  "google_impressions": 1544,
+  "google_impressions": 1558,
   "google_position": 10.6,
   "pages_indexed": 20,
-  "all_requests": 23255,
-  "cached_requests": 811,
-  "unique_ips": 2522,
+  "all_requests": 23289,
+  "cached_requests": 864,
+  "unique_ips": 2600,
   "agent_days": 7,
-  "pages_with_impressions": 40,
-  "gsc_through": "2026-12-01"
+  "pages_with_impressions": 41,
+  "gsc_through": "2026-12-02"
  },
  "actions": {
   "cta": {
@@ -134,7 +138,7 @@
   "roundtable": 35,
   "campaign": 21,
   "demo": 18,
-  "films": 5
+  "films": 7
  },
  "participation": {
   "form_clicks": 4,

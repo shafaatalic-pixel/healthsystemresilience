@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-05T13:15:06+00:00",
+ "updated": "2026-12-06T13:20:24+00:00",
  "source": "GA4 Data API, Cloudflare GraphQL, Search Console API",
  "window": {
   "from": "2026-07-22",
-  "to": "2026-12-05"
+  "to": "2026-12-06"
  },
  "readers": {
   "s30": 198,
@@ -13,10 +13,10 @@
   "bottom": 62
  },
  "raw": {
-  "ga_users": 903,
-  "sessions": 980,
-  "pageviews": 1741,
-  "engagement_rate": 41,
+  "ga_users": 907,
+  "sessions": 984,
+  "pageviews": 1745,
+  "engagement_rate": 40,
   "avg_engaged_seconds": 29,
   "excluded_datacentre": 182,
   "excluded_cities": [
@@ -28,7 +28,7 @@
   "excluded_is_floor": true
  },
  "arrival": {
-  "direct": 627,
+  "direct": 632,
   "social": 249,
   "search": 34,
   "referral": 2,
@@ -37,16 +37,16 @@
  },
  "machines": {
   "window_days": 7,
-  "ai_fetches": 290,
-  "user_prompted": 15,
+  "ai_fetches": 281,
+  "user_prompted": 13,
   "agents": [
    [
     "OAI-SearchBot",
-    65
+    64
    ],
    [
     "Amazonbot",
-    65
+    59
    ],
    [
     "Bytespider",
@@ -65,12 +65,12 @@
     22
    ],
    [
-    "ChatGPT-User",
-    8
-   ],
-   [
     "Claude-User",
     7
+   ],
+   [
+    "ChatGPT-User",
+    6
    ],
    [
     "Meta-ExternalAgent",
@@ -81,19 +81,19 @@
     2
    ]
   ],
-  "search_crawlers": 1369,
-  "all_bot_requests": 23289,
-  "human_visits": 14,
+  "search_crawlers": 1361,
+  "all_bot_requests": 16634,
+  "human_visits": 18,
   "google_clicks": 17,
-  "google_impressions": 1558,
+  "google_impressions": 1563,
   "google_position": 10.6,
   "pages_indexed": 20,
-  "all_requests": 23289,
-  "cached_requests": 864,
-  "unique_ips": 2600,
+  "all_requests": 16634,
+  "cached_requests": 802,
+  "unique_ips": 2498,
   "agent_days": 7,
   "pages_with_impressions": 41,
-  "gsc_through": "2026-12-02"
+  "gsc_through": "2026-12-03"
  },
  "actions": {
   "cta": {

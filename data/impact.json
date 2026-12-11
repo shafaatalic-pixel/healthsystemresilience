@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-10T19:32:51+00:00",
+ "updated": "2026-12-11T20:46:15+00:00",
  "source": "GA4 Data API, Cloudflare GraphQL, Search Console API",
  "window": {
   "from": "2026-07-22",
-  "to": "2026-12-10"
+  "to": "2026-12-11"
  },
  "readers": {
-  "s30": 199,
-  "s60": 110,
-  "s120": 88,
-  "s240": 76,
+  "s30": 200,
+  "s60": 111,
+  "s120": 89,
+  "s240": 77,
   "bottom": 63
  },
  "raw": {
-  "ga_users": 911,
-  "sessions": 989,
-  "pageviews": 1751,
+  "ga_users": 919,
+  "sessions": 998,
+  "pageviews": 1764,
   "engagement_rate": 41,
-  "avg_engaged_seconds": 29,
-  "excluded_datacentre": 182,
+  "avg_engaged_seconds": 28,
+  "excluded_datacentre": 183,
   "excluded_cities": [
    "Ashburn",
    "Boardman",
@@ -28,72 +28,68 @@
   "excluded_is_floor": true
  },
  "arrival": {
-  "direct": 635,
+  "direct": 641,
   "social": 250,
-  "search": 34,
+  "search": 36,
   "referral": 2,
   "facebook": 158,
   "linkedin": 22
  },
  "machines": {
   "window_days": 7,
-  "ai_fetches": 282,
-  "user_prompted": 10,
+  "ai_fetches": 220,
+  "user_prompted": 7,
   "agents": [
-   [
-    "ClaudeBot",
-    84
-   ],
    [
     "OAI-SearchBot",
     62
    ],
    [
     "Amazonbot",
-    50
+    52
+   ],
+   [
+    "ClaudeBot",
+    47
    ],
    [
     "Meta-ExternalAgent",
-    28
+    27
    ],
    [
     "GPTBot",
     21
    ],
    [
+    "ChatGPT-User",
+    7
+   ],
+   [
     "Applebot",
-    19
+    2
    ],
    [
     "Bytespider",
-    8
-   ],
-   [
-    "ChatGPT-User",
-    8
-   ],
-   [
-    "Claude-User",
     2
    ]
   ],
-  "search_crawlers": 1504,
-  "all_bot_requests": 13976,
-  "human_visits": 16,
+  "search_crawlers": 1520,
+  "all_bot_requests": 14408,
+  "human_visits": 22,
   "google_clicks": 17,
-  "google_impressions": 1626,
+  "google_impressions": 1649,
   "google_position": 11.1,
   "pages_indexed": 20,
-  "all_requests": 13976,
-  "cached_requests": 891,
-  "unique_ips": 2392,
+  "all_requests": 14408,
+  "cached_requests": 1057,
+  "unique_ips": 2293,
   "agent_days": 7,
   "pages_with_impressions": 42,
-  "gsc_through": "2026-12-07"
+  "gsc_through": "2026-12-08"
  },
  "actions": {
   "cta": {
-   "initiative": 34,
+   "initiative": 35,
    "roundtable": 13,
    "article_open": 12,
    "book_call": 9,
@@ -105,9 +101,9 @@
    "partner": 2,
    "linkedin": 1
   },
-  "cta_total": 118,
+  "cta_total": 119,
   "cta_people": 34,
-  "cta_labelled": 99,
+  "cta_labelled": 100,
   "downloads": 11,
   "film_plays": 17,
   "shares": 11,

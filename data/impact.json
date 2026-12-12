@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-11T20:46:15+00:00",
+ "updated": "2026-12-12T19:31:42+00:00",
  "source": "GA4 Data API, Cloudflare GraphQL, Search Console API",
  "window": {
   "from": "2026-07-22",
-  "to": "2026-12-11"
+  "to": "2026-12-12"
  },
  "readers": {
-  "s30": 200,
-  "s60": 111,
-  "s120": 89,
-  "s240": 77,
-  "bottom": 63
+  "s30": 208,
+  "s60": 118,
+  "s120": 94,
+  "s240": 81,
+  "bottom": 66
  },
  "raw": {
-  "ga_users": 919,
-  "sessions": 998,
-  "pageviews": 1764,
+  "ga_users": 944,
+  "sessions": 1026,
+  "pageviews": 1799,
   "engagement_rate": 41,
   "avg_engaged_seconds": 28,
-  "excluded_datacentre": 183,
+  "excluded_datacentre": 186,
   "excluded_cities": [
    "Ashburn",
    "Boardman",
@@ -28,25 +28,25 @@
   "excluded_is_floor": true
  },
  "arrival": {
-  "direct": 641,
-  "social": 250,
-  "search": 36,
+  "direct": 657,
+  "social": 253,
+  "search": 39,
   "referral": 2,
-  "facebook": 158,
+  "facebook": 160,
   "linkedin": 22
  },
  "machines": {
   "window_days": 7,
-  "ai_fetches": 220,
+  "ai_fetches": 244,
   "user_prompted": 7,
   "agents": [
    [
     "OAI-SearchBot",
-    62
+    57
    ],
    [
     "Amazonbot",
-    52
+    51
    ],
    [
     "ClaudeBot",
@@ -54,38 +54,42 @@
    ],
    [
     "Meta-ExternalAgent",
-    27
+    42
    ],
    [
     "GPTBot",
     21
    ],
    [
+    "Applebot",
+    12
+   ],
+   [
     "ChatGPT-User",
     7
    ],
    [
-    "Applebot",
-    2
+    "Bytespider",
+    4
    ],
    [
-    "Bytespider",
-    2
+    "PerplexityBot",
+    3
    ]
   ],
-  "search_crawlers": 1520,
-  "all_bot_requests": 14408,
-  "human_visits": 22,
+  "search_crawlers": 1615,
+  "all_bot_requests": 14253,
+  "human_visits": 45,
   "google_clicks": 17,
-  "google_impressions": 1649,
-  "google_position": 11.1,
+  "google_impressions": 1667,
+  "google_position": 11.2,
   "pages_indexed": 20,
-  "all_requests": 14408,
-  "cached_requests": 1057,
-  "unique_ips": 2293,
+  "all_requests": 14253,
+  "cached_requests": 1092,
+  "unique_ips": 2305,
   "agent_days": 7,
   "pages_with_impressions": 42,
-  "gsc_through": "2026-12-08"
+  "gsc_through": "2026-12-09"
  },
  "actions": {
   "cta": {
@@ -120,14 +124,14 @@
   }
  },
  "pages": {
-  "home": 1217,
-  "initiative": 266,
+  "home": 1228,
+  "initiative": 267,
   "season": 130,
   "about": 117,
   "other": 90,
   "article": 88,
   "media": 72,
-  "roundtable": 35,
+  "roundtable": 43,
   "campaign": 21,
   "demo": 18,
   "films": 7

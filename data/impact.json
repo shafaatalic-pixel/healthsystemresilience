@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-12T19:31:42+00:00",
+ "updated": "2026-12-13T18:59:39+00:00",
  "source": "GA4 Data API, Cloudflare GraphQL, Search Console API",
  "window": {
   "from": "2026-07-22",
-  "to": "2026-12-12"
+  "to": "2026-12-13"
  },
  "readers": {
-  "s30": 208,
+  "s30": 209,
   "s60": 118,
   "s120": 94,
   "s240": 81,
   "bottom": 66
  },
  "raw": {
-  "ga_users": 944,
-  "sessions": 1026,
-  "pageviews": 1799,
+  "ga_users": 948,
+  "sessions": 1029,
+  "pageviews": 1803,
   "engagement_rate": 41,
   "avg_engaged_seconds": 28,
   "excluded_datacentre": 186,
@@ -28,21 +28,25 @@
   "excluded_is_floor": true
  },
  "arrival": {
-  "direct": 657,
-  "social": 253,
+  "direct": 659,
+  "social": 254,
   "search": 39,
   "referral": 2,
-  "facebook": 160,
+  "facebook": 161,
   "linkedin": 22
  },
  "machines": {
   "window_days": 7,
-  "ai_fetches": 244,
-  "user_prompted": 7,
+  "ai_fetches": 278,
+  "user_prompted": 11,
   "agents": [
    [
+    "Meta-ExternalAgent",
+    70
+   ],
+   [
     "OAI-SearchBot",
-    57
+    55
    ],
    [
     "Amazonbot",
@@ -51,10 +55,6 @@
    [
     "ClaudeBot",
     47
-   ],
-   [
-    "Meta-ExternalAgent",
-    42
    ],
    [
     "GPTBot",
@@ -66,30 +66,30 @@
    ],
    [
     "ChatGPT-User",
+    11
+   ],
+   [
+    "PerplexityBot",
     7
    ],
    [
     "Bytespider",
     4
-   ],
-   [
-    "PerplexityBot",
-    3
    ]
   ],
-  "search_crawlers": 1615,
-  "all_bot_requests": 14253,
-  "human_visits": 45,
+  "search_crawlers": 1664,
+  "all_bot_requests": 15730,
+  "human_visits": 43,
   "google_clicks": 17,
-  "google_impressions": 1667,
-  "google_position": 11.2,
+  "google_impressions": 1689,
+  "google_position": 11.4,
   "pages_indexed": 20,
-  "all_requests": 14253,
-  "cached_requests": 1092,
-  "unique_ips": 2305,
+  "all_requests": 15730,
+  "cached_requests": 1100,
+  "unique_ips": 2229,
   "agent_days": 7,
   "pages_with_impressions": 42,
-  "gsc_through": "2026-12-09"
+  "gsc_through": "2026-12-10"
  },
  "actions": {
   "cta": {
@@ -132,8 +132,8 @@
   "article": 88,
   "media": 72,
   "roundtable": 43,
+  "demo": 26,
   "campaign": 21,
-  "demo": 18,
   "films": 7
  },
  "participation": {

@@ -1,5 +1,5 @@
 {
- "note": "Recorded 8 Nov 2026 in ElevenLabs, voice \"Shafaat (own voice)\", model Eleven v4, stability 50%, similarity 75%. Scripts approved by Shafaat on 8 Nov 2026. If a caption changes, re-record its clip and update this file.",
+ "note": "Recorded 8 Nov 2026 in ElevenLabs, voice \"Shafaat (own voice)\", model Eleven v4, stability 50%, similarity 75%. Scripts approved by Shafaat on 8 Nov 2026. If a caption changes, re-record its clip and update this file. Step 3 re-recorded 14 Dec 2026 with the same voice and settings, after the follow-up figure was corrected (corrections log, prevention-adoption-initiative-8); checked by transcription and matched to the other clips' loudness.",
  "page": "/tour.html",
  "steps": [
   {
@@ -14,8 +14,9 @@
   },
   {
    "file": "step-03.mp3",
-   "caption": "But a screening rate leaves out the step I care about most. When a stool test comes back positive, the person still needs a colonoscopy. Studies in U.S. settings report anywhere from 24 to 75% getting one, and NCQA now has a measure for that step.",
-   "spoken": "[with quiet conviction] But a screening rate leaves out the step I care about most. When a stool test comes back positive, the person still needs a colonoscopy. Studies in U.S. settings report anywhere from twenty-four to seventy-five percent getting one, and N-C-Q-A now has a measure for that step."
+   "caption": "But a screening rate leaves out the step I care about most. When a stool test comes back positive, the person still needs a colonoscopy. Across 39 U.S. health systems, only about half had one within 180 days, and NCQA now has a measure for that step.",
+   "spoken": "[with quiet conviction] But a screening rate leaves out the step I care about most. When a stool test comes back positive, the person still needs a colonoscopy. Across thirty-nine U.S. health systems, only about half had one within a hundred and eighty days, and N-C-Q-A now has a measure for that step.",
+   "recorded": "2026-12-14"
   },
   {
    "file": "step-04.mp3",

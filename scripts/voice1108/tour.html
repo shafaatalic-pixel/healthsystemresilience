@@ -113,7 +113,7 @@ a{color:var(--coral-text)}
 </main>
 <script>
 (function(){
-  var VER='20261108a';
+  var VER='20261214a';
   function byText(doc,sel,re){var a=doc.querySelectorAll(sel);for(var k=0;k<a.length;k++)if(re.test(a[k].textContent))return a[k];return null;}
   var STOPS=[
     {p:'/gap-map.html',eye:'The Gap Map',title:'Fewer than half are up to date.',ms:20300,
@@ -122,8 +122,8 @@ a{color:var(--coral-text)}
     {p:'/gap-map.html',eye:'The Gap Map',title:'34 of 35 below the line.',ms:10900,
      line:'Thirty-four of the 35 centers with a published rate are below that line. Reaching it would mean 45,138 more adults screened.',
      el:function(d){return d.querySelector('#distribution');}},
-    {p:'/initiative.html',eye:'The initiative · the gap',title:'The step a screening rate leaves out.',ms:16800,
-     line:'But a screening rate leaves out the step I care about most. When a stool test comes back positive, the person still needs a colonoscopy. Studies in U.S. settings report anywhere from 24 to 75% getting one, and NCQA now has a measure for that step.',
+    {p:'/initiative.html',eye:'The initiative · the gap',title:'The step a screening rate leaves out.',ms:16900,
+     line:'But a screening rate leaves out the step I care about most. When a stool test comes back positive, the person still needs a colonoscopy. Across 39 U.S. health systems, only about half had one within 180 days, and NCQA now has a measure for that step.',
      el:function(d){return byText(d,'#gap .pai-panel',/Colonoscopy after a positive/)||d.querySelector('#gap');}},
     {p:'/initiative.html',eye:'The initiative · the evidence',title:'How well a clinic carries it out.',ms:13900,
      line:'The methods already exist. In the largest trial in health centers, the same mailed-kit program moved completion anywhere from minus 7 to plus 18 points. What made the difference was how well each clinic carried it out.',

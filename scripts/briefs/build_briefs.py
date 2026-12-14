@@ -95,7 +95,7 @@ def page(d):
 {PILLARS_T.replace("{data}", d["data"])}
 <div class="eyebrow">The demonstration</div><div class="demo"><h2>{d['demo_h']}</h2><p>{d['demo_p']}</p></div>
 <div class="foot"><div class="cols">
-<div class="l"><b>Md Shafaat Ali Choyon</b> — Founder, HSREP · MBA, MCIM, MPH, CHES®<br>hsraep.org/initiative · Book 30 min: calendly.com/shafaat-alic/30min<br>contact@hsraep.org · Version 23 October 2026</div>
+<div class="l"><b>Md Shafaat Ali Choyon</b> — Founder, HSREP · MBA, MCIM, MPH, CHES®<br>hsraep.org/initiative · Book 30 min: calendly.com/shafaat-alic/30min<br>contact@hsraep.org · Version 14 December 2026</div>
 <div class="r">An HSREP initiative in development. All designs are illustrative and future-tense; no patient data has been collected. The first pilot runs on transparent rules and existing staff; AI components are a roadmap item. Operational materials will be reviewed by counsel before any launch.</div>
 </div><div class="src">SOURCES — {d['sources']}</div></div>
 </div></div></body></html>"""
@@ -105,7 +105,7 @@ US = dict(
   h1="Recommended, reimbursed, and still not completed.",
   sub="A partnership brief on preventive care that is recommended and reimbursed but not finished, in the safety-net settings where the gap is widest.",
   pitch=[
-    ("Problem", "U.S. colorectal-cancer screening sits at <b>63.5% against a 72.8% target</b>, and 44.89% in Federally Qualified Health Centers (CY2025 UDS; Michigan 48.74%). After a positive stool test, 24 to 75% of people get the colonoscopy. The services work; <b>completion</b> is what fails."),
+    ("Problem", "U.S. colorectal-cancer screening sits at <b>63.5% against a 72.8% target</b>, and 44.89% in Federally Qualified Health Centers (CY2025 UDS; Michigan 48.74%). After a positive stool test, only about half get the colonoscopy within 180 days (51% across 39 U.S. health systems). The services work; <b>completion</b> is what fails."),
     ("Solution", "A proposed <b>weekly routine</b>, run by the site's own staff: find who is overdue, rank by three transparent rules, remove friction, and follow every positive test to its next step, tracked on a weekly list. No predictive model and no EHR integration in the first pilot; the nightly coded file never leaves the clinic's systems."),
     ("Evidence", "Every lever is already recommended by the Community Preventive Services Task Force (mailed FIT +16.1pp, reminders +15.3pp, navigation +13.6pp). Real-world gains depend on <b>how well each step is carried out</b>: in STOP CRC the same programme ranged from -7 to +18 points across 26 clinics, averaging +3.4. This design works on the carrying out."),
     ("Cost", "The host clinic contracts my time as implementation lead from month one: a feasibility rate for months 1–3, the full rate from month four only if it decides to continue, agreed in writing before the start (planning ranges: about $8,000 to $10,000; then about $45,000 to $60,000). HSREP adds no fee on top. The evaluation is funded separately, through an academic partner still to be confirmed. Benchmark, not the pilot's cost: about <b>$91</b> per additional person screened by mailed FIT (Pignone et al., JGIM 2021, 2019 dollars)."),
@@ -127,7 +127,7 @@ US = dict(
   data="one nightly coded 19-column file for the pilot, dates as day counts, key kept at the site",
   demo_h="A proposed 12-month colorectal-cancer completion pilot, with a decision at month three.",
   demo_p="One Southeast Michigan health center below the UDS benchmark, with outreach staff and a quality-improvement lead. <b>Months 1–3, feasibility</b>: kits sent and returned, positive tests navigated and booked, staff hours, data completeness. <b>Month 3</b>: continue, or stop. <b>Months 4–12</b>: the full pilot. The site keeps its workflow and its data; I am implementation lead, contracted by the site; an academic partner, still to be confirmed, evaluates against the site's own trend. Results are published whichever way they go.",
-  sources="Borsky et al., Health Affairs 2018 · Healthy People 2030 C-07 (2023 baseline) · HRSA Uniform Data System CY2025, national and Michigan, accessed Aug 2026 · CDC Community Guide (median effects) · Coronado et al., STOP CRC, JAMA Internal Medicine 2018 · Pignone et al., JGIM 2021 (mailed-FIT cost).",
+  sources="Borsky et al., Health Affairs 2018 · Healthy People 2030 C-07 (2023 baseline) · HRSA Uniform Data System CY2025, national and Michigan, accessed Aug 2026 · CDC Community Guide (median effects) · Coronado et al., STOP CRC, JAMA Internal Medicine 2018 · Mohl et al., JAMA Netw Open 2023 (follow-up colonoscopy) · Pignone et al., JGIM 2021 (mailed-FIT cost).",
 )
 
 BD = dict(

@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-13T18:59:39+00:00",
+ "updated": "2026-12-14T20:43:55+00:00",
  "source": "GA4 Data API, Cloudflare GraphQL, Search Console API",
  "window": {
   "from": "2026-07-22",
-  "to": "2026-12-13"
+  "to": "2026-12-14"
  },
  "readers": {
   "s30": 209,
   "s60": 118,
   "s120": 94,
   "s240": 81,
-  "bottom": 66
+  "bottom": 67
  },
  "raw": {
-  "ga_users": 948,
-  "sessions": 1029,
-  "pageviews": 1803,
-  "engagement_rate": 41,
+  "ga_users": 956,
+  "sessions": 1040,
+  "pageviews": 1815,
+  "engagement_rate": 40,
   "avg_engaged_seconds": 28,
-  "excluded_datacentre": 186,
+  "excluded_datacentre": 187,
   "excluded_cities": [
    "Ashburn",
    "Boardman",
@@ -28,7 +28,7 @@
   "excluded_is_floor": true
  },
  "arrival": {
-  "direct": 659,
+  "direct": 667,
   "social": 254,
   "search": 39,
   "referral": 2,
@@ -37,12 +37,12 @@
  },
  "machines": {
   "window_days": 7,
-  "ai_fetches": 278,
-  "user_prompted": 11,
+  "ai_fetches": 297,
+  "user_prompted": 21,
   "agents": [
    [
     "Meta-ExternalAgent",
-    70
+    73
    ],
    [
     "OAI-SearchBot",
@@ -50,11 +50,15 @@
    ],
    [
     "Amazonbot",
-    51
+    50
    ],
    [
     "ClaudeBot",
     47
+   ],
+   [
+    "ChatGPT-User",
+    21
    ],
    [
     "GPTBot",
@@ -62,38 +66,34 @@
    ],
    [
     "Applebot",
-    12
-   ],
-   [
-    "ChatGPT-User",
-    11
+    17
    ],
    [
     "PerplexityBot",
-    7
+    9
    ],
    [
     "Bytespider",
     4
    ]
   ],
-  "search_crawlers": 1664,
-  "all_bot_requests": 15730,
-  "human_visits": 43,
+  "search_crawlers": 1735,
+  "all_bot_requests": 14542,
+  "human_visits": 49,
   "google_clicks": 17,
-  "google_impressions": 1689,
-  "google_position": 11.4,
+  "google_impressions": 1703,
+  "google_position": 11.6,
   "pages_indexed": 20,
-  "all_requests": 15730,
-  "cached_requests": 1100,
-  "unique_ips": 2229,
+  "all_requests": 14542,
+  "cached_requests": 1056,
+  "unique_ips": 2248,
   "agent_days": 7,
   "pages_with_impressions": 42,
-  "gsc_through": "2026-12-10"
+  "gsc_through": "2026-12-11"
  },
  "actions": {
   "cta": {
-   "initiative": 35,
+   "initiative": 36,
    "roundtable": 13,
    "article_open": 12,
    "book_call": 9,
@@ -105,9 +105,9 @@
    "partner": 2,
    "linkedin": 1
   },
-  "cta_total": 119,
+  "cta_total": 120,
   "cta_people": 34,
-  "cta_labelled": 100,
+  "cta_labelled": 101,
   "downloads": 11,
   "film_plays": 17,
   "shares": 11,
@@ -124,11 +124,11 @@
   }
  },
  "pages": {
-  "home": 1228,
+  "home": 1239,
   "initiative": 267,
   "season": 130,
   "about": 117,
-  "other": 90,
+  "other": 96,
   "article": 88,
   "media": 72,
   "roundtable": 43,

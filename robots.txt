@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /first-draft/
+Disallow: /preview/
 
 Sitemap: https://hsraep.org/sitemap.xml

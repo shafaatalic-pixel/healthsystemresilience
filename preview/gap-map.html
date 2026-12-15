@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prevention Gap Map · HSREP preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+:root{--g-far:#B23A26;--g-below:#F0A898;--g-near:light-dark(#DDE3EA,#2A3A50);--g-above:#8FA8C8;--g-farabove:light-dark(#1C2E4A,#C9D8EA);--g-none:light-dark(#F1F4F7,#162336)}
+.line-tag{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--soft);margin:0 0 12px}
+.line-tag i{width:26px;height:6px;border-radius:3px;background:light-dark(#6A7A8E,#8C9BB0)}
+.gm-hero{padding-block:clamp(18px,3vw,32px) 16px}
+.gm-hero .h1{font-size:clamp(34px,3.6vw,48px)}
+.mast{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end}
+.steps3{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px}
+.steps3 li{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--soft);font-weight:600}
+.steps3 b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;border:2px solid var(--rule);color:var(--soft)}
+.steps3 li.on{color:var(--navy)}
+.steps3 li.on b{background:var(--navy);border-color:var(--navy);color:var(--bg)}
+.steps3 li.done b{border-color:var(--navy);background:var(--bg);color:transparent;position:relative}
+.steps3 li.done b::after{content:'\2713';position:absolute;inset:0;display:grid;place-items:center;color:var(--navy);font-size:13px}
+.howto{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:14px}
+.howto .steps3{margin:0}
+.tourlink{margin:0}
+.tourlink button{all:unset;cursor:pointer;font-size:14px;font-weight:600;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.tourlink button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.mstats{display:flex;gap:28px;margin:0}
+.mstats dt{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.mstats dd{margin:2px 0 0;font:600 30px/1 var(--display);color:var(--navy);font-variant-numeric:tabular-nums}
+@media (max-width:860px){.mast{grid-template-columns:1fr}.mstats{display:none}}
+.gm-hero .lede{margin-top:10px;max-width:40em;font-size:17px}
+/* control bar */
+.bar{position:sticky;top:64px;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-block:1px solid var(--rule)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;padding-block:10px}
+.mbtn{display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 14px;border:1.5px solid var(--navy);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;font:inherit;text-align:left;max-width:100%}
+.mbtn small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.mbtn b{display:block;font-size:15px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:15em}
+.mbtn::after{content:"";width:8px;height:8px;border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(45deg) translateY(-3px);margin-left:6px;flex:none}
+.seg2{display:inline-flex;border:1px solid var(--rule);border-radius:8px;padding:3px;background:var(--bg)}
+.seg2 button{all:unset;cursor:pointer;font-size:13px;font-weight:600;color:var(--soft);padding:0 10px;min-height:38px;display:inline-flex;align-items:center;border-radius:6px}
+.seg2 button[aria-pressed=true]{background:var(--navy);color:var(--bg)}
+.seg2 button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.crumbs{display:flex;align-items:center;gap:4px;font-size:14px;flex-wrap:wrap;min-width:0}
+.crumbs button{all:unset;cursor:pointer;color:var(--navy);font-weight:600;padding:6px 4px;border-radius:4px}
+.crumbs button:hover,.crumbs button:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.crumbs span.sep{color:var(--soft)}
+.crumbs .here{font-weight:700;color:var(--ink);padding:6px 4px}
+.search{position:relative;margin-left:auto;flex:1 1 150px;max-width:240px}
+.search input::placeholder{font-size:13px}.search input{width:100%;box-sizing:border-box;min-height:46px;border:1.5px solid var(--rule);border-radius:8px;padding:0 14px 0 38px;font:inherit;font-size:15px;background:var(--bg);color:var(--ink)}
+.search input:focus{outline:none;border-color:var(--navy)}
+.search::before{content:"";position:absolute;left:14px;top:50%;width:11px;height:11px;border:2px solid var(--soft);border-radius:50%;transform:translateY(-62%)}
+.search::after{content:"";position:absolute;left:25px;top:27px;width:6px;height:2px;background:var(--soft);transform:rotate(45deg)}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--bg);border:1px solid var(--rule);border-radius:8px;box-shadow:0 12px 30px -12px rgba(0,0,0,.3);max-height:340px;overflow:auto;display:none;z-index:30}
+.sugg.on{display:block}
+.sugg button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;gap:12px;width:100%;padding:10px 14px;cursor:pointer;font-size:14.5px;color:var(--ink)}
+.sugg button[aria-selected=true],.sugg button:hover{background:var(--panel)}
+.sugg small{color:var(--soft)}
+/* measure sheet */
+.sheet{position:absolute;left:0;top:calc(100% + 6px);width:min(760px,calc(100vw - 32px));background:var(--bg);border:1px solid var(--rule);border-radius:12px;box-shadow:0 24px 60px -20px rgba(0,0,0,.35);padding:18px;display:none;z-index:40}
+.sheet.on{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 22px}
+.sheet h3{grid-column:1/-1;margin:6px 0 0;font:700 12px/1.4 var(--text);letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
+.sheet .grp{display:contents}
+.sheet button{all:unset;box-sizing:border-box;cursor:pointer;padding:8px 10px;border-radius:6px;font-size:14.5px;color:var(--ink);display:flex;justify-content:space-between;gap:8px}
+.sheet button:hover,.sheet button:focus-visible{background:var(--panel)}
+.sheet button[aria-current=true]{background:var(--navy);color:var(--bg)}
+.sheet button span{color:var(--soft);font-variant-numeric:tabular-nums}
+.sheet button[aria-current=true] span{color:inherit;opacity:.8}
+.mwrap{position:relative}
+@media (max-width:760px){.bar{position:static}.sheet.on{grid-template-columns:1fr;position:fixed;left:12px;right:12px;top:auto;bottom:12px;width:auto;max-height:70vh;overflow:auto}.search{max-width:none;flex-basis:100%}.bar{top:56px}}
+/* main grid */
+.stage{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(20px,3vw,40px);align-items:start;padding-block:22px 8px}
+@media (max-width:960px){.stage{grid-template-columns:1fr}}
+.mapbox{position:relative;background:var(--panel);border-radius:12px;padding:10px;overflow:hidden}
+#map{display:block;width:100%;height:auto;aspect-ratio:975/610}
+#map path.st{stroke:var(--bg);stroke-width:.8;cursor:pointer;transition:opacity .2s}
+#map path.st:hover,#map path.st:focus-visible{stroke:var(--ink);stroke-width:1.6;outline:none}
+#map path.st.sel{stroke:var(--ink);stroke-width:2}
+#map.zoomed path.st:not(.sel){opacity:.35}
+#map circle.c{stroke:var(--bg);stroke-width:1;cursor:pointer}
+#map circle.c:hover,#map circle.c:focus-visible{stroke:var(--ink);stroke-width:2;outline:none}
+#map circle.c.sel{stroke:var(--ink);stroke-width:3}
+#map circle.halo{pointer-events:none}
+.maphead{margin-bottom:10px}
+.mt{font:600 clamp(18px,1.8vw,21px)/1.3 var(--text);color:var(--ink);letter-spacing:0;margin:0}
+.ms{margin:3px 0 0;font-size:14px;color:var(--soft)}
+.legend{display:block;font-size:13.5px;color:var(--ink);margin-top:10px}
+.lg-t{margin:0 0 6px}
+.lg-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:4px}
+.legend .tri{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.legend .nd{display:inline-flex;align-items:center;gap:6px;margin-left:8px;color:var(--soft)}
+.legend .nd i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.legend small{display:block}
+.legend .lg-ends{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.legend .sw5{display:inline-flex;border-radius:3px;overflow:hidden}
+.legend .sw5 i{width:26px;height:14px;margin:0;border-radius:0}
+.legend small{color:var(--soft);font-size:12.5px}
+.lgmore{display:none}
+.seeres{display:none}
+.hint{position:absolute;left:18px;top:16px;z-index:4;margin:0;max-width:min(360px,70%);background:var(--bg);color:var(--ink);font-size:13.5px;line-height:1.4;padding:9px 12px;border-radius:8px;box-shadow:0 6px 18px -8px rgba(0,0,0,.35);border-left:3px solid var(--navy)}
+.hint:empty{display:none}
+.pickc{display:none;margin-top:12px;font-size:14px;color:var(--ink);align-items:center;gap:8px;flex-wrap:wrap}
+.pickc select{font:inherit;font-size:15px;min-height:44px;max-width:100%;padding:0 10px;border:1.5px solid var(--navy);border-radius:8px;background:var(--bg);color:var(--ink)}
+.starts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:14px;color:var(--soft)}
+.starts button{all:unset;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--navy);border:1.5px solid var(--navy);border-radius:999px;padding:6px 12px}
+.starts button:hover,.starts button:focus-visible{background:var(--navy);color:var(--bg)}
+@media (max-width:700px){.gm-hero .crumb{display:none}.legend small{display:none}.legend.open small{display:block;font-size:13px;margin-top:4px}.lgmore{display:inline-block;margin:6px 0 2px;padding:6px 0;background:none;border:0;font:inherit;font-size:14px;font-weight:600;color:var(--navy);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.mwrap{width:100%}.mbtn{width:100%;justify-content:space-between}.mbtn b{max-width:none}.pickc select{width:100%;text-overflow:ellipsis}.p-links .tomap{display:inline-flex}.seeres:not([hidden]){display:inline-block;margin-top:4px;padding:8px 0;font-size:15px;font-weight:600;color:var(--navy);text-underline-offset:3px}.howto .steps3{display:none}.mapbox .zoomout{position:static;display:none;margin:0 0 8px}.mapbox.zoomed .zoomout{display:inline-flex}.hint{position:static;max-width:none;margin:0 0 8px;box-shadow:none;background:var(--panel)}.seg2{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.seg2 button{justify-content:center;text-align:center;font-size:12.5px;padding:4px 6px;line-height:1.2}.terr{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.terr button{white-space:nowrap}}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.terr{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:13px;align-items:center;color:var(--soft)}
+.terr button{all:unset;cursor:pointer;padding:5px 9px;border-radius:5px;font-weight:600;font-size:12.5px;color:var(--ink);border:1px solid var(--rule)}
+.terr button:focus-visible{outline:2px solid var(--navy)}
+.tip{position:absolute;pointer-events:none;background:var(--navy);color:var(--bg);font-size:13px;line-height:1.35;padding:8px 10px;border-radius:6px;max-width:240px;opacity:0;transition:opacity .12s;z-index:5}
+.tip b{display:block}
+.zoomout{position:absolute;right:16px;top:16px;display:none;z-index:4}
+.mapbox.zoomed .zoomout{display:inline-flex}
+/* panel */
+.panel{border-top:3px solid var(--navy);padding-top:14px}
+.p-place{font:600 clamp(24px,2.6vw,30px)/1.15 var(--display);color:var(--navy);margin:0}
+.p-sub{font-size:14px;color:var(--soft);margin:4px 0 0}
+.p-eye{margin:14px 0 0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.p-big{display:block;margin-top:4px}
+.p-big b{display:block;font:600 clamp(48px,5vw,64px)/1 var(--display);color:var(--navy);font-variant-numeric:tabular-nums}
+.p-big span{display:block;margin-top:6px;font-size:14.5px;color:var(--ink);line-height:1.45}
+.cmp{display:grid;gap:9px;margin-top:18px}
+.cmp div{display:grid;grid-template-columns:178px minmax(0,1fr) 52px;align-items:center;gap:10px;font-size:13.5px;color:var(--ink)}
+.cmp .t{height:10px;background:var(--panel);border-radius:2px;position:relative}
+.cmp .f{position:absolute;inset:0 auto 0 0;border-radius:2px;background:var(--slate)}
+.cmp .me .f{background:var(--navy)}
+.cmp .tg .f{background:transparent;border-right:3px solid var(--navy);border-radius:0}
+.cmp .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.facts2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin-top:18px;border-top:1px solid var(--rule)}
+.facts2 div{padding:10px 0;border-bottom:1px solid var(--rule)}
+.facts2 dt{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--soft)}
+.facts2 dd{margin:3px 0 0;font:600 19px/1.2 var(--display);color:var(--navy)}
+.insight{margin:12px 0 0;padding-left:12px;border-left:3px solid var(--navy);font-size:15px;line-height:1.5;color:var(--ink)}
+.impact{margin-top:16px;padding:14px 16px;border-radius:8px;background:var(--panel)}
+.impact b{font:600 26px/1.1 var(--display);color:var(--navy);display:block}
+.impact p{margin:4px 0 0;font-size:14px;color:var(--ink);line-height:1.45}
+.impact small{display:block;margin-top:6px;font-size:12.5px;color:var(--soft)}
+.impact .ik{margin:0 0 4px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11.5px}
+.impact a{color:var(--navy)}
+.info{all:unset;cursor:pointer;display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;border:1.5px solid var(--soft);color:var(--soft);font:700 10.5px/1 var(--text);margin-left:4px;vertical-align:1px}
+.info:hover,.info:focus-visible{border-color:var(--navy);color:var(--navy)}
+.pop{position:absolute;z-index:50;max-width:300px;background:var(--navy);color:var(--bg);font-size:13.5px;line-height:1.45;padding:12px 14px;border-radius:8px;box-shadow:0 12px 30px -10px rgba(0,0,0,.4)}
+.pop b{display:block;margin-bottom:3px}
+.tourpop .tnav{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.tourpop button{all:unset;cursor:pointer;font-size:13px;font-weight:700;padding:6px 10px;border-radius:6px;color:var(--bg)}
+.tourpop .tnext{background:var(--bg);color:var(--navy)}
+.tourpop button:focus-visible{outline:2px solid var(--bg);outline-offset:2px}
+.tour-hl{outline:3px solid var(--coral);outline-offset:4px;border-radius:8px}
+.flag{margin-top:12px;font-size:13px;color:var(--coral);font-weight:600}
+.p-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.p-src{margin:6px 0 0;font-size:12.5px;color:var(--soft)}.p-src a{color:var(--navy)}
+.tomap{display:none}
+/* whole picture */
+.wp{margin-top:0}
+.wp-tools{margin-top:18px}
+.wp-axis{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 60px 112px 12px;gap:14px;padding:14px 6px 4px;border-bottom:2px solid var(--navy)}
+.wp-axis .ax{position:relative;height:16px}
+.wp-axis .ax b{position:absolute;transform:translateX(-50%);font-size:11.5px;color:var(--soft);font-weight:600}
+@media (max-width:640px){.wp-axis{display:none}}
+.wp-row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 60px 112px 12px;gap:14px;align-items:center;padding:9px 6px;border-bottom:1px solid var(--rule);cursor:pointer;border-radius:4px}
+.wp-row::after{content:'\203A';color:var(--soft);font-weight:700;font-size:18px;line-height:1}
+.wp-row:hover,.wp-row:focus-visible{background:var(--panel);outline:none}
+.wp-row[aria-current=true]{background:var(--panel);box-shadow:inset 3px 0 0 var(--navy)}
+.wp-row .l{font-size:14.5px;color:var(--ink);font-weight:600}
+.wp-row .l small{display:block;font-weight:400;color:var(--soft);font-size:12.5px}
+.wp-row .tr{position:relative;height:18px}
+.wp-row .tr::before{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:var(--rule)}
+.wp-row .us{position:absolute;top:2px;width:2px;height:14px;background:var(--soft)}
+.wp-row .bm{position:absolute;top:2px;width:0;height:14px;border-left:2px dashed var(--navy)}
+.wp-row .me{position:absolute;top:3px;width:12px;height:12px;border-radius:50%;transform:translateX(-6px);border:2px solid var(--bg)}
+.lib{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;padding:2px 6px;border-radius:999px;background:var(--panel);color:var(--soft);vertical-align:1px}
+.wp-row .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;color:var(--navy)}
+.chip{display:inline-block;font-style:normal;white-space:nowrap;font-size:12px;font-weight:700;padding:3px 7px;border-radius:999px;text-align:center;font-variant-numeric:tabular-nums}
+.chip.w{background:var(--coral-wash);color:var(--coral)}
+.chip.b{background:light-dark(#E6EDF6,#1E3150);color:var(--navy)}
+.chip.n{background:var(--panel);color:var(--soft)}
+.wp-grp{font:700 12px/1.4 var(--text);letter-spacing:.07em;text-transform:uppercase;color:var(--soft);margin:18px 0 4px}
+.wp-key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--soft);margin-top:10px}
+.wp-key i{display:inline-block;vertical-align:-2px;margin-right:6px}
+@media (max-width:640px){.wp-row{grid-template-columns:minmax(0,1fr) 56px 104px 10px}.wp-row .tr{grid-column:1/-1;order:3}.wp-row::after{grid-row:1;grid-column:4}}
+/* table */
+.tbl-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:16px}
+.tbl th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);padding:8px 10px 8px 0;border-bottom:2px solid var(--navy);white-space:nowrap}
+.tbl th button{all:unset;cursor:pointer}
+.tbl th button:focus-visible{outline:2px solid var(--navy)}
+.tbl td{padding:10px 10px 10px 0;border-bottom:1px solid var(--rule);vertical-align:middle}
+.tbl td.num,.tbl th.num{text-align:right}
+.tbl tr{cursor:pointer}
+.tbl tbody tr:hover{background:var(--panel)}
+.tbl .nm{font-weight:600;color:var(--navy)}
+.tbl .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px}
+.more{margin-top:14px}
+@media (max-width:640px){.tbl .hide-s{display:none}}
+.methods details{border-bottom:1px solid var(--rule)}
+.methods summary{cursor:pointer;padding:14px 0;font-weight:600;color:var(--navy)}
+.methods p{margin:0 0 12px;font-size:15px;color:var(--ink);max-width:62em}
+@media (max-width:520px){.top .wrap > a.btn{display:none}}
+</style>
+</head>
+<body>
+<div class="pv-banner" role="note" style="background:#B8402C;color:#fff;font:600 13px/1.4 Inter,system-ui,sans-serif;padding:7px 16px;text-align:center">Preview for review, not public. The live site is unchanged.</div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="HSREP initiative preview"><img class="logo-light" src="logo.svg" alt="HSREP, Health System Resilience and Economic Protection"><img class="logo-dark" src="logo-dark.svg" alt="HSREP, Health System Resilience and Economic Protection"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="https://hsraep.org/season-1.html">Season 1</a>
+      <a href="https://hsraep.org/articles.html">Articles</a>
+      <a href="index.html">Initiative</a>
+      <a href="atlas.html">Atlas</a>
+      <a href="https://hsraep.org/about.html">About</a>
+    </nav>
+    <details class="mnav"><summary aria-label="Open menu">Menu</summary><div class="mnav-list">
+      <a href="index.html">Initiative</a><a href="atlas.html">Atlas</a><a href="gap-map.html">Gap Map</a><a href="evaluators.html">For evaluators</a><a href="funders.html">For funders</a><a href="https://hsraep.org/about.html">About HSREP</a>
+    </div></details>
+    <a class="btn btn-line btn-small" href="index.html">See the proposed pilot</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="gm-hero">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Prevention Adoption Initiative</a> / <a href="atlas.html#evidence">Atlas</a> / Gap Map</p>
+    <p class="line-tag"><i></i>Evidence line · Public HRSA data, 2025</p>
+    <div class="mast">
+      <div>
+        <h1 class="h1">Prevention Gap Map</h1>
+        <p class="lede" id="lede">See how well health centers deliver routine care, where patients are missing out, and how much room there is to improve.</p>
+
+      </div>
+      <dl class="mstats"><div><dt>Health centers</dt><dd>1,356</dd></div><div><dt>Quality measures</dt><dd>19</dd></div><div><dt>Reporting year</dt><dd>2025</dd></div></dl>
+    </div>
+    <div class="howto">
+        <ol class="steps3" id="steps3" aria-label="How to explore">
+          <li data-s="1"><b>1</b><span>Choose a health measure</span></li>
+          <li data-s="2"><b>2</b><span>Choose a place: a state or a health center</span></li>
+          <li data-s="3"><b>3</b><span>Read the result and all 19 measures</span></li>
+        </ol>
+        <p class="tourlink"><button type="button" id="tourbtn">How to use this map (20 seconds)</button></p>
+    </div>
+  </div>
+</section>
+
+<div class="bar" role="region" aria-label="Map controls">
+  <div class="wrap">
+    <div class="mwrap">
+      <button class="mbtn" id="mbtn" aria-haspopup="true" aria-expanded="false" aria-controls="sheet"><span><small id="mgroup">Cancer screening</small><b id="mlabel">Colorectal cancer screening</b></span></button>
+      <div class="sheet" id="sheet" role="menu" aria-label="Choose a measure"></div>
+    </div>
+    <nav class="crumbs" id="crumbs" aria-label="Place"></nav>
+    <div class="seg2" role="group" aria-label="Color the map by">
+      <button type="button" data-v="cmp" aria-pressed="true">Compare with U.S.</button>
+      <button type="button" data-v="rate" aria-pressed="false">Actual rate</button>
+      <button type="button" data-v="opp" aria-pressed="false">Improvement potential</button>
+    </div>
+    <div class="search">
+      <input id="q" type="search" placeholder="State, city or center" autocomplete="off" aria-label="Find a state, city or health center" aria-controls="sugg" aria-expanded="false" role="combobox">
+      <div class="sugg" id="sugg" role="listbox"></div>
+    </div>
+  </div>
+</div>
+
+<section aria-label="Map and summary">
+  <div class="wrap stage">
+    <div>
+      <div class="maphead">
+        <h2 class="mt" id="mtitle">Colorectal cancer screening across the United States</h2>
+        <p class="ms" id="msub"></p>
+        <div class="legend" id="legend"></div>
+        <button type="button" class="lgmore" id="lgmore" aria-controls="legend" aria-expanded="false">What do the colors and dot sizes mean?</button>
+      </div>
+      <div class="mapbox" id="mapbox">
+        <p class="hint" id="hint" role="note"></p>
+        <svg id="map" viewBox="0 0 975 610" role="group" aria-label="Map of the United States"></svg>
+        <button class="btn btn-line btn-small zoomout" id="zoomout" type="button">Back to U.S. map</button>
+        <div class="tip" id="tip" role="status"></div>
+      </div>
+      <div class="pickc" id="pickc"><label for="csel">Or pick a health center:</label> <select id="csel"></select><a class="seeres" id="seeres" href="#panel" hidden>See this center's results &darr;</a></div>
+      <div class="terr" id="terr"></div>
+      <div class="starts" id="starts"><span>Not sure where to start?</span>
+        <button type="button" data-go="m=crc&p=MI">Colorectal screening in Michigan</button>
+        <button type="button" data-go="m=bp">Blood pressure control across states</button>
+        <button type="button" data-go="m=a1c&p=TX">Diabetes control in Texas</button>
+        <button type="button" data-go="find">Find my health center</button>
+      </div>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+</section>
+
+<section class="chapter" id="picture" style="padding-top:clamp(36px,5vw,64px)">
+  <div class="wrap">
+    <div class="kicker"><i></i>All 19 measures</div>
+    <h2 class="h2" id="wp-title">Every measure at once.</h2>
+    <p class="lede" style="margin-top:12px" id="wp-lede">Each dot is this place. The grey tick is the national health-center rate; the dashed line is the top-10% benchmark. Tap a row to map that measure.</p>
+    <div class="wp-key"><span><i class="chip w">worse</i>than the national rate by 3 or more points</span><span><i class="chip b">better</i>by 3 or more points</span><span><i class="chip n">near</i>within 3 points</span></div>
+    <div class="wp-tools"><div class="seg2" role="group" aria-label="Order the measures"><button type="button" data-o="cat" aria-pressed="true">By topic</button><button type="button" data-o="gap" aria-pressed="false">Biggest gaps first</button></div></div>
+    <div class="wp-axis" aria-hidden="true"><span></span><span class="ax"><b style="left:0">0%</b><b style="left:25%">25%</b><b style="left:50%">50%</b><b style="left:75%">75%</b><b style="left:100%">100%</b></span><span></span><span></span><span></span></div>
+    <div class="wp" id="wp"></div>
+  </div>
+</section>
+
+<section class="chapter wash-panel" id="list">
+  <div class="wrap">
+    <div class="tbl-head">
+      <div>
+        <div class="kicker"><i></i><span id="tbl-kicker">Every state</span></div>
+        <h2 class="h2" id="tbl-title">States, ranked.</h2>
+      </div>
+      <button class="btn btn-line btn-small" id="csv" type="button">Download this table (CSV)</button>
+    </div>
+    <table class="tbl" id="tbl"></table>
+    <button class="btn btn-line btn-small more" id="more" type="button" hidden>Show all</button>
+  </div>
+</section>
+
+<section class="chapter" id="methods">
+  <div class="wrap methods">
+    <div class="kicker"><i></i>How this is made</div>
+    <h2 class="h2">Public data, plainly counted.</h2>
+    <details open><summary>Source</summary><p>HRSA Uniform Data System, Health Center Program awardee file H80-2025 (data.hrsa.gov), reporting year 2025: Table 6B, Table 7 and each center's address. 1,356 health centers in all 50 states, DC, Puerto Rico and the Pacific and Caribbean territories.</p></details>
+    <details><summary>How the rates are combined</summary><p>A center's rate is HRSA's: patients who met the measure out of the records reviewed. State and national rates weight each center by its patients in the measure, the way HRSA combines centers. HRSA notes it cannot verify data others reprocess, so these sums are HSREP's. HRSA's own national colorectal figure is 44.89%; adding up the published patient counts of all 1,350 reporting centers gives 44.95%, shown here as 45.0%. The small difference comes from how HRSA combines centers for its national summary; this map uses one method for every place so that states and the nation compare fairly. The "within 3 points" band is a reading aid, not a test of statistical significance.</p></details>
+    <details><summary>The 90th-percentile center</summary><p>The benchmark is the 90th-percentile threshold of center rates: 9 in 10 centers with at least 50 patients in the measure are at or below it (the 10th percentile where a lower rate is better). It is a single center's rate, not an average of the best centers, and it shows what health centers already achieve, not a national target. For colorectal screening the Healthy People 2030 target, 72.8% of adults 45 to 75, is shown too; it is measured by national survey, so it is close to the health-center measure, not identical.</p></details>
+    <details><summary>The improvement scenario</summary><p>Arithmetic, not a forecast: for every center below the 90th-percentile center, the gap in points times its patients in the measure, added up, then rounded. It assumes the same patients and says nothing about cost, uptake or what any intervention would do. Each measure is calculated on its own; the same patient can appear in several measures, so the figures are never added together.</p></details>
+    <details><summary>Small numbers and missing rates</summary><p>Centers with fewer than 30 patients in a measure are not given a rate or a rank, following HRSA's own rule for its quartile rankings. States need at least 50 patients across 3 or more centers. HRSA withholds some centers' rates to protect patient privacy (for 2025 it published no colorectal screening rate for 61 centers nationally, 4 of them in Michigan). The map shows no rate or rank for those centers and never estimates one; their patient counts, which HRSA does publish, still count in state and national totals, as in HRSA's own totals. HIV care within 30 days and low birth weight are reported by few centers, so read them with care.</p></details>
+    <details><summary>Where the dots are</summary><p>Each dot is a health-center organization, placed at the ZIP code of its main address. Most organizations run several sites, and HRSA reports quality for the organization as a whole, not for each building.</p></details>
+    <details><summary>Ages</summary><p>HRSA names the colorectal measure for adults 45 to 75 and counts patients aged 46 to 75 by the end of the year. Each measure's population is shown under its name.</p></details>
+    <details><summary>Not a ranking of quality</summary><p>A lower rate is a reason to look at barriers, not a judgment of care. Centers serve different patients with different resources.</p></details>
+  </div>
+</section>
+
+<section class="chapter band">
+  <div class="wrap grid">
+    <div class="c-7">
+      <h2 class="h2">Found a gap? The pilot starts with two numbers.</h2>
+      <p class="lede" style="margin-top:16px">For colorectal follow-up, send positive stool tests in patients 45 to 75 and how many had a colonoscopy within 180 days. I send back a one-page readout.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="index.html#ask">Get a free gap readout</a>
+        <a class="btn btn-line" href="index.html">See the proposed pilot</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between">
+    <span>An HSREP initiative in development. Public HRSA data; no patient data is used.</span>
+    <span><a href="https://hsraep.org/gap-map.html">Current Michigan map with every site</a> · Preview, not live</span>
+  </div>
+</footer>
+
+<script>
+(async function(){
+const D = await (await fetch('gapmap-us-2025.json')).json();
+const M = Object.fromEntries(D.measures.map(m=>[m.k,m]));
+const C = D.centers, S = D.states, G = D.geo.states;
+const byK = Object.fromEntries(C.map(c=>[c.k,c]));
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const approx = n => n>=1e6?(Math.round(n/1e4)/100)+' million':n>=1e4?fmt(Math.round(n/100)*100):fmt(n);
+const pct = v => (Math.round(v*10)/10).toFixed(1)+'%';
+const r1 = v => Math.round(v*10)/10;
+const dpts = (a,b) => Math.round((r1(a)-r1(b))*10)/10;
+const ord = n => n+(['th','st','nd','rd'][(n%100>10&&n%100<14)?0:(n%10<4?n%10:0)]||'th');
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let st = {m:'crc', p:null, c:null, v:'cmp', sort:{k:'rate',d:-1}, showAll:false, order:'cat'};
+// URL state
+try{ const h=new URLSearchParams(location.hash.slice(1)); if(['cmp','rate','opp'].includes(h.get('v'))) st.v=h.get('v'); if(M[h.get('m')]) st.m=h.get('m'); if(S[h.get('p')]) st.p=h.get('p'); if(byK[h.get('c')]) {st.c=h.get('c'); st.p=byK[st.c].st;} }catch(e){}
+function push(){ const h=new URLSearchParams({m:st.m}); if(st.v!=='cmp') h.set('v',st.v); if(st.p) h.set('p',st.p); if(st.c) h.set('c',st.c); history.replaceState(null,'','#'+h.toString()); }
+const us = k => D.us[k][0];
+// gap class relative to national
+function cls(v,k){ if(v==null) return 'none'; const d=(v-us(k))*M[k].dir; return d<=-10?'far':d<=-3?'below':d<3?'near':d<10?'above':'farabove'; }
+const COL={far:'--g-far',below:'--g-below',near:'--g-near',above:'--g-above',farabove:'--g-farabove',none:'--g-none'};
+const col = c => css(COL[c]);
+const SEQ=['#E7EDF4','#BFCDE0','#8FA8C8','#4D6E99','#1C2E4A'];
+function binRate(v,k){ if(v==null) return null; const vals=Object.values(S).map(s=>s.m[k]?s.m[k][0]:null).filter(x=>x!=null).sort((a,b)=>a-b); const q=i=>vals[Math.floor(i*(vals.length-1)/5)]; let b=0; for(let i=1;i<5;i++) if(v>=q(i)) b=i; return M[k].dir>0?b:4-b; }
+function fillFor(v,k,opp,scope){ if(st.v==='cmp') return col(cls(v,k)); if(v==null) return css('--g-none'); if(st.v==='rate') return SEQ[binRate(v,k)]; const mx=scope; const t=Math.sqrt(opp/(mx||1)); const i=opp<=0?0:Math.min(4,1+Math.floor(t*4)); return ['#F3E3DF','#F0C2B7','#E59683','#CF6A54','#B23A26'][i]; }
+const cRate = (c,k) => { const v=c.m[k]; return v && v[0]!=null && v[1]>=D.meta.cen_min ? v[0] : null; };
+const wh = (c,k) => !!(c && c.m[k] && c.m[k][0]==null);
+const nr = (c,k) => wh(c,k) ? 'rate not published by HRSA' : 'too few to report';
+const sRate = (s,k) => S[s] && S[s].m[k] ? S[s].m[k][0] : null;
+
+/* measure sheet */
+const sheet=document.getElementById('sheet'), mbtn=document.getElementById('mbtn');
+function buildSheet(){
+  let h='', g='';
+  D.measures.forEach(m=>{ if(m.group!==g){ g=m.group; h+=`<h3>${g}</h3>`; } h+=`<button role="menuitem" data-m="${m.k}" aria-current="${m.k===st.m}">${m.label}<span>${pct(us(m.k))}</span></button>`; });
+  sheet.innerHTML=h;
+}
+function openSheet(o){ sheet.classList.toggle('on',o); mbtn.setAttribute('aria-expanded',String(o)); if(o) sheet.querySelector('[aria-current=true]')?.focus(); }
+mbtn.onclick=e=>{ e.stopPropagation(); openSheet(!sheet.classList.contains('on')); };
+sheet.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; st.m=b.dataset.m; openSheet(false); mbtn.focus(); render(); };
+document.addEventListener('click',e=>{ if(!e.target.closest('.mwrap')) openSheet(false); if(!e.target.closest('.search')) sugg.classList.remove('on'); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ openSheet(false); sugg.classList.remove('on'); } });
+
+/* map */
+const svg=document.getElementById('map'), tip=document.getElementById('tip'), box=document.getElementById('mapbox');
+const NS='http://www.w3.org/2000/svg';
+const gS=document.createElementNS(NS,'g'), gB=document.createElementNS(NS,'path'), gC=document.createElementNS(NS,'g');
+gB.setAttribute('fill','none'); gB.setAttribute('stroke',css('--bg')); gB.setAttribute('stroke-width','.8'); gB.setAttribute('d',D.geo.borders); gB.setAttribute('pointer-events','none'); gB.setAttribute('vector-effect','non-scaling-stroke');
+svg.append(gS,gB,gC);
+const statePaths={};
+Object.entries(G).forEach(([ab,g])=>{ const p=document.createElementNS(NS,'path'); p.setAttribute('d',g.d); p.setAttribute('class','st'); p.setAttribute('vector-effect','non-scaling-stroke'); p.setAttribute('tabindex','0'); p.setAttribute('role','button'); p.dataset.s=ab; gS.append(p); statePaths[ab]=p; });
+function showTip(evt,html){ const r=box.getBoundingClientRect(); tip.innerHTML=html; tip.style.opacity=1; let x=evt.clientX-r.left+14, y=evt.clientY-r.top+14; if(x>r.width-250) x-=264; tip.style.left=x+'px'; tip.style.top=y+'px'; }
+function hideTip(){ tip.style.opacity=0; }
+gS.addEventListener('mousemove',e=>{ const s=e.target.dataset.s; if(!s) return; const v=sRate(s,st.m); showTip(e,`<b>${G[s].name}</b>${v==null?'Too few to report':pct(v)} · ${S[s]?S[s].nc:0} centers`); });
+gS.addEventListener('mouseleave',hideTip);
+gS.addEventListener('click',e=>{ const s=e.target.dataset.s; if(s) go(s,null); });
+gS.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.dataset.s){ e.preventDefault(); go(e.target.dataset.s,null); } });
+let vb=[0,0,975,610], anim=null;
+function zoomTo(t){ cancelAnimationFrame(anim); const f=vb.slice(), t0=performance.now(), dur=matchMedia('(prefers-reduced-motion: reduce)').matches?0:450;
+  const step=now=>{ const k=dur?Math.min(1,(now-t0)/dur):1, e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; vb=f.map((v,i)=>v+(t[i]-v)*e); svg.setAttribute('viewBox',vb.join(' ')); if(k<1) anim=requestAnimationFrame(step); }; anim=requestAnimationFrame(step); }
+function stateBox(s){ const b=G[s].b, w=b[1][0]-b[0][0], h=b[1][1]-b[0][1], pad=Math.max(w,h)*.12; let x=b[0][0]-pad, y=b[0][1]-pad, W=w+2*pad, H=h+2*pad; const r=975/610; if(W/H>r){ const nh=W/r; y-=(nh-H)/2; H=nh; } else { const nw=H*r; x-=(nw-W)/2; W=nw; } return [x,y,W,H]; }
+function drawCenters(){
+  gC.innerHTML=''; if(!st.p||!G[st.p]) return;
+  const scale=vb[2]/975, list=C.filter(c=>c.st===st.p&&c.xy).sort((a,b)=>(b.m[st.m]?.[1]||0)-(a.m[st.m]?.[1]||0));
+  const mx=Math.max(1,...list.map(c=>c.m[st.m]?.[1]||0));
+  const oppC=Math.max(1,...list.map(c=>{const v=cRate(c,st.m);return v==null?0:Math.max(0,(M[st.m].bench-v)*M[st.m].dir)/100*(c.m[st.m]?.[1]||0);}));
+  const W=stateBox(st.p)[2]/975;
+  list.forEach(c=>{ const v=cRate(c,st.m), n=c.m[st.m]?.[1]||0; const r=(3+11*Math.sqrt(n/mx))*W; const el=document.createElementNS(NS,'circle'); el.setAttribute('cx',c.xy[0]); el.setAttribute('cy',c.xy[1]); el.setAttribute('r',Math.max(r,1.6*W)); el.setAttribute('fill', st.v==='opp' ? fillFor(v,st.m, v==null?0:Math.max(0,(M[st.m].bench-v)*M[st.m].dir)/100*n, oppC) : fillFor(v,st.m,0,1)); el.setAttribute('class','c'+(c.k===st.c?' sel':'')); el.setAttribute('tabindex','0'); el.setAttribute('role','button'); el.setAttribute('aria-label',`${c.n}, ${c.city}: ${v==null?nr(c,st.m):pct(v)}`); el.dataset.k=c.k; el.setAttribute('vector-effect','non-scaling-stroke'); gC.append(el); });
+  { const se=gC.querySelector('circle.sel'); if(se){ const rr=+se.getAttribute('r'); [['#fff',6],['var(--ink)',2.5]].forEach(([col,w])=>{ const h=document.createElementNS(NS,'circle'); h.setAttribute('cx',se.getAttribute('cx')); h.setAttribute('cy',se.getAttribute('cy')); h.setAttribute('r',rr+4*W); h.setAttribute('fill','none'); h.setAttribute('stroke',col); h.setAttribute('stroke-width',w); h.setAttribute('vector-effect','non-scaling-stroke'); h.setAttribute('class','halo'); h.setAttribute('aria-hidden','true'); gC.append(h); }); gC.append(se); } }
+}
+gC.addEventListener('mousemove',e=>{ const k=e.target.dataset.k; if(!k) return; const c=byK[k], v=cRate(c,st.m); showTip(e,`<b>${c.n}</b>${c.city} · ${v==null?nr(c,st.m):pct(v)}${c.m[st.m]?' of '+fmt(c.m[st.m][1]):''}`); });
+gC.addEventListener('mouseleave',hideTip);
+gC.addEventListener('click',e=>{ const k=e.target.dataset.k; if(k) go(st.p,k); });
+gC.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.dataset.k){ e.preventDefault(); go(st.p,e.target.dataset.k); } });
+document.getElementById('zoomout').onclick=()=>go(null,null);
+let explored=false;
+document.getElementById('starts').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.go==='find'){ q.focus(); q.scrollIntoView({block:'center'}); return; } const h=new URLSearchParams(b.dataset.go); st.m=h.get('m')||st.m; st.p=h.get('p'); st.c=null; explored=true; render(); };
+
+function paintMap(){
+  const oppMax=Math.max(...Object.keys(G).map(s=>S[s]&&S[s].m[st.m]?S[s].m[st.m][3]:0));
+  Object.entries(statePaths).forEach(([s,p])=>{ const v=sRate(s,st.m); p.setAttribute('fill',fillFor(v,st.m,S[s]&&S[s].m[st.m]?S[s].m[st.m][3]:0,oppMax)); p.classList.toggle('sel',s===st.p); p.setAttribute('aria-label',`${G[s].name}: ${v==null?'too few to report':pct(v)}`); });
+  const zoomed=!!(st.p&&G[st.p]); svg.classList.toggle('zoomed',zoomed); box.classList.toggle('zoomed',!!st.p);
+  zoomTo(zoomed?stateBox(st.p):[0,0,975,610]);
+  setTimeout(drawCenters, zoomed?20:0); if(!zoomed) gC.innerHTML='';
+  const k=st.m, u=us(k), d=M[k].dir, m=M[k], place=st.p?S[st.p].name:'the United States';
+  const lob = d<0 ? ' Lower is better for this measure.' : '';
+  document.getElementById('mtitle').textContent = st.p&&G[st.p] ? `${m.label} at ${S[st.p].name}'s ${S[st.p].nc} health centers` : st.p ? `${m.label} in ${S[st.p].name}` : `${m.label} across the United States`;
+  document.getElementById('msub').textContent = `Share of ${m.who.replace(' (lower is better)','')}, 2025.${lob}`;
+  const dotNote = st.p&&G[st.p] ? '<small>Each dot is a health-center organization; bigger dots mean more patients counted in this measure.</small>' : '';
+  const nd=`<span class="nd"><i style="background:${css('--g-none')}"></i>too few to report or not published</span>`;
+  const row=(lo,cols,hi,extra='')=>`<div class="lg-row"><span class="tri"><span>${lo}</span><span class="sw5">${cols.map(c=>`<i style="background:${c[0]}" title="${c[1]||''}"></i>`).join('')}</span><span>${hi}</span></span>${extra}</div>`;
+  let lg;
+  if(st.v==='rate') lg=`<p class="lg-t"><b>How to read the colors:</b> darker means ${d>0?'a higher':'a lower, better'} rate.</p>`+row('Lowest fifth of states',[0,1,2,3,4].map(i=>[SEQ[i]]),'Best fifth',nd);
+  else if(st.v==='opp') lg=`<p class="lg-t"><b>How to read the colors:</b> darker means more patients would be reached if every center reached the top-10% benchmark (${pct(m.bench)}).</p>`+row('Fewer',['#F3E3DF','#F0C2B7','#E59683','#CF6A54','#B23A26'].map(c=>[c]),'Most');
+  else lg=`<p class="lg-t"><b>How to read the colors:</b> each place compared with the U.S. health-center rate of ${pct(u)}.${lob}</p>`+row('Behind U.S.',[[col('far'),'10 or more points behind'],[col('below'),'3 to under 10 points behind'],[col('near'),'less than 3 points either way'],[col('above'),'3 to under 10 points ahead'],[col('farabove'),'10 or more points ahead']],'Ahead of U.S.',nd)+'<small>Dark coral: 10 or more points behind. Light coral: 3 to under 10 behind. Grey: less than 3 either way. Light blue: 3 to under 10 ahead. Navy: 10 or more ahead.</small>';
+  document.getElementById('legend').innerHTML = lg + dotNote;
+  document.getElementById('hint').textContent = explored ? '' : (st.p&&G[st.p] ? 'Select a dot to open a health center.' : 'Select any state to see its health centers, or search above.');
+  const terr=Object.keys(S).filter(s=>!G[s]).sort();
+  document.getElementById('terr').style.display=st.p&&G[st.p]?'none':'flex';
+  document.getElementById('terr').innerHTML='<span>Territories and freely associated states:</span>'+terr.map(s=>`<button type="button" data-s="${s}"><i style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:${col(cls(sRate(s,k),k))}"></i>${S[s].name}</button>`).join('');
+}
+document.querySelector('.seg2').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; st.v=b.dataset.v; document.querySelectorAll('.seg2 button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); paintMap(); push(); };
+document.getElementById('terr').onclick=e=>{ const b=e.target.closest('button'); if(b) go(b.dataset.s,null); };
+
+/* definitions */
+const DEF={bench:['Top-10% benchmark','The rate that the best tenth of health centers reach (the 90th percentile among centers with 50 or more patients in the measure). It shows what centers already achieve.'],
+ hp:['Healthy People 2030 target','Healthy People 2030 target for colorectal screening: 72.8% of adults 45 to 75. It is measured by a national survey, so it is close to the health-center measure, not identical.'],
+ opp:['Improvement potential','How many more patients would get this care if every center below the top-10% benchmark reached it. Simple arithmetic, not a prediction. Measures are never added together.'],
+ us:['U.S. health-center rate','All reporting health centers combined, each weighted by its patients in the measure. HRSA\'s own national summary can differ slightly (44.89% for colorectal screening, against 44.95% here); the methods explain why.']};
+let popEl=null;
+function closePop(){ if(popEl){ popEl.remove(); popEl=null; } }
+document.addEventListener('click',e=>{ const b=e.target.closest('.info'); if(!b){ if(!e.target.closest('.pop')) closePop(); return; } e.stopPropagation(); closePop(); const d=DEF[b.dataset.i]; popEl=document.createElement('div'); popEl.className='pop'; popEl.setAttribute('role','dialog'); popEl.innerHTML=`<b>${d[0]}</b>${d[1]}`; document.body.append(popEl); const r=b.getBoundingClientRect(); const w=Math.min(300,innerWidth-24); popEl.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+scrollX-w/2))+'px'; popEl.style.top=(r.bottom+scrollY+8)+'px'; },true);
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closePop(); });
+/* plain-language reading */
+function insight(v,k){
+  if(v==null) return '';
+  const m=M[k], u=us(k), b=m.bench, dU=(v-u)*m.dir, dB=(b-v)*m.dir, w=st.c?'This center':st.p?S[st.p].name:'Health centers nationally';
+  let t;
+  if(!st.p&&!st.c) t=`The top-10% benchmark is ${pct(b)}, ${Math.abs(dpts(b,v)).toFixed(1)} points ${m.dir>0?'higher':'lower'}.`;
+  else t=`${w} is ${Math.abs(dpts(v,u)).toFixed(1)} points ${Math.abs(dpts(v,u))<0.05?'level with':dU>0?'better than':'worse than'} the U.S. rate`+(dB>0?`, and ${Math.abs(dpts(b,v)).toFixed(1)} points from the top-10% benchmark.`:`, and at or beyond the top-10% benchmark.`);
+  return `<p class="insight">${t}</p>`;
+}
+/* panel */
+function panel(){
+  const k=st.m, m=M[k], u=D.us[k];
+  let name, v, den, rank, ncen, imp, sub;
+  if(st.c){ const c=byK[st.c]; name=c.n; sub=`${c.city}, ${S[c.st].name} · ${c.u==='U'?'Urban':c.u==='R'?'Rural':''} · ${c.ns} sites`; v=cRate(c,k); den=c.m[k]?.[1];
+    const all=C.map(x=>cRate(x,k)).filter(x=>x!=null).sort((a,b)=>(b-a)*m.dir); rank=v==null?null:all.findIndex(x=>x===v)+1; ncen=all.length;
+    imp = v==null?0:Math.max(0,(m.bench-v)*m.dir)/100*den; }
+  else if(st.p){ const s=S[st.p]; name=s.name; sub=`${s.nc} health centers`; const r=s.m[k]; v=r?r[0]:null; den=r?r[1]:null; rank=r?r[4]:null; ncen=r?r[2]:0; imp=r?r[3]:0; }
+  else { name='United States'; sub=`${D.meta.ncenters.toLocaleString()} health centers in every state and territory`; v=u[0]; den=u[1]; ncen=u[2]; imp=u[3]; rank=null; }
+  const bars=[['me',st.c?'This center':st.p?'This state':'U.S. health centers',v]];
+  if(st.p||st.c) bars.push(['','U.S. health centers',u[0]]);
+  bars.push(['tg','Top-10% benchmark <button class="info" type="button" data-i="bench" aria-label="What is the top-10% benchmark?">i</button>',m.bench]);
+  if(k==='crc') bars.push(['tg','Healthy People 2030 <button class="info" type="button" data-i="hp" aria-label="What is the Healthy People 2030 target?">i</button>',D.meta.crc_target]);
+  const rankTxt = st.c ? (rank?`${ord(rank)} of ${fmt(ncen)} centers with a rate`:'Not ranked') : st.p ? (rank?`${ord(rank)} of ${D.us[k][4]===51?'50 states and DC':D.us[k][4]+' states reporting'}`:'Not ranked') : `${D.us[k][4]===51?'50 states and DC':D.us[k][4]+' states reporting'}`;
+  const impTxt = imp>0 ? `<div class="impact"><small class="ik">Improvement potential <button class="info" type="button" data-i="opp" aria-label="What is improvement potential?">i</button></small><b>About ${approx(imp)} ${m.impact}</b><p>${st.c?`if this center reached the top-10% benchmark of ${pct(m.bench)}.`:`if every ${st.p?S[st.p].name+' ':''}center ${m.dir>0?'below':'above'} ${pct(m.bench)} reached the top-10% benchmark.`}</p><small>Arithmetic, not a forecast. It assumes the same patients and says nothing about cost. <a href="#methods">How it is calculated</a></small></div>` : (v!=null?`<div class="impact"><p>Already at or beyond the top-10% benchmark of ${pct(m.bench)}.</p></div>`:'');
+  document.getElementById('panel').innerHTML=`
+    <h2 class="p-place">${name}</h2><p class="p-sub">${sub}</p>
+    <p class="p-eye">${st.c?'This center':st.p?name:'U.S. health centers'} · ${m.label}</p>
+    <div class="p-big"><b>${v==null?'n/a':pct(v)}</b><span>${v==null?(st.c&&wh(byK[st.c],k)?'HRSA did not publish a rate for this center. Its patients still count in the state and national totals.':'Not enough patients to report a rate.'):`About ${Math.round(v)} in 100 ${m.who.replace(' (lower is better)','')}${m.dir<0?' (lower is better)':''}.`}</span></div>
+    <p class="p-src">Calculated by HSREP from HRSA's 2025 health-center data. <a href="#methods">Methods</a></p>
+    ${insight(v,k)}
+    <div class="cmp" aria-label="Comparison">${bars.map(([c,l,x])=>`<div class="${c}"><span>${l}</span><span class="t"><span class="f" style="width:${x==null?0:Math.min(100,x)}%"></span></span><span class="v">${x==null?'n/a':pct(x)}</span></div>`).join('')}</div>
+    <dl class="facts2"><div><dt>${st.p||st.c?'Rank':'Compared'}</dt><dd>${rankTxt}</dd></div><div><dt>Patients included</dt><dd>${den?fmt(den):'n/a'}</dd></div></dl>
+    ${impTxt}
+    ${m.sparse?'<p class="flag">Few centers report this measure. Read it with care.</p>':''}
+    <div class="p-links"><a class="btn btn-line btn-small tomap" href="#mapbox">Back to the map &uarr;</a>${st.c?`<button class="btn btn-line btn-small" type="button" data-go="state">All of ${S[byK[st.c].st].name}</button>`:''}<a class="btn btn-line btn-small" href="#picture">See all 19 measures</a><a class="btn btn-line btn-small" href="#list">${st.p?'Rank the health centers':'Rank the states'}</a></div>`;
+  document.querySelector('[data-go=state]')?.addEventListener('click',()=>go(byK[st.c].st,null));
+}
+
+/* whole picture */
+function picture(){
+  const place = st.c?byK[st.c].n : st.p?S[st.p].name:'United States';
+  document.getElementById('wp-title').textContent = `Every measure at once: ${place}.`;
+  const gaps = (st.p||st.c) ? D.measures.filter(m=>!m.sparse).map(m=>{ const v=st.c?cRate(byK[st.c],m.k):sRate(st.p,m.k); return v==null?null:{m,v,d:(v-us(m.k))*m.dir}; }).filter(x=>x&&x.d<=-3).sort((a,b)=>a.d-b.d).slice(0,3) : [];
+  document.querySelector('.wp-key').style.display = (st.p||st.c) ? 'flex' : 'none';
+  document.getElementById('wp-lede').innerHTML = (!st.p&&!st.c) ? 'Each dot is the U.S. health-center rate; the dashed line is the top-10% benchmark. Tap any row to map that measure.' : (gaps.length?`<b>Furthest behind the national rate here:</b> ${gaps.map(g=>`${g.m.label} (${Math.abs(dpts(g.v,us(g.m.k))).toFixed(1)} points worse)`).join(', ')}. `:(st.p||st.c)?'<b>No measure here is 3 or more points behind the national rate.</b> ':'')+'Each dot is this place. The grey tick is the national rate; the dashed line is the top-10% benchmark. Tap a row to map that measure.';
+  let h='', g='';
+  let ms=D.measures.slice();
+  if(st.order==='gap'){ const val=m=>st.c?cRate(byK[st.c],m.k):st.p?sRate(st.p,m.k):us(m.k); ms.sort((a,b)=>{ const x=val(a),y=val(b); if(x==null) return 1; if(y==null) return -1; return (x-us(a.k))*a.dir-(y-us(b.k))*b.dir; }); }
+  ms.forEach(m=>{
+    if(st.order==='cat'&&m.group!==g){ g=m.group; h+=`<p class="wp-grp">${g}</p>`; }
+    const v = st.c?cRate(byK[st.c],m.k) : st.p?sRate(st.p,m.k) : us(m.k);
+    const d = v==null?null:(v-us(m.k))*m.dir, c=cls(v,m.k);
+    const chip = v==null?`<span class="chip n">${st.c&&wh(byK[st.c],m.k)?'not published':'too few to report'}</span>` : (!st.p&&!st.c)?'<span class="chip n">national</span>' : d<=-3?`<span class="chip w">${Math.abs(dpts(v,us(m.k))).toFixed(1)} worse</span>`: d>=3?`<span class="chip b">${Math.abs(dpts(v,us(m.k))).toFixed(1)} better</span>`:`<span class="chip n">${Math.abs(dpts(v,us(m.k)))<0.05?'level':Math.abs(dpts(v,us(m.k))).toFixed(1)+(d>0?' better':' worse')}</span>`;
+    h+=`<div class="wp-row" role="button" tabindex="0" data-m="${m.k}" aria-current="${m.k===st.m}" aria-label="${m.label}: ${v==null?'not reported':pct(v)}"><span class="l">${m.label}${m.dir<0?'<span class="lib">lower is better</span>':''}<small>${m.who.replace(' (lower is better)','')}</small></span>
+      <span class="tr" aria-hidden="true"><span class="us" style="left:${us(m.k)}%"></span><span class="bm" style="left:${m.bench}%"></span>${v==null?'':`<span class="me" style="left:${v}%;background:${col(c==='near'?'farabove':c)}"></span>`}</span>
+      <span class="v">${v==null?'—':pct(v)}</span>${chip}</div>`;
+  });
+  document.getElementById('wp').innerHTML=h;
+}
+document.querySelector('.wp-tools .seg2').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; st.order=b.dataset.o; document.querySelectorAll('.wp-tools button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); picture(); };
+document.getElementById('wp').addEventListener('click',e=>{ const r=e.target.closest('.wp-row'); if(r){ st.m=r.dataset.m; render(); document.getElementById('mapbox').scrollIntoView({behavior:'smooth',block:'center'}); } });
+document.getElementById('wp').addEventListener('keydown',e=>{ const r=e.target.closest('.wp-row'); if(r&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); r.click(); } });
+
+/* table */
+let rows=[];
+function table(){
+  const k=st.m, m=M[k]; const t=document.getElementById('tbl');
+  if(st.p){
+    document.getElementById('tbl-kicker').textContent=`${S[st.p].name} · ${m.label}`;
+    document.getElementById('tbl-title').textContent=`Every health center in ${S[st.p].name}.`;
+    rows=C.filter(c=>c.st===st.p).map(c=>({id:c.k,name:c.n,sub:c.city,set:c.u==='U'?'Urban':c.u==='R'?'Rural':'',rate:cRate(c,k),wh:wh(c,k),n:c.m[k]?.[1]||0,ns:c.ns}));
+  } else {
+    document.getElementById('tbl-kicker').textContent=`Every state · ${m.label}`;
+    document.getElementById('tbl-title').textContent='States and territories, ranked.';
+    rows=Object.entries(S).map(([s,v])=>({id:s,name:v.name,sub:'',set:'',rate:v.m[k]?v.m[k][0]:null,n:v.m[k]?v.m[k][1]:0,ns:v.nc}));
+  }
+  const {k:sk,d}=st.sort;
+  rows.sort((a,b)=>{ if(sk==='name') return a.name.localeCompare(b.name)*d; const x=a[sk], y=b[sk]; if(x==null) return 1; if(y==null) return -1; return (x-y)*d*(sk==='rate'?m.dir:1); });
+  const lim = st.showAll?rows.length:25;
+  const head = st.p?[['name','Health center'],['set','Setting'],['rate','Rate'],['n','Patients'],['ns','Sites']]:[['name','State or territory'],['rate','Rate'],['n','Patients'],['ns','Centers']];
+  t.innerHTML=`<thead><tr><th scope="col">#</th>${head.map(([k2,l])=>`<th scope="col" class="${['rate','n','ns'].includes(k2)?'num':''} ${k2==='set'?'hide-s':''}"><button data-k="${k2}" aria-label="Sort by ${l}">${l}${st.sort.k===k2?(st.sort.d>0?' ↑':' ↓'):''}</button></th>`).join('')}</tr></thead><tbody>`+
+   rows.slice(0,lim).map((r,i)=>`<tr data-id="${r.id}" tabindex="0"><td>${r.rate==null?'':i+1}</td><td><span class="sw" style="background:${col(cls(r.rate,k))}"></span><span class="nm">${r.name}</span>${r.sub?`<br><small style="color:var(--soft)">${r.sub}</small>`:''}</td>${st.p?`<td class="hide-s">${r.set}</td>`:''}<td class="num"><b>${r.rate==null?(r.wh?'not published':'n/a'):pct(r.rate)}</b></td><td class="num">${r.n?fmt(r.n):'n/a'}</td><td class="num">${r.ns}</td></tr>`).join('')+'</tbody>';
+  const more=document.getElementById('more'); more.hidden=rows.length<=25; more.textContent=st.showAll?'Show the first 25':`Show all ${rows.length}`;
+}
+document.getElementById('more').onclick=()=>{ st.showAll=!st.showAll; table(); };
+document.getElementById('tbl').addEventListener('click',e=>{ const b=e.target.closest('th button'); if(b){ const k=b.dataset.k; st.sort = st.sort.k===k?{k,d:-st.sort.d}:{k,d:k==='name'?1:-1}; table(); return; } const tr=e.target.closest('tbody tr'); if(tr){ const id=tr.dataset.id; if(st.p) go(st.p,id); else go(id,null); document.getElementById('mapbox').scrollIntoView({behavior:'smooth',block:'center'}); } });
+document.getElementById('tbl').addEventListener('keydown',e=>{ const tr=e.target.closest('tbody tr'); if(tr&&e.key==='Enter') tr.click(); });
+document.getElementById('csv').onclick=()=>{ const m=M[st.m]; const lines=[['reporting_year','id','name','place','setting','measure_key','measure','rate_percent','patients_in_measure',st.p?'sites':'centers','national_rate_percent','p90_center_percent','lower_is_better','source']].concat(rows.map(r=>[2025,r.id,r.name,r.sub||'',r.set,m.k,m.label,r.rate??'',r.n||'',r.ns,us(m.k),m.bench,m.dir<0,'HRSA UDS H80-2025; HSREP Gap Map'])); const csv=lines.map(l=>l.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n'); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download=`hsrep-gap-map-${st.m}-${st.p||'US'}-2025.csv`; a.click(); };
+
+/* crumbs + search */
+function crumbs(){
+  const c=document.getElementById('crumbs'); let h='';
+  const parts=[['United States',null,null]]; if(st.p) parts.push([S[st.p].name,st.p,null]); if(st.c) parts.push([byK[st.c].n,st.p,st.c]);
+  h=parts.map((p,i)=> i===parts.length-1?`<span class="here" aria-current="location">${p[0]}</span>`:`<button type="button" data-p="${p[1]||''}" data-c="${p[2]||''}">${p[0]}</button><span class="sep" aria-hidden="true">›</span>`).join('');
+  c.innerHTML=h;
+}
+document.getElementById('crumbs').onclick=e=>{ const b=e.target.closest('button'); if(b) go(b.dataset.p||null,b.dataset.c||null); };
+const q=document.getElementById('q'), sugg=document.getElementById('sugg'); let hits=[], hi=-1;
+const idx=[...Object.entries(S).map(([s,v])=>({t:v.name,s:'State',p:s,c:null,x:(v.name+' '+s).toLowerCase()})), ...C.map(c=>({t:c.n,s:`${c.city}, ${c.st}`,p:c.st,c:c.k,x:(c.n+' '+c.city+' '+c.st).toLowerCase()}))];
+q.addEventListener('input',()=>{ const v=q.value.trim().toLowerCase(); hi=-1; if(v.length<2){ sugg.classList.remove('on'); q.setAttribute('aria-expanded','false'); return; }
+  const ws=v.split(/\s+/); hits=idx.filter(i=>ws.every(w=>i.x.includes(w))).sort((a,b)=>(a.c?1:0)-(b.c?1:0)||a.t.localeCompare(b.t)).slice(0,10);
+  sugg.innerHTML=hits.length?hits.map((h,i)=>`<button type="button" role="option" id="o${i}" data-i="${i}" aria-selected="false"><span>${h.t}</span><small>${h.s}</small></button>`).join(''):'<p style="padding:10px 14px;margin:0;color:var(--soft)">No match</p>'; sugg.classList.add('on'); q.setAttribute('aria-expanded','true'); });
+q.addEventListener('keydown',e=>{ if(!sugg.classList.contains('on')) return; const bs=[...sugg.querySelectorAll('button')]; if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); hi=(hi+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length; bs.forEach((b,i)=>b.setAttribute('aria-selected',String(i===hi))); q.setAttribute('aria-activedescendant','o'+hi); } if(e.key==='Enter'&&bs.length){ e.preventDefault(); (bs[hi>=0?hi:0]).click(); } });
+sugg.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const h=hits[+b.dataset.i]; q.value=''; sugg.classList.remove('on'); q.setAttribute('aria-expanded','false'); go(h.p,h.c); document.getElementById('mapbox').scrollIntoView({behavior:'smooth',block:'center'}); };
+
+function pick(){ const box=document.getElementById('pickc'), sel=document.getElementById('csel'); if(!st.p){ box.style.display='none'; return; } const list=C.filter(c=>c.st===st.p).sort((a,b)=>a.n.localeCompare(b.n)); box.style.display='flex'; document.getElementById('seeres').hidden=!st.c; sel.innerHTML='<option value="">Choose one of '+list.length+'</option>'+list.map(c=>{ const v=cRate(c,st.m); return `<option value="${c.k}"${c.k===st.c?' selected':''}>${c.n} · ${v==null?(wh(c,st.m)?'not published':'too few'):pct(v)} · ${c.city}</option>`; }).join(''); }
+document.getElementById('lgmore').onclick=e=>{ const L=document.getElementById('legend'), o=L.classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded',String(o)); e.currentTarget.textContent=o?'Hide the color guide':'What do the colors and dot sizes mean?'; };
+document.getElementById('csel').onchange=e=>{ if(e.target.value) go(st.p,e.target.value); };
+function go(p,c){ st.p=p; st.c=c; st.showAll=false; if(p) explored=true; render(); }
+/* 20-second tour */
+const TOUR=[['#mbtn','1 of 4 · Choose the health measure you want to explore. There are 19, grouped by topic.'],['#legend','2 of 4 · Read the colors: coral is behind the U.S. rate, navy is ahead.'],['#mapbox','3 of 4 · Select a state to zoom in, then a dot to open a health center. Or use search.'],['#panel','4 of 4 · Read the result: the rate, how it compares, and how many more people could be reached.']];
+let tIdx=-1, tEl=null;
+function tourShow(){ if(tEl) tEl.remove(); document.querySelectorAll('.tour-hl').forEach(x=>x.classList.remove('tour-hl')); if(tIdx<0||tIdx>=TOUR.length){ tIdx=-1; try{localStorage.setItem('gm-tour','done')}catch(e){} return; }
+  const [sel,txt]=TOUR[tIdx], t=document.querySelector(sel); t.classList.add('tour-hl'); t.scrollIntoView({block:'center',behavior:'smooth'});
+  tEl=document.createElement('div'); tEl.className='pop tourpop'; tEl.setAttribute('role','dialog'); tEl.setAttribute('aria-live','polite');
+  tEl.innerHTML=`<p style="margin:0">${txt}</p><div class="tnav"><button type="button" data-t="skip">Skip</button>${tIdx>0?'<button type="button" data-t="back">Back</button>':''}<button type="button" data-t="next" class="tnext">${tIdx===TOUR.length-1?'Done':'Next'}</button></div>`;
+  document.body.append(tEl); setTimeout(()=>{ const r=t.getBoundingClientRect(); const w=Math.min(320,innerWidth-24); tEl.style.width=w+'px'; tEl.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+scrollX+16))+'px'; tEl.style.top=(r.top+scrollY+Math.min(r.height-10,60))+'px'; tEl.querySelector('.tnext').focus({preventScroll:true}); },350); }
+document.getElementById('tourbtn').onclick=()=>{ tIdx=0; tourShow(); };
+document.addEventListener('click',e=>{ const b=e.target.closest('.tourpop button'); if(!b) return; const a=b.dataset.t; tIdx = a==='next'?tIdx+1 : a==='back'?tIdx-1 : TOUR.length; tourShow(); });
+function render(){
+  const m=M[st.m]; document.getElementById('mlabel').textContent=m.label; document.getElementById('mgroup').textContent=m.group;
+  buildSheet(); paintMap(); panel(); picture(); table(); crumbs(); pick(); push();
+  const stage = st.c ? 3 : st.p ? 3 : (st.m!=='crc'||explored) ? 2 : 1;
+  document.getElementById('starts').style.display = (st.p||explored) ? 'none' : 'flex';
+
+  document.querySelectorAll('#steps3 li').forEach(li=>{ const n=+li.dataset.s; li.classList.toggle('on',n===stage); li.classList.toggle('done',n<stage); });
+}
+render();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>HSREP initiative preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.hero{padding-block:clamp(28px,5vw,64px) clamp(36px,5vw,64px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,4.5vw,64px);align-items:center;margin-top:6px}
+.hero .h1{font-size:clamp(38px,5.4vw,68px);line-height:1.05;max-width:11em}
+.hero .lede{margin-top:22px;max-width:31em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.sub-cta a{color:var(--navy);font-weight:600}
+.routecard{margin:0;background:var(--band);color:var(--band-ink);border-radius:14px;padding:20px 20px 16px}
+.rc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.rc-head h2{font:600 15px/1.3 var(--text);color:#fff;letter-spacing:0;margin:0}
+.seg{display:inline-flex;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:3px}
+.seg button{font:600 13.5px/1 var(--text);border:0;background:transparent;color:#C9D5E3;padding:9px 13px;border-radius:999px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:#fff;color:#1C2E4A}
+#route{height:470px;margin-top:6px}
+.route-note{font-size:14.5px;color:#D7E1EC;margin:4px 0 0;line-height:1.45;min-height:2.9em}
+.route-fine{font-size:12.5px;color:#93A5BA;margin:6px 0 0}
+.facts4{display:grid;grid-template-columns:1.3fr repeat(4,minmax(0,1fr));margin:clamp(32px,4vw,48px) 0 0;border-top:2px solid var(--navy)}
+.facts4 div{padding:14px 18px 0 0}
+.facts4 dt{font:600 22px/1.2 var(--display);color:var(--navy)}
+.facts4 dd{margin:3px 0 0;font-size:14.5px;color:var(--soft);line-height:1.4}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.routecard{max-width:520px}}
+@media (max-width:620px){.facts4{grid-template-columns:repeat(2,minmax(0,1fr))}.facts4 .cost{grid-column:1/-1}.facts4 div{padding-bottom:12px}.routecard{padding:16px 14px 14px}
+.hero .wrap{display:flex;flex-direction:column}.hero-grid{display:contents}.hero .kicker{order:0}.hero-copy{order:1}.facts4{order:2;margin-top:28px}.routecard{order:3;margin-top:28px}}
+.bars{display:grid;gap:44px}
+.stat-row{display:flex;align-items:baseline;gap:16px;margin-bottom:14px}
+.stat-row .big{font:600 clamp(42px,5vw,56px)/1 var(--display);color:var(--navy);flex:none;font-variant-numeric:tabular-nums}
+.stat-row span{font-size:15px;color:var(--ink);line-height:1.4;max-width:24em}
+.track{position:relative;height:18px;border-radius:2px;background:var(--panel)}
+.fill{position:absolute;inset:0 auto 0 0;border-radius:2px;background:var(--navy)}
+.range{position:absolute;top:0;bottom:0;border-radius:0;background:var(--slate);border-left:3px solid var(--navy);border-right:3px solid var(--navy)}
+.tick{position:absolute;top:-8px;bottom:-8px;border-left:3px solid var(--navy)}
+.inbar{position:absolute;top:50%;transform:translateY(-50%);font-weight:700;font-size:16px}
+.scale{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin-top:8px}
+.bar-note{font-size:13.5px;color:var(--soft);margin:10px 0 0;line-height:1.5}
+.track{margin-top:34px}
+.tlabel{position:absolute;top:-30px;transform:translateX(-50%);margin-left:-8px;font-size:13.5px;font-weight:700;color:var(--navy);white-space:nowrap}
+.steps{display:flex;align-items:flex-start;gap:0;margin:26px 0 30px;max-width:620px}
+.steps .s{display:flex;flex-direction:column;align-items:flex-start;gap:6px;flex:1}
+.steps .s i{width:16px;height:16px;border-radius:50%;border:4px solid var(--navy);background:var(--bg);position:relative;z-index:1}
+.steps .s.g i{border-color:var(--green)}
+.steps .s b{font-size:15px;color:var(--navy)}
+.steps .s span{font-size:14px;color:var(--soft);line-height:1.3;padding-right:10px}
+.steps .s:not(:last-child) i::after{content:"";position:absolute;left:12px;top:2px;width:calc(var(--gap,140px));height:4px;background:var(--navy)}
+.demo{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media (max-width:900px){.demo{grid-template-columns:1fr}}
+.wl{border:1px solid var(--rule);border-radius:8px;background:var(--bg);box-shadow:0 8px 16px -12px rgba(28,46,74,.25);overflow:hidden}
+.wl-head{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--rule)}
+.wl-head b{font-size:15px;color:var(--navy)}
+.wl-head small{font-size:13px;color:var(--soft);display:block;font-weight:500}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:12.5px;font-weight:600;padding:5px 9px;border-radius:999px;background:var(--panel);color:var(--navy);white-space:nowrap}
+.pill.c{background:var(--coral-wash);color:var(--coral)}
+.wl-row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:14px;align-items:start;padding:18px 20px;min-height:80px;box-sizing:border-box;border-bottom:1px solid var(--rule)}
+.wl-row:last-child{border-bottom:0}
+.wl-row.on{background:light-dark(#FBFCFE,#111D2E);box-shadow:inset 4px 0 0 var(--coral)}
+.rank{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--navy);color:var(--bg)}
+.id{font-weight:700;color:var(--navy);font-size:16px}
+.why{font-size:14px;color:var(--soft);line-height:1.45}
+.mark{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--navy);color:var(--bg);font-size:11px;font-weight:700;margin-left:6px;vertical-align:2px}
+.next{font-size:14px;font-weight:700;color:var(--navy);text-align:right;line-height:1.35}
+.approve{display:flex;align-items:center;gap:10px;}.approve .mark{flex:none}.approve{padding:12px 18px;background:var(--panel);font-size:13.5px;color:var(--navy);font-weight:600}
+.founder{display:grid;grid-template-columns:132px minmax(0,1fr);gap:22px;align-items:start;margin:0;padding:0}
+.founder img{width:132px;height:165px;object-fit:cover;border-radius:8px}
+.f-name{margin:0;color:#fff;font:600 23px/1.2 var(--display)}
+.f-cred{margin:4px 0 0;color:#C9D5E3;font-weight:600;font-size:15px}
+.f-bio{margin:12px 0 0;color:#D7E1EC;font-size:15.5px;line-height:1.55}
+.f-contact{margin:12px 0 0;color:#AFC0D3;font-size:14px}
+.ask-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:start}
+.ask-steps{display:grid;gap:12px;margin:24px 0 0;padding:0;list-style:none}
+.ask-steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:center;color:#E3EAF3;font-size:17px}
+.ask-steps li span{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.7);display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff}
+@media (max-width:900px){.ask-grid{grid-template-columns:1fr}}
+.atlas-teaser{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media (max-width:900px){.atlas-teaser{grid-template-columns:1fr}}
+.dest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin-top:18px;border-top:1px solid var(--rule)}
+.dest a{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--rule);text-decoration:none;font-weight:600;color:var(--navy)}
+.dest a:hover{color:var(--coral)}
+@media (max-width:520px){.dest{grid-template-columns:1fr}}
+#mini{height:290px}
+@media (max-width:560px){.tlabel{font-size:12.5px}.wl-row{grid-template-columns:34px minmax(0,1fr)}.wl-row .next{grid-column:2;text-align:left;margin-top:-6px}.next br{display:none}.wl-head .pills{width:100%}.founder{grid-template-columns:96px minmax(0,1fr);gap:16px}.founder img{width:96px;height:120px}.f-name{font-size:20px}}
+@media (max-width:719px){.hero .lede{font-size:18px}}
+.faq-more{display:contents}.faq-more[hidden]{display:none}.faq-toggle{margin-top:22px}
+</style>
+</head>
+<body>
+<div class="pv-banner" role="note" style="background:#B8402C;color:#fff;font:600 13px/1.4 Inter,system-ui,sans-serif;padding:7px 16px;text-align:center">Preview for review, not public. The live site is unchanged.</div>
+
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="HSREP home"><img class="logo-light" src="logo.svg" alt="HSREP, Health System Resilience and Economic Protection"><img class="logo-dark" src="logo-dark.svg" alt="HSREP, Health System Resilience and Economic Protection"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="https://hsraep.org/season-1.html">Season 1</a>
+      <a href="https://hsraep.org/articles.html">Articles</a>
+      <a href="#top" aria-current="page">Initiative</a>
+      <a href="atlas.html">Atlas</a>
+      <a href="https://hsraep.org/about.html">About</a>
+    </nav>
+    <details class="mnav"><summary aria-label="Open menu">Menu</summary><div class="mnav-list">
+      <a href="index.html">Initiative</a><a href="atlas.html">Atlas</a><a href="gap-map.html">Gap Map</a><a href="evaluators.html">For evaluators</a><a href="funders.html">For funders</a><a href="https://hsraep.org/about.html">About HSREP</a>
+    </div></details>
+    <a class="btn btn-primary btn-small" href="#ask">Get a gap readout</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="kicker"><i></i>Colorectal cancer screening · A proposed pilot, looking for its first Michigan host clinic</div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1 class="h1">From a recommended test to a finished one.</h1>
+        <p class="lede">Health centers know how to get people screened for colorectal cancer. Care breaks at follow-through: kits that never come back, and positive tests that never reach a colonoscopy. I help your own staff close both gaps, one week at a time.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#ask">Get a free gap readout</a>
+          <a class="btn btn-line" href="https://hsraep.org/tour.html">Watch the 2.5-minute tour</a>
+        </div>
+        <span class="sub-cta">Two numbers from your records. No patient data. <a href="#routine">See the weekly routine</a></span>
+      </div>
+      <figure class="routecard" aria-labelledby="route-cap">
+        <div class="rc-head">
+          <h2 id="route-cap">One patient's path</h2>
+          <div class="seg" role="group" aria-label="Show the path">
+            <button type="button" id="b-today" aria-pressed="true">Common gaps</button>
+            <button type="button" id="b-routine" aria-pressed="false">Proposed routine</button>
+          </div>
+        </div>
+        <div class="fig" id="route" role="img" aria-label="A patient's path from due for screening to a finished follow-up. A negative result ends screening until the next one is due. Two breaks: kits that never come back, and positive tests that never reach a colonoscopy."></div>
+        <p class="route-note" id="route-note">People drop out at two breaks. Switch to see where the proposed routine steps in.</p>
+        <p class="route-fine">An illustration of the care path, not pilot results.</p>
+      </figure>
+    </div>
+    <dl class="facts4" aria-label="The pilot at a glance">
+      <div class="cost"><dt>$8,000 to $10,000</dt><dd>for a 3-month trial run, paid by the clinic or a grant</dd></div>
+      <div><dt>12 months</dt><dd>at one health center, if you continue</dd></div>
+      <div><dt>Month three</dt><dd>you decide to continue or stop</dd></div>
+      <div><dt>Your staff</dt><dd>make every call, no new hires</dd></div>
+      <div><dt>Your data</dt><dd>stays on your systems</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="chapter" id="problem">
+  <div class="wrap grid">
+    <div class="c-5">
+      <div class="kicker coral"><i></i>Where care breaks</div>
+      <h2 class="h2">Only half of eligible adults at Michigan health centers are up to date.</h2>
+      <p class="lede" style="margin-top:18px">The second break is quieter. When a stool test comes back positive, many people never get the colonoscopy that tells them what it means.</p>
+      <p style="margin:0"><a href="gap-map.html#m=crc&p=MI" style="font-weight:600;color:var(--navy)">Find your center on the Gap Map →</a></p>
+    </div>
+    <div class="c-7 bars" style="padding-top:8px">
+      <div>
+        <div class="stat-row"><b class="big num">48.7%</b><span>of eligible adults at Michigan health centers are up to date on colorectal screening, 2025</span></div>
+        <div class="track" role="img" aria-label="48.7 percent up to date, against a 72.8 percent target">
+          <div class="fill" style="width:48.74%"></div>
+          <div class="tick" style="left:72.8%"></div><span class="tlabel" style="left:72.8%">Target 72.8%</span>
+        </div>
+        <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+        <p class="bar-note">HRSA UDS, ages 45 to 75 (counted from age 46 by year end). The target is Healthy People 2030 objective C-07, also ages 45 to 75 but measured by a national survey, so the two are close measures, not identical ones. 34 of the 35 centers with a published rate are below it; HRSA withheld the other four centers' rates.</p>
+      </div>
+      <div>
+        <div class="stat-row"><b class="big num">51%</b><span>of people with a positive stool test had the follow-up colonoscopy within 180 days, across 39 U.S. health systems</span></div>
+        <div class="track" role="img" aria-label="51 percent had the colonoscopy within 180 days">
+          <div class="fill" style="width:51.4%"></div>
+        </div>
+        <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+        <p class="bar-note">51.4% of 32,769 patients, 2017 to 2020; 56% within a year (Mohl and colleagues, <i>JAMA Network Open</i>, 2023). Studies inside federally qualified health centers report less: 33% to 53% within a year.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="routine">
+  <div class="wrap">
+    <div class="kicker"><i></i>What your staff do</div>
+    <h2 class="h2">One weekly list to catch missed follow-ups.</h2>
+    <p class="lede" style="margin-top:18px">Your outreach staff work from one list: who is overdue, why, and what help fits. I work beside your team about twenty hours a week for the first three months.</p>
+    <div class="steps" aria-label="The weekly routine">
+      <div class="s"><i></i><b>Find</b><span>who is overdue</span></div>
+      <div class="s"><i></i><b>Rank</b><span>by three plain rules</span></div>
+      <div class="s"><i></i><b>Act</b><span>help that fits the reason</span></div>
+      <div class="s g"><i></i><b>Close</b><span>record the finished test</span></div>
+    </div>
+    <div class="demo">
+      <div class="wl" aria-label="Sample weekly list with invented patients">
+        <div class="wl-head"><div><b>This week's list</b><small>Invented patients from the demo</small></div><div class="pills"><span class="pill">14 kits overdue</span><span class="pill">9 positives waiting</span><span class="pill c">2 past 180 days</span></div></div>
+        <div class="wl-row on"><span class="rank">1</span><div><div class="id">P-1407<span class="mark">A</span></div><div class="why">Positive test 210 days ago, past the 180-day window. No missed visits. Speaks Arabic, prefers a phone call.</div></div><div class="next">Book an <br>interpreter<span class="mark">B</span></div></div>
+        <div class="wl-row"><span class="rank">2</span><div><div class="id">P-1000</div><div class="why">Positive test 194 days ago. Two missed visits.</div></div><div class="next">Call and <br>help book</div></div>
+        <div class="wl-row"><span class="rank" style="background:var(--panel);color:var(--navy)">3</span><div><div class="id">Kits not back yet</div><div class="why">Sorted by days overdue, each with the reason the person gave.</div></div><div class="next">Remind in <br>their language</div></div>
+        <div class="approve"><span class="mark" style="margin:0">C</span>Every message waits for a named person on your staff to approve it.</div>
+      </div>
+      <ol class="notes">
+        <li><span class="n">A</span><div><b>Why this person is first</b><p>The longest wait since a positive test, already past the 180-day window. Anyone on staff can see why.</p></div></li>
+        <li><span class="n">B</span><div><b>Help that fits the reason</b><p>Not the same reminder for everyone: an interpreter, help booking, a ride, a kit in the mail.</p></div></li>
+        <li><span class="n">C</span><div><b>Nothing goes out unchecked</b><p>Your staff make the calls and approve every message. No AI in the first pilot.</p></div></li>
+        <li><div style="grid-column:2"><a class="btn btn-line btn-small" href="https://hsraep.org/dashboard-demo.html">Open the worklist demo</a></div></li>
+      </ol>
+    </div>
+    <div class="staff" aria-label="Staff time for a panel of a few hundred overdue patients">
+      <div><b class="num">5 to 8 hours</b><span>a week from outreach staff</span></div>
+      <div><b class="num">30 minutes</b><span>a week from your quality lead</span></div>
+      <div><b>Half a day</b><span>once, from IT, to set up the file</span></div>
+      <div><b>No new hires</b><span>for a panel of a few hundred overdue patients</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter wash-green" id="year">
+  <div class="wrap">
+    <div class="kicker"><i></i>Your year</div>
+    <h2 class="h2">You decide at month three. Nothing continues by default.</h2>
+    <p class="lede" style="margin-top:18px">The first three months are a trial run that tests whether your staff can run the routine and keep follow-ups moving. Three months cannot show that screening rates rose. Then you choose to keep going or stop.</p>
+    <ol class="yr" aria-label="Your year">
+      <li class="n"><b>Set up, before month 1</b><span>Up to three months</span><span>Agreement, data file, plan</span></li>
+      <li class="n"><b>Trial run, months 1 to 3</b><strong class="num">About $8,000 to $10,000</strong><span>Do kits come back? Are positives booked for a colonoscopy?</span></li>
+      <li class="d"><i class="vline" aria-hidden="true"></i><b>Month 3</b><span>You decide: keep going, or stop. Both are a normal result of a trial run.</span><span class="stop"><b>Or stop</b>Back to how you worked. Nothing more is billed.</span></li>
+      <li class="g"><b>Months 4 to 12, if you continue</b><strong class="num">About $45,000 to $60,000 more</strong><span>I coach, your staff lead. Readouts at months 6 and 12.</span></li>
+      <li class="g end"><b>Yours to keep</b><span>Your staff run it alone.</span></li>
+    </ol>
+    <p class="small" style="margin:34px 0 0;max-width:62em">Planning ranges for my time under a written agreement; the exact figure depends on the hours we agree. About $53,000 to $70,000 for the full year if you continue. Paid by your clinic, or by a funder's grant to your clinic (<a href="funders.html">funding options</a>). Kits, postage and texts stay on your budget, as now. HSREP adds no fee.</p>
+  </div>
+</section>
+
+<section class="chapter" id="data">
+  <div class="wrap grid">
+    <div class="c-5">
+      <div class="kicker"><i></i>Your patients, your data</div>
+      <h2 class="h2">Patient names never leave your clinic.</h2>
+      <p class="lede" style="margin-top:18px">I work from a coded file on your own storage, through an account you issue and switch off when the pilot ends.</p>
+      <p class="small">A coded file is not automatically de-identified in the legal sense. Whether you need a business associate agreement or a limited data set is for your privacy officer and counsel to decide, before anything starts.</p>
+    </div>
+    <div class="c-7"><div class="dmap" role="group" aria-label="Where the data lives">
+      <div class="inside"><p class="dlab">Inside your clinic</p>
+        <div class="node"><b>Your health records</b><span>Names, record numbers, and the key that links codes to people</span></div>
+        <i class="arr" aria-hidden="true"></i>
+        <div class="node"><b>A coded nightly file</b><span>19 columns, no names or dates, on your own storage</span></div>
+        <i class="arr" aria-hidden="true"></i>
+        <div class="node g"><b>The weekly list</b><span>Your staff call. I work in it through an account you issue.</span></div>
+      </div>
+      <div class="outside"><p class="dlab out">Outside</p>
+        <div class="node o"><b>HSREP</b><span>Nothing is copied. My access ends with the pilot.</span></div>
+        <div class="node o"><b>An evaluator, if confirmed</b><span>A separate de-identified extract, under its own agreement</span></div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+
+
+<section class="chapter band" id="ask">
+  <div class="wrap">
+    <div class="ask-grid">
+      <div>
+        <h2 class="h2">Could your clinic be the first?</h2>
+        <p class="lede" style="margin-top:18px">Start with two numbers from your records. I send back a one-page readout of your follow-up gap.</p>
+        <ol class="ask-steps">
+          <li><span>1</span><div>Positive stool tests in patients aged 45 to 75, over 12 months that ended at least six months ago</div></li>
+          <li><span>2</span><div>How many of them had a completed colonoscopy within 180 days of the test</div></li>
+        </ol>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:contact@hsraep.org?subject=Two%20counts%20for%20a%20gap%20readout">Get a free gap readout</a>
+          <a class="btn btn-line" href="https://hsraep.org/pilot-fit.html">Check your fit in 2 minutes</a>
+        </div>
+        <span class="sub-cta">Just the two numbers, no patient data. Or <a href="https://calendly.com/shafaat-alic/30min" style="color:#fff">book 30 minutes</a>, or <a href="https://hsraep.org/initiative.html" style="color:#fff">ask a question first</a>.</span>
+      </div>
+      <figure class="founder">
+        <img src="founder.jpg" alt="Md Shafaat Ali Choyon" width="150" height="188">
+        <figcaption>
+          <p class="f-name">Md Shafaat Ali Choyon</p>
+          <p class="f-cred">MBA, MCIM, MPH, CHES® · Initiative lead</p>
+          <p class="f-bio">MPH in Health Education and Promotion, Eastern Michigan University. As Chief Operating Officer of Laser Treat Group, a multi-clinic group in Dhaka, I introduced patient satisfaction tracking, and patient retention rose 13%.</p>
+          <p class="f-contact">contact@hsraep.org · (734) 219-1480</p>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="status" aria-label="Where the initiative stands">
+      <div><b>Status</b><span>Proposed. First host clinic sought.</span></div>
+      <div><b>Evaluation</b><span>Independent partner sought.</span></div>
+      <div><b>Protocol</b><span>Agreed before anything starts.</span></div>
+      <div><b>Results</b><span>Published whichever way they go.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="questions">
+  <div class="wrap">
+    <div class="kicker"><i></i>Plain answers</div>
+    <h2 class="h2">Questions clinics ask.</h2>
+    <p class="lede" style="margin-top:14px">The five questions clinics ask first. The other nine are one click away.</p>
+    <div class="faq">
+<details class="faq-item"><summary>Is the colorectal-cancer screening pilot running yet?</summary><div class="faq-a"><div class="body">No. The pilot is proposed and in development. Nothing has been deployed, and all operational designs shown here are illustrative.</div></div></details>
+<details class="faq-item"><summary>What happens if we stop at month three?</summary><div class="faq-a"><div class="body">Months 1 to 3 are a feasibility phase. They show whether the routine can run: kits sent and returned, positive tests navigated and booked, days from a positive test to a booked colonoscopy, staff hours used, and whether the nightly file arrives complete. At month three the clinic and the founder review those measures together. In the page's words: "If the feasibility measures are met, you decide whether to continue to month twelve. If not, we stop. Nothing continues by default, and nothing is billed after the month you stop." If it does not work, the site goes back to how it worked before, and the negative result is published.</div></div></details>
+<details class="faq-item"><summary>What would our staff do each week, and is the founder on site?</summary><div class="faq-a"><div class="body">The page's working estimate, for a panel of a few hundred overdue patients: five to eight hours a week of outreach staff time in the feasibility phase, 30 minutes a week from the quality-improvement lead, and about half a day, once, from the IT lead to map the file. No new hires. Staff make the calls, mail the kits and navigate patients. The founder, as implementation lead, gives about twenty hours a week in months 1 to 3, on site every other week and mostly on site in the first two weeks, then about thirty hours a week from month four, on site once a month.</div></div></details>
+<details class="faq-item"><summary>How patient data would be handled</summary><div class="faq-a"><div class="body">
+<p>The host site remains the covered entity and keeps the key that links codes to patients. The coded nightly file never leaves the host site&rsquo;s systems. It lands in a restricted folder on the site&rsquo;s own secure storage, and I work in it through an account the site issues, under the site&rsquo;s privacy policies. Nothing is copied to HSREP, and the site switches off that access when the pilot ends. The academic partner, once one is confirmed, receives a separate de-identified extract for the evaluation, under its own agreement with the site and its IRB&rsquo;s review. Whether that file, and HSREP&rsquo;s work beside clinic staff, needs a business associate agreement, a limited data set or another arrangement is for the host&rsquo;s privacy officer and counsel to determine. That determination comes before launch, not after.</p>
+<p>Consent and outreach run under the site&rsquo;s own policies. Operational materials will be reviewed by counsel before any launch.</p>
+</div></div></details>
+<details class="faq-item"><summary>How would a clinic benefit from hosting the pilot?</summary><div class="faq-a"><div class="body">The initiative page lists what a host would get: about twenty hours a week of hands-on work with the clinic's staff in the feasibility phase, and about thirty a week from month four if it continues, covering scripts that people act on, training, and a next step for every patient who stalls. A weekly list of who is overdue, and why. Co-authorship for the quality-improvement lead on what is published, by contribution (ICMJE), with the clinic named only if it chooses. An independent evaluation of a measure the clinic already reports. By month twelve the clinic's staff run the routine without the founder.</div></div></details>
+<div class="faq-more" id="faq-more" hidden>
+<details class="faq-item"><summary>What is the Prevention Adoption Initiative?</summary><div class="faq-a"><div class="body">It is a proposed, disease-agnostic toolkit that closes the gap between recommended and completed preventive care in safety-net settings, beginning with a colorectal-cancer screening pilot. It is in development; nothing has been deployed.</div></div></details>
+<details class="faq-item"><summary>What is the Prevention Adoption Gap?</summary><div class="faq-a"><div class="body">The distance between preventive care that is recommended and reimbursed and the care that is actually completed. The failure is adoption and execution, not the underlying science: people start a preventive pathway far more often than they finish it.</div></div></details>
+<details class="faq-item"><summary>Why track follow-up colonoscopy, not just the screening test?</summary><div class="faq-a"><div class="body">Because that is where the pathway breaks and where lives are lost. A positive stool test is only a warning; the diagnosis needs a follow-up colonoscopy, and across 39 U.S. health systems, only <b>51%</b> of positive tests led to one within 180 days (Mohl, <i>JAMA Network Open</i> 2023), and studies in federally qualified health centers report 33% to 53% within a year. In Italian screening-program data, people who never completed one were about <b>twice as likely to die</b> of colorectal cancer (hazard ratio 2.03; Zorzi, <i>Gut</i> 2022), and in a 70,124-patient Kaiser Permanente cohort the odds of advanced-stage disease beyond twelve months were more than three times those of a colonoscopy done within a month (Corley, <i>JAMA</i> 2017). Both are associations rather than measured causal effects. Most registries mark screening &ldquo;done&rdquo; at the stool test; this initiative treats an unresolved positive result as an open, time-critical item, aligned with COF-E, the follow-up measure NCQA has added for HEDIS MY2027 (colonoscopy after a positive test, ages 45 to 75; 180 days in the draft specification, to be confirmed against the final one). The <a href="https://hsraep.org/dashboard-demo.html">dashboard demo</a> shows that queue.</div></div></details>
+<details class="faq-item"><summary>Where would the first pilot run?</summary><div class="faq-a"><div class="body">No site is chosen yet. The pilot is designed for a safety-net setting in Southeast Michigan, because that is where the completion gap is widest and the toolkit can be tested under real constraints.</div></div></details>
+<details class="faq-item"><summary>How can an organization host or partner on the pilot?</summary><div class="faq-a"><div class="body">Organizations that own this problem (health systems, safety-net clinics, payers, or public-health agencies) can start a conversation through the platform to host the pilot, partner on it, or fund it.</div></div></details>
+<details class="faq-item"><summary>Does the first pilot use AI?</summary><div class="faq-a"><div class="body">No. The first site runs the completion loop on transparent rules: days overdue, days since a positive test, prior no-shows. Reminders and navigation are delivered by the site&rsquo;s own staff through its existing channels. A predictive, explainable model and conversational outreach are on the roadmap, to be considered only after a validated pilot, under the site&rsquo;s governance and a BAA. No patient messaging is automated in the first pilot.</div></div></details>
+<details class="faq-item"><summary>Who leads the pilot, and what is their background?</summary><div class="faq-a"><div class="body">The pilot is led by Md Shafaat Ali Choyon, MBA, MCIM, MPH, CHES®, founder of HSREP: seventeen years getting people to follow through, in health care since 2021. He holds an MPH in Health Education &amp; Promotion from Eastern Michigan University and CHES®. At Praava Health in Bangladesh he redesigned the diagnostic packages and launched Ghore Lab, a home sample-collection service, during COVID. As chief operating officer of Laser Treat Group, a multi-entity clinical group, he ran its ERP, BI and CRM systems; digitizing its operations cut about $0.5M a year in operating cost, and introducing patient satisfaction tracking lifted patient retention 13%. An independent evaluator, once confirmed, judges the pilot's result.</div></div></details>
+<details class="faq-item"><summary>Is the initiative specific to colorectal cancer?</summary><div class="faq-a"><div class="body">No. It is a disease-agnostic toolkit for closing preventive-care completion gaps. Colorectal-cancer screening completion is the default first demonstration, and the only one fully specified today.</div></div></details>
+<details class="faq-item"><summary>Can our clinic pilot a different gap, such as diabetes or blood pressure?</summary><div class="faq-a"><div class="body">Yes, one gap per pilot. Colorectal screening is ready now. The five gaps on the roadmap (the blood pressure recheck, the diabetic eye exam, the diabetic kidney tests, follow-up after an abnormal mammogram, follow-up after an abnormal cervical result) can be a clinic&rsquo;s first pilot instead, with extra setup before month one: their own data columns, scripts, sign-off from the clinic&rsquo;s clinical lead, and the evaluator, once one is confirmed, agreeing the measure. A clinic can also propose its own gap if it passes four tests: a guideline or quality measure recommends it; whether it is finished shows in the clinic&rsquo;s records; outreach staff, not a clinical decision, can move it; and it is one measure with one finish line. Treatment itself, such as managing an acute emergency or adjusting medication, is outside what the routine does. A pilot on another gap is named for that gap.</div></div></details>
+</div>
+    </div>
+    <button type="button" class="btn btn-line faq-toggle" id="faq-toggle" aria-controls="faq-more" aria-expanded="false">View all 14 questions</button>
+  </div>
+</section>
+
+<section class="chapter wash-panel" id="atlas">
+  <div class="wrap atlas-teaser">
+    <div>
+      <div class="kicker"><i></i>Everything else, on one map</div>
+      <h2 class="h2">Evaluator, funder or curious? Find your line.</h2>
+      <p class="lede" style="margin-top:18px">Every part of the initiative has a place on the atlas, from the evidence to the next care gaps.</p>
+      <a class="btn btn-line" href="atlas.html">Open the initiative atlas</a>
+    </div>
+    <div>
+      <div class="fig" id="mini" role="img" aria-label="Five lines: clinic, evaluation, funding, evidence and what's next. The first three meet at the month-three decision."></div>
+      <nav class="dest" aria-label="Detailed pages">
+        <a href="evaluators.html">For evaluators <span aria-hidden="true">→</span></a>
+        <a href="funders.html">For funders <span aria-hidden="true">→</span></a>
+        <a href="atlas.html#evidence">Evidence and sources <span aria-hidden="true">→</span></a>
+        <a href="atlas.html#next">Other care gaps <span aria-hidden="true">→</span></a>
+      </nav>
+    </div>
+  </div>
+</section>
+</main>
+<div class="mcta" id="mcta" aria-hidden="true"><span>Two numbers, no patient data.</span><a href="#ask" tabindex="-1">Get a gap readout</a></div>
+
+<footer>
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between">
+    <span>An HSREP initiative in development. No host clinic or evaluation partner is confirmed yet. Nothing has been used with patients.</span>
+    <span><a href="https://hsraep.org/initiative.html">Full current page</a> · <a href="https://hsraep.org/corrections.html">Corrections</a> · Preview, not live</span>
+  </div>
+</footer>
+
+<script>
+{
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T = (x,y,s,o={}) => `<text x="${x}" y="${y}" text-anchor="${o.a||'start'}" font-size="${o.s||14}" font-weight="${o.w||400}" fill="${o.f}"${o.o!=null?` opacity="${o.o}"`:''}${o.c?` class="${o.c}"`:''}>${esc(s)}</text>`;
+
+/* signature route: vertical, with the negative branch at the result */
+let closed = false;
+const R = document.getElementById('route');
+function drawRoute(){
+  const W=R.clientWidth, H=R.clientHeight, x=30;
+  const white='#F2F6FA', dim='rgba(242,246,250,.34)', coral='#FF8A73', green='#5FD0B3', soft='#B8C6D6', ground=css('--band')||'#1C2E4A';
+  const sc=(H-62)/498, yy=v=>26+(v-26)*sc;
+  const Y={due:26, kit:yy(100), back:yy(222), res:yy(298), colo:yy(448), fin:yy(524)}, g1=[Y.kit,Y.back], g2=[Y.res,Y.colo];
+  const lab=(y,t,sub,o)=>T(x+26,y+5,t,{s:15,w:700,f:'#fff',o})+(sub?T(x+26,y+24,sub,{s:13,f:soft,o}):'');
+  const node=(cx,cy,col,r=9,fill=ground)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${col}" stroke-width="4.5"/>`;
+  let g='';
+  const seg=(a,b,col)=>`<line x1="${x}" y1="${a}" x2="${x}" y2="${b}" stroke="${col}" stroke-width="5" stroke-linecap="round"/>`;
+  const brk=(a,b,i,t1,t2,after)=>{
+    const m=(a+b)/2, br=16; let s=seg(a,m-br,white)+seg(m+br,b,closed?white:dim);
+    for(let k=0;k<5;k++) s+=`<circle class="drop" cx="${x-14-k*3}" cy="${m-8+k*8}" r="${3.4-k*.3}" fill="${coral}" opacity="${closed?(k<1?.45:0):1-k*.14}"/>`;
+    const len=b-a; s+=`<line class="bridge" x1="${x}" y1="${a}" x2="${x}" y2="${b}" stroke="${green}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${len}" stroke-dashoffset="${closed?0:len}"/>`;
+    s+=T(x+26,m+5,t1,{s:13.5,w:700,f:coral,o:closed?0:1,c:'glab'})+T(x+26,m+5,t2,{s:13.5,w:700,f:green,o:closed?1:0,c:'glab'});
+    return s;
+  };
+  g+=seg(Y.due,Y.kit,white)+brk(g1[0],g1[1],0,'Many kits never come back','Overdue kits go on this week\u2019s list');
+  g+=seg(Y.back,Y.res,closed?white:dim)+brk(g2[0],g2[1],1,'Only about half get one','Positives waiting go to the top');
+  g+=seg(Y.colo,Y.fin,closed?white:dim);
+  // negative branch
+  const bx=Math.min(x+150,W-150);
+  g+=`<line x1="${x}" y1="${Y.res}" x2="${bx}" y2="${Y.res}" stroke="${closed?white:dim}" stroke-width="4" stroke-linecap="round"/>`;
+  g+=node(bx,Y.res,green,8,ground)+T(bx+16,Y.res+1,'Negative',{s:13.5,w:700,f:'#fff',o:closed?1:.75})+T(bx+16,Y.res+18,'Done until next due',{s:12.5,f:soft,o:closed?1:.75});
+  g+=T(x+26,Y.res+42,'If positive',{s:12.5,w:600,f:soft,o:closed?1:.7});
+  const fade=closed?1:.6;
+  g+=node(x,Y.due,white)+lab(Y.due,'Due for screening','Age 45 to 75',1);
+  g+=node(x,Y.kit,white)+lab(Y.kit,'Kit mailed home','With a reminder',1);
+  g+=node(x,Y.back,closed?white:dim)+lab(Y.back,'Kit comes back','Read by the lab',fade);
+  g+=node(x,Y.res,closed?white:dim)+T(x+26,Y.res-8,'Result',{s:15,w:700,f:'#fff',o:fade});
+  g+=node(x,Y.colo,closed?white:dim)+lab(Y.colo,'Colonoscopy','Tracked for 180 days',fade);
+  g+=node(x,Y.fin,closed?green:dim,11,closed?green:ground)+(closed?`<path d="M${x-5} ${Y.fin}l3.4 3.6l6.6-7.2" fill="none" stroke="${ground}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`:'')+lab(Y.fin,'Follow-up finished','The cause found or ruled out',fade);
+  R.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}</svg>`;
+}
+function setClosed(v){
+  if (v===closed) return;
+  closed=v;
+  document.getElementById('b-today').setAttribute('aria-pressed',String(!v));
+  document.getElementById('b-routine').setAttribute('aria-pressed',String(v));
+  document.getElementById('route-note').textContent = v ? 'The weekly list puts both breaks in front of your staff: overdue kits, and positives still waiting for a colonoscopy.' : 'People drop out at two breaks. Switch to see where the proposed routine steps in.';
+  const svg=R.querySelector('svg');
+  if(!svg||reduce){drawRoute();return;}
+  svg.querySelectorAll('.bridge').forEach(l=>{l.style.transition='stroke-dashoffset .9s cubic-bezier(.2,.6,.2,1)';l.style.strokeDashoffset=v?0:l.getAttribute('stroke-dasharray');});
+  svg.querySelectorAll('.drop').forEach((c,i)=>{c.style.transition='opacity .4s';c.style.opacity=v?(i%5<1?.4:0):1;});
+  svg.querySelectorAll('.glab').forEach((t,i)=>{t.style.transition='opacity .35s';t.style.opacity=((i%2===1)===v)?1:0;});
+  clearTimeout(window.__rt); window.__rt=setTimeout(drawRoute,950);
+}
+document.getElementById('b-today').addEventListener('click',()=>setClosed(false));
+document.getElementById('b-routine').addEventListener('click',()=>setClosed(true));
+const roR=new ResizeObserver(()=>drawRoute()); roR.observe(R);
+
+/* steps connector width */
+const steps=document.querySelector('.steps');
+const roS=new ResizeObserver(()=>{const s=steps.querySelector('.s'); steps.style.setProperty('--gap',(s.getBoundingClientRect().width-4)+'px');}); roS.observe(steps);
+
+
+
+/* mini atlas */
+const M=document.getElementById('mini');
+function drawMini(){
+  const W=M.clientWidth, H=M.clientHeight, lx = W<460 ? 92 : 112, gap=44, top=H/2-2*gap+6, hx=lx+(W-lx)*0.55, hy=top+gap;
+  const lines=[['Clinic','--navy'],['Evaluation','--slate'],['Funding','--gold'],['Evidence','--soft'],['What\u2019s next','--slate']];
+  const bg=css('--panel'); let g='';
+  lines.forEach(([name,c],i)=>{
+    const y=top+i*gap, col=css(c), meet=i<3;
+    const d = `M ${lx} ${y} L ${W-12} ${y}`;
+    g+=`<path d="${d}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="${i===4?'butt':'round'}"${i===4?' stroke-dasharray="14 8"':''}/>`+T(0,y+5,name,{s:14,w:700,f:css('--ink')});
+    (W<520?[lx+26, W-30]:[lx+26, lx+(hx-lx)*0.42, hx+110, W-30]).forEach(x=>{ if(x<W-8&&Math.abs(x-hx)>60) g+=`<circle cx="${x}" cy="${y}" r="6" fill="${bg}" stroke="${col}" stroke-width="3"/>`; });
+  });
+  g+=`<rect x="${hx-15}" y="${top-17}" width="30" height="${2*gap+34}" rx="15" fill="${bg}" stroke="${css('--navy')}" stroke-width="5"/>`;
+  g+=`<rect x="${hx-42}" y="${top-50}" width="84" height="24" rx="12" fill="${css('--navy')}"/>`+T(hx,top-33,'Month 3',{a:'middle',s:13,w:700,f:bg});
+  M.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}</svg>`;
+}
+const roM=new ResizeObserver(drawMini); roM.observe(M);
+const redraw=()=>{drawRoute();drawMini();};
+const mc=document.getElementById('mcta'), heroEl=document.querySelector('.hero-actions'), askEl=document.getElementById('ask');
+let pastHero=false, atAsk=false; const upd=()=>mc.classList.toggle('on',pastHero&&!atAsk);
+new IntersectionObserver(e=>{pastHero=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;upd();}).observe(heroEl);
+new IntersectionObserver(e=>{atAsk=e[0].isIntersecting;upd();},{rootMargin:'0px 0px -20% 0px'}).observe(askEl);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw);
+new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+</script>
+<script>
+(function(){var b=document.getElementById('faq-toggle'),m=document.getElementById('faq-more');if(!b||!m)return;b.addEventListener('click',function(){var o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',String(o));b.textContent=o?'Show fewer questions':'View all 14 questions';});})();
+</script>
+
+</body>
+</html>

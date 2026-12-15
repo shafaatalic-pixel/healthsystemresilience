@@ -51,7 +51,7 @@
 .btrack{border-left:2px solid var(--ink)}
 .brow .bl .what{color:var(--ink);font-weight:700}
 .axis{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);border-top:1px solid var(--rule);padding-top:6px;margin-top:-4px;font-variant-numeric:tabular-nums}
-.bench{background-image:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px 25%);background-size:100% calc(100% - 26px);background-repeat:no-repeat}
+.bench{background-image:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px 20%);background-size:100% calc(100% - 26px);background-repeat:no-repeat}
 .fit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:26px}
 .fit div{border-top:4px solid var(--gold);padding-top:14px}
 .fit b{display:block;font-size:17px;color:var(--ink)}
@@ -150,14 +150,15 @@
   <div class="wrap">
     <div class="kicker"><i></i>A benchmark</div>
     <h2 class="h2">What mailed-kit outreach has cost elsewhere.</h2>
-    <p class="lede" style="margin-top:16px;max-width:38em">A published figure to compare against. It is not this pilot's cost; the feasibility phase measures that.</p>
-    <div class="bench" role="img" aria-label="Mailed-kit outreach: 54.83 dollars direct cost per patient screened, 72.90 dollars with overhead, about 91 dollars per additional person screened.">
-      <div class="brow"><div class="bl"><span><b class="what">Direct cost</b> per patient screened</span><b>$54.83</b></div><div class="btrack"><div class="bfill" style="width:54.83%"></div></div></div>
-      <div class="brow"><div class="bl"><span><b class="what">With overhead</b> per patient screened</span><b>$72.90</b></div><div class="btrack"><div class="bfill" style="width:72.9%"></div></div></div>
-      <div class="brow"><div class="bl"><span><b class="what">Per additional person</b> screened, after background screening is netted out</span><b>about $91</b></div><div class="btrack"><div class="bfill alt" style="width:91%"></div></div></div>
-      <div class="axis" aria-hidden="true"><span>$0</span><span>$25</span><span>$50</span><span>$75</span><span>$100</span></div>
+    <p class="lede" style="margin-top:16px;max-width:38em">Published figures to compare against. They are not this pilot's cost; the feasibility phase measures that.</p>
+    <div class="bench" role="img" aria-label="Mailed-kit outreach costs: 54.83 dollars direct and 72.90 dollars with start-up and overhead per patient screened, assuming no one would have screened without the mailing; 91.47 dollars if 5 percent would have screened anyway; about 112 dollars per additional patient screened in a randomized trial.">
+      <div class="brow"><div class="bl"><span><b class="what">Direct cost</b> per patient screened, Texas health-center system</span><b>$54.83</b></div><div class="btrack"><div class="bfill" style="width:43.86%"></div></div></div>
+      <div class="brow"><div class="bl"><span><b class="what">With start-up and overhead</b>, same program</span><b>$72.90</b></div><div class="btrack"><div class="bfill" style="width:58.32%"></div></div></div>
+      <div class="brow"><div class="bl"><span><b class="what">Same, if 5% would have screened anyway</b></span><b>$91.47</b></div><div class="btrack"><div class="bfill alt" style="width:73.18%"></div></div></div>
+      <div class="brow"><div class="bl"><span><b class="what">Per additional patient screened</b>, randomized trial, San Francisco safety-net clinics</span><b>about $112</b></div><div class="btrack"><div class="bfill alt" style="width:89.6%"></div></div></div>
+      <div class="axis" aria-hidden="true"><span>$0</span><span>$25</span><span>$50</span><span>$75</span><span>$100</span><span>$125</span></div>
     </div>
-    <p class="small" style="margin-top:16px">Pignone et al., Journal of General Internal Medicine, 2021. 2019 dollars.</p>
+    <p class="small" style="margin-top:16px">Pignone et al., <i>Journal of General Internal Medicine</i>, 2021: one health-center system, no control group, so the first two rows assume no one would have screened without the mailing; 2019 dollars. Somsouk et al., <i>Journal of the National Cancer Institute</i>, 2020: randomized trial, costs from 2016 and 2017. More evidence on the <a href="gap-map.html#evidence">Gap Map</a>.</p>
   </div>
 </section>
 

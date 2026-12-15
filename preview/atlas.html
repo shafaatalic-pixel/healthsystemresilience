@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Initiative atlas · HSREP preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.mode{display:inline-flex;border:1px solid var(--rule);border-radius:999px;padding:3px;margin-top:20px;background:var(--bg)}
+.mode button{font:600 14px/1 var(--text);border:0;background:transparent;color:var(--soft);padding:10px 16px;border-radius:999px;cursor:pointer;min-height:42px}
+.mode button[aria-pressed=true]{background:var(--navy);color:var(--bg)}
+.mode-note{font-size:14px;color:var(--soft);margin:10px 0 0}
+
+/* the map: one row per line, six station slots, the month-3 interchange in slot 5 */
+.map{--cols:150px repeat(4,minmax(0,1fr)) 176px minmax(0,1fr);position:relative;margin-top:8px}
+.line{display:grid;grid-template-columns:var(--cols);align-items:start;position:relative;padding:22px 0 18px}
+.line + .line{border-top:1px solid var(--rule)}
+.line::before{content:"";position:absolute;left:150px;right:0;top:40px;height:6px;border-radius:3px;background:var(--c)}
+.lname{font-weight:700;color:var(--ink);font-size:16px;padding-top:9px;line-height:1.25}
+.lname small{display:block;font-weight:500;color:var(--soft);font-size:13px;margin-top:3px}
+.st{position:relative;padding:36px 14px 0 0;text-decoration:none;color:inherit;display:block;min-width:0}
+.st::before{content:"";position:absolute;top:8px;left:0;width:24px;height:24px;box-sizing:border-box;border-radius:50%;border:5px solid var(--c);background:var(--dot-bg,var(--bg))}
+a.st:hover b,a.st:focus-visible b{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+a.st:focus-visible{outline:3px solid var(--navy);outline-offset:4px;border-radius:4px}
+.st.major::before{width:30px;height:30px;top:5px;left:-3px;border-width:6px}
+.st.major b{font-size:17px}
+.st:not(.major):not(.ix)::before{width:20px;height:20px;top:10px;left:2px;border-width:4.5px}
+a.st:hover::before{background:var(--c)}
+.st b{display:block;font-size:16px;color:var(--navy);line-height:1.3}
+.st span{display:block;font-size:14px;color:var(--soft);line-height:1.4;margin-top:3px}
+.st.pass::before{display:none}
+.line.dashed::before{background:repeating-linear-gradient(90deg,var(--c) 0 14px,transparent 14px 22px)}
+.line.dashed .st::before{border-style:dashed}
+.st.here::before{background:var(--c);box-shadow:0 0 0 5px var(--bg),0 0 0 7px var(--c)}
+.chip{display:none;font-style:normal;margin-top:8px;font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:3px 8px;border-radius:999px;width:max-content;max-width:100%}
+.planning .chip{display:inline-block}
+.chip.live{background:var(--green-wash);color:var(--green)}
+.chip.prev{background:var(--panel);color:var(--navy);border:1px solid var(--rule)}
+.chip.prop{background:light-dark(#FFF4E0,#3A2A10);color:var(--gold)}
+.chip.wait{background:var(--coral-wash);color:var(--coral)}
+.ix{position:relative;text-align:left}
+.ix::before{display:none}
+@media (min-width:961px){.ix .chip{margin-left:46px}}
+.hub{display:none}
+.hub-label{position:absolute;left:50%;transform:translateX(-50%);top:-6px;background:var(--navy);color:var(--bg);font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;white-space:nowrap;z-index:2}
+.ixnote{display:block;font-size:13px;color:var(--soft);margin-top:62px;line-height:1.35;padding:0 4px}
+@media (max-width:960px){
+  .map{--cols:1fr}
+  .line{display:block;padding:0}
+  .line::before{display:none}
+  .lhead{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0}
+  .lhead:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+  .lhead::after{content:"+";font:600 22px/1 var(--text);color:var(--soft)}
+  .line.is-open .lhead::after{content:"\2212"}
+  .line:not(.is-open) .stations{display:none}
+  .lname{display:flex;align-items:center;gap:12px;padding:0}
+  .lname::before{content:"";width:22px;height:6px;border-radius:3px;background:var(--c);flex:none}
+  .stations{position:relative;padding:0 0 18px 0;margin-left:9px}
+  .stations::before{content:"";position:absolute;left:0;top:8px;bottom:26px;width:6px;border-radius:3px;background:var(--c)}
+  .line.dashed .stations::before{background:repeating-linear-gradient(180deg,var(--c) 0 14px,transparent 14px 22px)}
+  .st{padding:2px 0 18px 32px}
+  .st::before{top:2px;left:-9px}
+  .st.pass{display:none}
+  .ix{text-align:left;padding:2px 0 18px 32px}
+  .hub{display:block;position:absolute;left:-11px;top:2px;width:26px;height:26px;box-sizing:border-box;border-radius:6px;transform:rotate(45deg);border:5px solid var(--coral);background:var(--dot-bg,var(--bg))}
+  .ix{position:relative}
+  .ix .hub-label{position:static;transform:none;display:inline-block;width:auto;margin:0;background:var(--coral);color:#fff;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;line-height:1.2}
+  .ixnote{margin-top:6px;padding:0}
+}
+@media (min-width:961px){
+  .lhead{all:unset;display:block;pointer-events:none}
+  .stations{display:contents}
+  .hub{display:none}
+  .hubbar{position:absolute;width:58px;border-radius:29px;border:5px solid var(--navy);background:var(--dot-bg,var(--bg));box-sizing:border-box;z-index:1;pointer-events:none}
+  .hubbar span{position:absolute;left:50%;top:-34px;transform:translateX(-50%);background:var(--navy);color:var(--bg);font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;white-space:nowrap}
+  .ix .hub-label{display:none}
+  .ixnote{margin:0 0 0 46px;padding:0 10px 0 0;font-weight:600;color:var(--ink)}
+  .ix{padding-top:36px}
+  .hubbar{width:30px;border-radius:15px;border-width:4px}
+  .hubbar span{left:0;transform:none}
+}
+
+.lead-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--navy)}
+.lead-grid div{padding:18px 20px 0 0}
+.lead-grid b{display:block;font:600 24px/1.15 var(--display);color:var(--navy)}
+.lead-grid span{display:block;font-size:14.5px;color:var(--soft);line-height:1.45;margin-top:6px}
+@media (max-width:860px){.lead-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lead-grid div{padding-bottom:18px}}
+@media (max-width:560px){.lead-grid{grid-template-columns:1fr}}
+.plan-only{display:none}
+.planning .plan-only{display:block}
+.moves{width:100%;border-collapse:collapse;font-size:15px}
+.moves th{text-align:left;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--soft);padding:10px 12px 10px 0;border-bottom:2px solid var(--navy)}
+.moves td{padding:13px 12px 13px 0;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink)}
+.moves td:first-child{font-weight:600;color:var(--navy);width:34%}
+@media (max-width:700px){.moves thead{display:none}.moves tr{display:block;padding:12px 0;border-bottom:1px solid var(--rule)}.moves td{display:block;border:0;padding:2px 0;width:auto!important}.moves td:last-child{margin-top:6px}}
+.key{display:flex;flex-wrap:wrap;gap:10px 26px;margin:14px 0 0;font-size:14px;color:var(--soft);align-items:center}.key span{display:inline-flex;align-items:center;gap:8px}.key .dash{display:inline-block;width:34px;height:4px;background:repeating-linear-gradient(90deg,var(--slate) 0 9px,transparent 9px 14px)}
+.also{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:baseline;margin-top:26px;padding-top:16px;border-top:1px solid var(--rule);font-size:15px}.also b{color:var(--navy);font-size:14px;letter-spacing:.05em;text-transform:uppercase}.also a{color:var(--navy);font-weight:600;text-underline-offset:3px}.also span{color:var(--soft)}
+@media (min-width:901px){.map:hover .line,.map:focus-within .line{opacity:.38;transition:opacity .15s}.map .line:hover,.map .line:focus-within{opacity:1}}
+.key .chip{display:inline-block;margin:0}.key .plan-only{display:none}.planning .key .plan-only{display:inline-flex}
+.lname small{font-size:14px!important}.ixnote{font-size:14px!important}
+</style>
+</head>
+<body>
+<div class="pv-banner" role="note" style="background:#B8402C;color:#fff;font:600 13px/1.4 Inter,system-ui,sans-serif;padding:7px 16px;text-align:center">Preview for review, not public. The live site is unchanged.</div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="HSREP initiative preview"><img class="logo-light" src="logo.svg" alt="HSREP, Health System Resilience and Economic Protection"><img class="logo-dark" src="logo-dark.svg" alt="HSREP, Health System Resilience and Economic Protection"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="https://hsraep.org/season-1.html">Season 1</a>
+      <a href="https://hsraep.org/articles.html">Articles</a>
+      <a href="index.html">Initiative</a>
+      <a href="atlas.html" aria-current="page">Atlas</a>
+      <a href="https://hsraep.org/about.html">About</a>
+    </nav>
+    <details class="mnav"><summary aria-label="Open menu">Menu</summary><div class="mnav-list">
+      <a href="index.html">Initiative</a><a href="atlas.html">Atlas</a><a href="gap-map.html">Gap Map</a><a href="evaluators.html">For evaluators</a><a href="funders.html">For funders</a><a href="https://hsraep.org/about.html">About HSREP</a>
+    </div></details>
+    <a class="btn btn-primary btn-small" href="index.html#ask">Get a gap readout</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-hero" style="padding-bottom:clamp(20px,3vw,32px)">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Prevention Adoption Initiative</a> / Atlas</p>
+    <h1 class="h1" style="font-size:clamp(36px,4.6vw,52px)">Every part of the initiative, on one map.</h1>
+    <p class="lede" style="margin-top:12px;max-width:36em">Five lines, one for each reason you might be here. Three of them meet at month three, when the host clinic decides whether to continue. Larger stops are the main destinations.</p>
+    <div class="mode" role="group" aria-label="Map view">
+      <button type="button" id="m-visit" aria-pressed="true">Visitor view</button>
+      <button type="button" id="m-plan" aria-pressed="false">Planning view</button>
+    </div>
+    <p class="mode-note" id="mode-note">Tap any station to open that page.</p>
+  </div>
+</section>
+
+<section class="chapter wash-panel" style="padding-top:clamp(36px,4vw,56px);padding-bottom:clamp(40px,5vw,64px)" aria-label="The atlas">
+  <div class="wrap">
+    <div class="map" id="map">
+
+      <div class="line" id="clinic" style="--c:var(--navy)">
+        <button class="lhead" type="button" aria-expanded="false"><span class="lname">Clinic<small>If you run a health center</small></span></button>
+        <div class="stations">
+          <a class="st major" href="index.html"><b>The story</b><span>The whole idea in seven short chapters</span><em class="chip prev">In this preview</em></a>
+          <a class="st" href="https://hsraep.org/tour.html"><b>The tour</b><span>Two and a half minutes, narrated</span><em class="chip live">Live</em></a>
+          <a class="st major" href="https://hsraep.org/dashboard-demo.html"><b>Worklist demo</b><span>Try the weekly list with invented patients</span><em class="chip live">Live</em></a>
+          <a class="st" href="https://hsraep.org/pilot-fit.html"><b>Fit check, two counts</b><span>Two minutes, then a one-page readout</span><em class="chip live">Live</em></a>
+          <div class="st ix"><span class="hub" aria-hidden="true"></span><span class="hub-label">Month 3</span><span class="ixnote">The clinic decides: continue or stop</span><em class="chip prop">Proposed</em></div>
+          <a class="st" href="index.html#year"><b>Yours to keep</b><span>Your staff run the routine alone</span><em class="chip prop">Proposed</em></a>
+        </div>
+      </div>
+
+      <div class="line" id="evaluation" style="--c:var(--slate)">
+        <button class="lhead" type="button" aria-expanded="false"><span class="lname">Evaluation<small>If you would judge it</small></span></button>
+        <div class="stations">
+          <a class="st major" href="evaluators.html"><b>For evaluators</b><span>What you commit and what you get</span><em class="chip prev">In this preview</em></a>
+          <a class="st" href="evaluators.html#year"><b>Protocol first</b><span>Plan and target published before the pilot</span><em class="chip wait">No partner yet</em></a>
+          <a class="st" href="evaluators.html#data"><b>IRB and data</b><span>A separate de-identified extract</span><em class="chip wait">No partner yet</em></a>
+          <a class="st" href="evaluators.html#measures"><b>Five measures</b><span>Kits, positives, days, hours, file</span><em class="chip prop">Defined</em></a>
+          <div class="st ix" aria-hidden="true"><span class="ixnote">Your independent read</span></div>
+          <a class="st" href="evaluators.html#year"><b>Readouts</b><span>Month 6 and month 12, published either way</span><em class="chip prop">Proposed</em></a>
+        </div>
+      </div>
+
+      <div class="line" id="funding" style="--c:var(--gold)">
+        <button class="lhead" type="button" aria-expanded="false"><span class="lname">Funding<small>If you would pay for it</small></span></button>
+        <div class="stations">
+          <a class="st major" href="funders.html"><b>For funders</b><span>Two things you could fund</span><em class="chip prev">In this preview</em></a>
+          <a class="st" href="funders.html#costs"><b>What it costs</b><span>About $78,000 to $120,000 in full</span><em class="chip prop">Planning range</em></a>
+          <a class="st" href="funders.html#gate"><b>Criteria first</b><span>Agreed before any results exist</span><em class="chip wait">Not yet agreed</em></a>
+          <a class="st" href="funders.html#benchmark"><b>A benchmark</b><span>$54.83 per patient screened, published</span><em class="chip live">Published source</em></a>
+          <div class="st ix" aria-hidden="true"><span class="ixnote">The gate: money for months 4 to 12</span></div>
+          <a class="st" href="funders.html#gate"><b>Released, or stopped</b><span>No further funding if the measures are missed</span><em class="chip prop">Proposed</em></a>
+        </div>
+      </div>
+
+      <div class="line" id="evidence" style="--c:light-dark(#6A7A8E,#8C9BB0)">
+        <button class="lhead" type="button" aria-expanded="false"><span class="lname">Evidence<small>Where the idea came from</small></span></button>
+        <div class="stations">
+          <a class="st" href="https://hsraep.org/articles.html"><b>The first article</b><span>The Eastern Echo, 14 Nov 2025</span><em class="chip live">Live</em></a>
+          <a class="st" href="https://hsraep.org/season-1.html"><b>Season 1 results</b><span>57,274 impressions, $0 paid</span><em class="chip live">Live</em></a>
+          <a class="st major" href="gap-map.html"><b>Gap Map</b><span>Every health center, 19 measures, all states</span><em class="chip live">Live</em></a>
+          <a class="st" href="https://hsraep.org/roundtable.html"><b>Roundtable</b><span>No. 02, open since 9 Sep 2026</span><em class="chip live">Open</em></a>
+          <div class="st pass" aria-hidden="true"></div>
+          <a class="st" href="evaluators.html#questions"><b>Sources and limits</b><span>Methods, limits and plain answers</span><em class="chip live">Live</em></a>
+        </div>
+      </div>
+
+      <div class="line dashed" id="next" style="--c:var(--slate)">
+        <button class="lhead" type="button" aria-expanded="false"><span class="lname">What's next<small>Other care gaps</small></span></button>
+        <div class="stations">
+          <a class="st" href="https://hsraep.org/initiative-next.html"><b>Where it goes next</b><span>The same routine, five other gaps</span><em class="chip live">Live</em></a>
+          <a class="st" href="https://hsraep.org/initiative-next.html"><b>Blood pressure, eyes, kidneys</b><span>Rechecks and diabetic exams</span><em class="chip prop">Roadmap</em></a>
+          <a class="st" href="https://hsraep.org/initiative-next.html"><b>Two follow-ups</b><span>After an abnormal mammogram or cervical result</span><em class="chip prop">Roadmap</em></a>
+          <a class="st" href="https://hsraep.org/diabetes.html"><b>Diabetes guide</b><span>Find it early, keep the shelf full</span><em class="chip live">Live</em></a>
+          <div class="st pass" aria-hidden="true"></div>
+          <a class="st" href="https://hsraep.org/prevention.html"><b>Prevention guides</b><span>Plain guides for patients and staff</span><em class="chip live">Live</em></a>
+        </div>
+      </div>
+
+    </div>
+    <p class="small" style="margin-top:22px">One gap per pilot. Colorectal screening is ready now; any of the five can be a clinic's first choice, with extra setup before month one.</p>
+    <p class="key"><span class="plan-only"><em class="chip live">Live</em> a published page you can open today</span><span class="plan-only"><em class="chip prop">Roadmap</em> proposed work, not built yet</span><span><i class="dash" aria-hidden="true"></i> a dashed line marks a proposed next direction; published stops on it can be opened today</span></p>
+    <nav class="also" aria-label="Also on the platform">
+      <b>Also on the platform</b>
+      <a href="https://hsraep.org/data.html">Open data</a>
+      <a href="https://hsraep.org/corrections.html">Corrections log</a>
+      <a href="https://hsrep.bd">Bangladesh edition</a>
+      <a href="#lead">Who leads the pilot</a>
+      <span>Ask HSREP: the question button on every page</span>
+    </nav>
+  </div>
+</section>
+
+<section class="chapter" id="lead">
+  <div class="wrap">
+    <div class="kicker"><i></i>Who leads it</div>
+    <h2 class="h2">Judge it by what exists before the ask.</h2>
+    <div class="lead-grid" style="margin-top:30px">
+      <div><b>Home lab tests</b><span>At Praava Health in Bangladesh I redesigned the diagnostic packages and launched Ghore Lab, home sample collection, during COVID.</span></div>
+      <div><b>A published record</b><span>An MPH capstone at Eastern Michigan University, published as Season 1's nine-article argument across two countries.</span></div>
+      <div><b>A live Gap Map</b><span>1,356 HRSA-funded health centers and 19 quality measures, mapped from public data and open to inspect.</span></div>
+      <div><b>Built first</b><span>The routine, the evaluation approach and the worklist demo are designed and public. Nothing is deployed.</span></div>
+    </div>
+    <p style="margin-top:26px"><a class="btn btn-line btn-small" href="https://hsraep.org/about.html">The full background</a></p>
+  </div>
+</section>
+
+<section class="chapter wash-panel plan-only" id="moves">
+  <div class="wrap">
+    <div class="kicker coral"><i></i>Planning view</div>
+    <h2 class="h2">Where each part of today's page goes.</h2>
+    <p class="lede" style="margin-top:14px">Nothing is removed. Every section of the current initiative page has a new home.</p>
+    <table class="moves" style="margin-top:24px">
+      <thead><tr><th>Today's section</th><th>New home</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>See the weekly routine before you read about it</td><td>Story hero, with the tour on the Clinic line</td><td><em class="chip prev" style="display:inline-block">In this preview</em></td></tr>
+        <tr><td>Ask me about the pilot first</td><td>Story invitation chapter, as a quiet link to the assistant</td><td><em class="chip prev" style="display:inline-block">In this preview</em></td></tr>
+        <tr><td>Start with your part: host, researcher, funder tabs</td><td>Story (host), For evaluators, For funders</td><td><em class="chip prev" style="display:inline-block">In this preview</em></td></tr>
+        <tr><td>Two problems, measured on two groups</td><td>Story chapter 2, linked to the Gap Map</td><td><em class="chip prev" style="display:inline-block">In this preview</em></td></tr>
+        <tr><td>One routine, every week: find, rank, act, close</td><td>Story chapter 3, the annotated weekly list</td><td><em class="chip prev" style="display:inline-block">In this preview</em></td></tr>
+        <tr><td>Twelve months at one health center, roles, what a host signs up for</td><td>Story chapter 4, plus the year on each audience page</td><td><em class="chip prev" style="display:inline-block">In this preview</em></td></tr>
+        <tr><td>The work already done, and why I can do this</td><td>Who leads it, above, and the About page</td><td><em class="chip prev" style="display:inline-block">In this preview</em></td></tr>
+        <tr><td>A pilot proposed from a published, measured argument</td><td>The Evidence line: argued, measured, asked</td><td><em class="chip prev" style="display:inline-block">In this preview</em></td></tr>
+        <tr><td>Sources, limits and plain answers (21 questions)</td><td>Split across the audience pages: 14 on the clinic story, 4 for evaluators, 3 for funders</td><td><em class="chip prev" style="display:inline-block">In this preview</em></td></tr>
+        <tr><td>Roundtable question</td><td>Evidence line, Asked</td><td><em class="chip prev" style="display:inline-block">In this preview</em></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between">
+    <span>An HSREP initiative in development. No host clinic or evaluation partner is confirmed yet. Nothing has been used with patients.</span>
+    <span><a href="https://hsraep.org/corrections.html">Corrections</a> · Preview, not live</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.body, note=document.getElementById('mode-note');
+  function set(plan){
+    root.classList.toggle('planning',plan);
+    document.getElementById('m-visit').setAttribute('aria-pressed',String(!plan));
+    document.getElementById('m-plan').setAttribute('aria-pressed',String(plan));
+    note.textContent = plan ? 'Each station shows where it stands today. The table below shows where today’s page content moves.' : 'Tap any station to open that page.';
+    try{localStorage.setItem('atlas-mode',plan?'plan':'visit')}catch(e){}
+  }
+  document.getElementById('m-visit').onclick=function(){set(false)};
+  document.getElementById('m-plan').onclick=function(){set(true)};
+  try{ if(localStorage.getItem('atlas-mode')==='plan') set(true) }catch(e){}
+  if(location.hash==='#plan') set(true);
+  var mq=matchMedia('(min-width:961px)'), map=document.getElementById('map'), bar=null;
+  document.querySelectorAll('.line').forEach(function(l){
+    var b=l.querySelector('.lhead');
+    b.addEventListener('click',function(){ if(mq.matches) return; var o=!l.classList.contains('is-open'); l.classList.toggle('is-open',o); b.setAttribute('aria-expanded',String(o)); });
+  });
+  function openLine(l){ l.classList.add('is-open'); l.querySelector('.lhead').setAttribute('aria-expanded','true'); }
+  function hub(){
+    if(!mq.matches){ if(bar){bar.remove();bar=null;} return; }
+    var ix=document.querySelector('#clinic .ix'), f=document.getElementById('funding');
+    var m=map.getBoundingClientRect(), a=ix.getBoundingClientRect(), fl=f.getBoundingClientRect();
+    if(!bar){ bar=document.createElement('div'); bar.className='hubbar'; bar.setAttribute('aria-hidden','true'); bar.innerHTML='<span>Month 3</span>'; map.appendChild(bar); }
+    var top=a.top-m.top-8, bottom=fl.top-m.top+43+29;
+    bar.style.left=(a.left-m.left-6)+'px'; bar.style.top=top+'px'; bar.style.height=(bottom-top)+'px';
+  }
+  new ResizeObserver(hub).observe(map); mq.addEventListener('change',hub);
+  openLine(document.getElementById('clinic'));
+  var h=location.hash.slice(1), t=h&&document.getElementById(h);
+  if(t&&t.classList.contains('line')) openLine(t);
+})();
+</script>
+</body>
+</html>

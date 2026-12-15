@@ -139,6 +139,7 @@
 .impact{margin-top:16px;padding:14px 16px;border-radius:8px;background:var(--panel)}
 .impact b{font:600 26px/1.1 var(--display);color:var(--navy);display:block}
 .impact p{margin:4px 0 0;font-size:14px;color:var(--ink);line-height:1.45}
+.impact .scale{margin:6px 0 0;font-size:14px;color:var(--ink);line-height:1.45;font-weight:600}
 .impact small{display:block;margin-top:6px;font-size:12.5px;color:var(--soft)}
 .impact .ik{margin:0 0 4px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11.5px}
 .impact a{color:var(--navy)}
@@ -256,7 +257,7 @@
     <div class="seg2" role="group" aria-label="Color the map by">
       <button type="button" data-v="cmp" aria-pressed="true">Compare with U.S.</button>
       <button type="button" data-v="rate" aria-pressed="false">Actual rate</button>
-      <button type="button" data-v="opp" aria-pressed="false">Improvement potential</button>
+      <button type="button" data-v="opp" aria-pressed="false">Room to improve</button>
     </div>
     <div class="search">
       <input id="q" type="search" placeholder="State, city or center" autocomplete="off" aria-label="Find a state, city or health center" aria-controls="sugg" aria-expanded="false" role="combobox">
@@ -297,7 +298,7 @@
   <div class="wrap">
     <div class="kicker"><i></i>All 19 measures</div>
     <h2 class="h2" id="wp-title">Every measure at once.</h2>
-    <p class="lede" style="margin-top:12px" id="wp-lede">Each dot is this place. The grey tick is the national health-center rate; the dashed line is the top-10% benchmark. Tap a row to map that measure.</p>
+    <p class="lede" style="margin-top:12px" id="wp-lede">Each dot is this place. The grey tick is the national health-center rate; the dashed line is what the best 10% of centers reach. Tap a row to map that measure.</p>
     <div class="wp-key"><span><i class="chip w">worse</i>than the national rate by 3 or more points</span><span><i class="chip b">better</i>by 3 or more points</span><span><i class="chip n">near</i>within 3 points</span></div>
     <div class="wp-tools"><div class="seg2" role="group" aria-label="Order the measures"><button type="button" data-o="cat" aria-pressed="true">By topic</button><button type="button" data-o="gap" aria-pressed="false">Biggest gaps first</button></div></div>
     <div class="wp-axis" aria-hidden="true"><span></span><span class="ax"><b style="left:0">0%</b><b style="left:25%">25%</b><b style="left:50%">50%</b><b style="left:75%">75%</b><b style="left:100%">100%</b></span><span></span><span></span><span></span></div>
@@ -325,8 +326,8 @@
     <h2 class="h2">Public data, plainly counted.</h2>
     <details open><summary>Source</summary><p>HRSA Uniform Data System, Health Center Program awardee file H80-2025 (data.hrsa.gov), reporting year 2025: Table 6B, Table 7 and each center's address. 1,356 health centers in all 50 states, DC, Puerto Rico and the Pacific and Caribbean territories.</p></details>
     <details><summary>How the rates are combined</summary><p>A center's rate is HRSA's: patients who met the measure out of the records reviewed. State and national rates weight each center by its patients in the measure, the way HRSA combines centers. HRSA notes it cannot verify data others reprocess, so these sums are HSREP's. HRSA's own national colorectal figure is 44.89%; adding up the published patient counts of all 1,350 reporting centers gives 44.95%, shown here as 45.0%. The small difference comes from how HRSA combines centers for its national summary; this map uses one method for every place so that states and the nation compare fairly. The "within 3 points" band is a reading aid, not a test of statistical significance.</p></details>
-    <details><summary>The 90th-percentile center</summary><p>The benchmark is the 90th-percentile threshold of center rates: 9 in 10 centers with at least 50 patients in the measure are at or below it (the 10th percentile where a lower rate is better). It is a single center's rate, not an average of the best centers, and it shows what health centers already achieve, not a national target. For colorectal screening the Healthy People 2030 target, 72.8% of adults 45 to 75, is shown too; it is measured by national survey, so it is close to the health-center measure, not identical.</p></details>
-    <details><summary>The improvement scenario</summary><p>Arithmetic, not a forecast: for every center below the 90th-percentile center, the gap in points times its patients in the measure, added up, then rounded. It assumes the same patients and says nothing about cost, uptake or what any intervention would do. Each measure is calculated on its own; the same patient can appear in several measures, so the figures are never added together.</p></details>
+    <details><summary>The best 10% of centers</summary><p>In plain terms: the rate that the best tenth of health centers already reach. Technically, the benchmark is the 90th-percentile threshold of center rates: 9 in 10 centers with at least 50 patients in the measure are at or below it (the 10th percentile where a lower rate is better). It is a single center's rate, not an average of the best centers, and it shows what health centers already achieve, not a national target. For colorectal screening the Healthy People 2030 target, 72.8% of adults 45 to 75, is shown too; it is measured by national survey, so it is close to the health-center measure, not identical.</p></details>
+    <details><summary>How &ldquo;room to improve&rdquo; is worked out</summary><p>In plain terms: how many more people would get this care if every center below the best 10% caught up with them. Arithmetic, not a forecast: for every center below the 90th-percentile center, the gap in points times its patients in the measure, added up, then rounded. It assumes the same patients and says nothing about cost, uptake or what any intervention would do. Each measure is calculated on its own; the same patient can appear in several measures, so the figures are never added together.</p></details>
     <details><summary>Small numbers and missing rates</summary><p>Centers with fewer than 30 patients in a measure are not given a rate or a rank, following HRSA's own rule for its quartile rankings. States need at least 50 patients across 3 or more centers. HRSA withholds some centers' rates to protect patient privacy (for 2025 it published no colorectal screening rate for 61 centers nationally, 4 of them in Michigan). The map shows no rate or rank for those centers and never estimates one; their patient counts, which HRSA does publish, still count in state and national totals, as in HRSA's own totals. HIV care within 30 days and low birth weight are reported by few centers, so read them with care.</p></details>
     <details><summary>Where the dots are</summary><p>Each dot is a health-center organization, placed at the ZIP code of its main address. Most organizations run several sites, and HRSA reports quality for the organization as a whole, not for each building.</p></details>
     <details><summary>Ages</summary><p>HRSA names the colorectal measure for adults 45 to 75 and counts patients aged 46 to 75 by the end of the year. Each measure's population is shown under its name.</p></details>
@@ -362,7 +363,7 @@ const M = Object.fromEntries(D.measures.map(m=>[m.k,m]));
 const C = D.centers, S = D.states, G = D.geo.states;
 const byK = Object.fromEntries(C.map(c=>[c.k,c]));
 const fmt = n => Math.round(n).toLocaleString('en-US');
-const approx = n => n>=1e6?(Math.round(n/1e4)/100)+' million':n>=1e4?fmt(Math.round(n/100)*100):fmt(n);
+const approx = n => n>=1e6?(Math.round(n/1e5)/10)+' million':n>=1e4?fmt(Math.round(n/100)*100):fmt(n);
 const pct = v => (Math.round(v*10)/10).toFixed(1)+'%';
 const r1 = v => Math.round(v*10)/10;
 const dpts = (a,b) => Math.round((r1(a)-r1(b))*10)/10;
@@ -448,7 +449,7 @@ function paintMap(){
   const row=(lo,cols,hi,extra='')=>`<div class="lg-row"><span class="tri"><span>${lo}</span><span class="sw5">${cols.map(c=>`<i style="background:${c[0]}" title="${c[1]||''}"></i>`).join('')}</span><span>${hi}</span></span>${extra}</div>`;
   let lg;
   if(st.v==='rate') lg=`<p class="lg-t"><b>How to read the colors:</b> darker means ${d>0?'a higher':'a lower, better'} rate.</p>`+row('Lowest fifth of states',[0,1,2,3,4].map(i=>[SEQ[i]]),'Best fifth',nd);
-  else if(st.v==='opp') lg=`<p class="lg-t"><b>How to read the colors:</b> darker means more patients would be reached if every center reached the top-10% benchmark (${pct(m.bench)}).</p>`+row('Fewer',['#F3E3DF','#F0C2B7','#E59683','#CF6A54','#B23A26'].map(c=>[c]),'Most');
+  else if(st.v==='opp') lg=`<p class="lg-t"><b>How to read the colors:</b> darker means more people would get this care if every center caught up with the best 10% of centers (${pct(m.bench)}).</p>`+row('Fewer',['#F3E3DF','#F0C2B7','#E59683','#CF6A54','#B23A26'].map(c=>[c]),'Most');
   else lg=`<p class="lg-t"><b>How to read the colors:</b> each place compared with the U.S. health-center rate of ${pct(u)}.${lob}</p>`+row('Behind U.S.',[[col('far'),'10 or more points behind'],[col('below'),'3 to under 10 points behind'],[col('near'),'less than 3 points either way'],[col('above'),'3 to under 10 points ahead'],[col('farabove'),'10 or more points ahead']],'Ahead of U.S.',nd)+'<small>Dark coral: 10 or more points behind. Light coral: 3 to under 10 behind. Grey: less than 3 either way. Light blue: 3 to under 10 ahead. Navy: 10 or more ahead.</small>';
   document.getElementById('legend').innerHTML = lg + dotNote;
   document.getElementById('hint').textContent = explored ? '' : (st.p&&G[st.p] ? 'Select a dot to open a health center.' : 'Select any state to see its health centers, or search above.');
@@ -456,13 +457,14 @@ function paintMap(){
   document.getElementById('terr').style.display=st.p&&G[st.p]?'none':'flex';
   document.getElementById('terr').innerHTML='<span>Territories and freely associated states:</span>'+terr.map(s=>`<button type="button" data-s="${s}"><i style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:${col(cls(sRate(s,k),k))}"></i>${S[s].name}</button>`).join('');
 }
+document.querySelectorAll('.seg2 button[data-v]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===st.v)));
 document.querySelector('.seg2').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; st.v=b.dataset.v; document.querySelectorAll('.seg2 button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); paintMap(); push(); };
 document.getElementById('terr').onclick=e=>{ const b=e.target.closest('button'); if(b) go(b.dataset.s,null); };
 
 /* definitions */
-const DEF={bench:['Top-10% benchmark','The rate that the best tenth of health centers reach (the 90th percentile among centers with 50 or more patients in the measure). It shows what centers already achieve.'],
+const DEF={bench:['Best 10% of centers','The rate the best tenth of health centers already reach. It is a real result, not a wish: 1 in 10 centers with 50 or more patients in the measure does at least this well.'],
  hp:['Healthy People 2030 target','Healthy People 2030 target for colorectal screening: 72.8% of adults 45 to 75. It is measured by a national survey, so it is close to the health-center measure, not identical.'],
- opp:['Improvement potential','How many more patients would get this care if every center below the top-10% benchmark reached it. Simple arithmetic, not a prediction. Measures are never added together.'],
+ opp:['Room to improve','How many more people would get this care if every center below the best 10% caught up with them. Simple arithmetic, not a prediction. The 19 measures are never added together, because one person can count in several.'],
  us:['U.S. health-center rate','All reporting health centers combined, each weighted by its patients in the measure. HRSA\'s own national summary can differ slightly (44.89% for colorectal screening, against 44.95% here); the methods explain why.']};
 let popEl=null;
 function closePop(){ if(popEl){ popEl.remove(); popEl=null; } }
@@ -473,8 +475,8 @@ function insight(v,k){
   if(v==null) return '';
   const m=M[k], u=us(k), b=m.bench, dU=(v-u)*m.dir, dB=(b-v)*m.dir, w=st.c?'This center':st.p?S[st.p].name:'Health centers nationally';
   let t;
-  if(!st.p&&!st.c) t=`The top-10% benchmark is ${pct(b)}, ${Math.abs(dpts(b,v)).toFixed(1)} points ${m.dir>0?'higher':'lower'}.`;
-  else t=`${w} is ${Math.abs(dpts(v,u)).toFixed(1)} points ${Math.abs(dpts(v,u))<0.05?'level with':dU>0?'better than':'worse than'} the U.S. rate`+(dB>0?`, and ${Math.abs(dpts(b,v)).toFixed(1)} points from the top-10% benchmark.`:`, and at or beyond the top-10% benchmark.`);
+  if(!st.p&&!st.c) t=`The best 10% of centers reach ${pct(b)}, ${Math.abs(dpts(b,v)).toFixed(1)} points ${m.dir>0?'higher':'lower'} than the national rate.`;
+  else t=`${w} is ${Math.abs(dpts(v,u)).toFixed(1)} points ${Math.abs(dpts(v,u))<0.05?'level with':dU>0?'better than':'worse than'} the U.S. rate`+(dB>0?`, and ${Math.abs(dpts(b,v)).toFixed(1)} points short of the best 10% of centers.`:`, and level with or ahead of the best 10% of centers.`);
   return `<p class="insight">${t}</p>`;
 }
 /* panel */
@@ -488,10 +490,13 @@ function panel(){
   else { name='United States'; sub=`${D.meta.ncenters.toLocaleString()} health centers in every state and territory`; v=u[0]; den=u[1]; ncen=u[2]; imp=u[3]; rank=null; }
   const bars=[['me',st.c?'This center':st.p?'This state':'U.S. health centers',v]];
   if(st.p||st.c) bars.push(['','U.S. health centers',u[0]]);
-  bars.push(['tg','Top-10% benchmark <button class="info" type="button" data-i="bench" aria-label="What is the top-10% benchmark?">i</button>',m.bench]);
+  bars.push(['tg','Best 10% of centers <button class="info" type="button" data-i="bench" aria-label="What does best 10% of centers mean?">i</button>',m.bench]);
   if(k==='crc') bars.push(['tg','Healthy People 2030 <button class="info" type="button" data-i="hp" aria-label="What is the Healthy People 2030 target?">i</button>',D.meta.crc_target]);
   const rankTxt = st.c ? (rank?`${ord(rank)} of ${fmt(ncen)} centers with a rate`:'Not ranked') : st.p ? (rank?`${ord(rank)} of ${D.us[k][4]===51?'50 states and DC':D.us[k][4]+' states reporting'}`:'Not ranked') : `${D.us[k][4]===51?'50 states and DC':D.us[k][4]+' states reporting'}`;
-  const impTxt = imp>0 ? `<div class="impact"><small class="ik">Improvement potential <button class="info" type="button" data-i="opp" aria-label="What is improvement potential?">i</button></small><b>About ${approx(imp)} ${m.impact}</b><p>${st.c?`if this center reached the top-10% benchmark of ${pct(m.bench)}.`:`if every ${st.p?S[st.p].name+' ':''}center ${m.dir>0?'below':'above'} ${pct(m.bench)} reached the top-10% benchmark.`}</p><small>Arithmetic, not a forecast. It assumes the same patients and says nothing about cost. <a href="#methods">How it is calculated</a></small></div>` : (v!=null?`<div class="impact"><p>Already at or beyond the top-10% benchmark of ${pct(m.bench)}.</p></div>`:'');
+  const notYet = (v==null||!den)?0:(m.dir>0? den*(100-v)/100 : den*v/100);
+  const share = notYet>0? Math.round(10*imp/notYet) : 0, share100 = notYet>0? Math.round(100*imp/notYet) : 0;
+  const shareTxt = notYet>0&&imp>0 ? `<p class="scale">${share<2?'That is about '+Math.max(1,share100)+' in 100':'That is about '+share+' in 10'} of the ${approx(notYet)} people counted here who ${m.dir>0?'do not get this care yet':'have this result now'}.</p>` : '';
+  const impTxt = imp>0 ? `<div class="impact"><small class="ik">Room to improve <button class="info" type="button" data-i="opp" aria-label="What does room to improve mean?">i</button></small><b>About ${approx(imp)} ${m.impact}</b><p>${st.c?`if this center caught up with the best 10% of centers (${pct(m.bench)}).`:`if every ${st.p?S[st.p].name+' ':''}center ${m.dir>0?'below':'above'} ${pct(m.bench)} caught up with the best 10% of centers.`}</p>${shareTxt}<small>A what-if, not a forecast: same patients as 2025, and no cost included. <a href="#methods">How it is worked out</a></small></div>` : (v!=null?`<div class="impact"><p>Already level with or ahead of the best 10% of centers (${pct(m.bench)}).</p></div>`:'');
   document.getElementById('panel').innerHTML=`
     <h2 class="p-place">${name}</h2><p class="p-sub">${sub}</p>
     <p class="p-eye">${st.c?'This center':st.p?name:'U.S. health centers'} · ${m.label}</p>
@@ -499,7 +504,7 @@ function panel(){
     <p class="p-src">Calculated by HSREP from HRSA's 2025 health-center data. <a href="#methods">Methods</a></p>
     ${insight(v,k)}
     <div class="cmp" aria-label="Comparison">${bars.map(([c,l,x])=>`<div class="${c}"><span>${l}</span><span class="t"><span class="f" style="width:${x==null?0:Math.min(100,x)}%"></span></span><span class="v">${x==null?'n/a':pct(x)}</span></div>`).join('')}</div>
-    <dl class="facts2"><div><dt>${st.p||st.c?'Rank':'Compared'}</dt><dd>${rankTxt}</dd></div><div><dt>Patients included</dt><dd>${den?fmt(den):'n/a'}</dd></div></dl>
+    <dl class="facts2"><div><dt>${st.p||st.c?'Rank':'Compared'}</dt><dd>${rankTxt}</dd></div><div><dt>People counted</dt><dd>${den?fmt(den):'n/a'}</dd></div></dl>
     ${impTxt}
     ${m.sparse?'<p class="flag">Few centers report this measure. Read it with care.</p>':''}
     <div class="p-links"><a class="btn btn-line btn-small tomap" href="#mapbox">Back to the map &uarr;</a>${st.c?`<button class="btn btn-line btn-small" type="button" data-go="state">All of ${S[byK[st.c].st].name}</button>`:''}<a class="btn btn-line btn-small" href="#picture">See all 19 measures</a><a class="btn btn-line btn-small" href="#list">${st.p?'Rank the health centers':'Rank the states'}</a></div>`;
@@ -512,7 +517,7 @@ function picture(){
   document.getElementById('wp-title').textContent = `Every measure at once: ${place}.`;
   const gaps = (st.p||st.c) ? D.measures.filter(m=>!m.sparse).map(m=>{ const v=st.c?cRate(byK[st.c],m.k):sRate(st.p,m.k); return v==null?null:{m,v,d:(v-us(m.k))*m.dir}; }).filter(x=>x&&x.d<=-3).sort((a,b)=>a.d-b.d).slice(0,3) : [];
   document.querySelector('.wp-key').style.display = (st.p||st.c) ? 'flex' : 'none';
-  document.getElementById('wp-lede').innerHTML = (!st.p&&!st.c) ? 'Each dot is the U.S. health-center rate; the dashed line is the top-10% benchmark. Tap any row to map that measure.' : (gaps.length?`<b>Furthest behind the national rate here:</b> ${gaps.map(g=>`${g.m.label} (${Math.abs(dpts(g.v,us(g.m.k))).toFixed(1)} points worse)`).join(', ')}. `:(st.p||st.c)?'<b>No measure here is 3 or more points behind the national rate.</b> ':'')+'Each dot is this place. The grey tick is the national rate; the dashed line is the top-10% benchmark. Tap a row to map that measure.';
+  document.getElementById('wp-lede').innerHTML = (!st.p&&!st.c) ? 'Each dot is the U.S. health-center rate; the dashed line is what the best 10% of centers reach. Tap any row to map that measure.' : (gaps.length?`<b>Furthest behind the national rate here:</b> ${gaps.map(g=>`${g.m.label} (${Math.abs(dpts(g.v,us(g.m.k))).toFixed(1)} points worse)`).join(', ')}. `:(st.p||st.c)?'<b>No measure here is 3 or more points behind the national rate.</b> ':'')+'Each dot is this place. The grey tick is the national rate; the dashed line is what the best 10% of centers reach. Tap a row to map that measure.';
   let h='', g='';
   let ms=D.measures.slice();
   if(st.order==='gap'){ const val=m=>st.c?cRate(byK[st.c],m.k):st.p?sRate(st.p,m.k):us(m.k); ms.sort((a,b)=>{ const x=val(a),y=val(b); if(x==null) return 1; if(y==null) return -1; return (x-us(a.k))*a.dir-(y-us(b.k))*b.dir; }); }

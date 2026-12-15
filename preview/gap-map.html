@@ -174,6 +174,35 @@
 .flag{margin-top:12px;font-size:13px;color:var(--coral);font-weight:600}
 .p-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .p-src{margin:6px 0 0;font-size:12.5px;color:var(--soft)}.p-src a{color:var(--navy)}
+.aud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0;font-size:14px;color:var(--soft)}
+.aud a,.aud button{all:unset;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--navy);border:1.5px solid var(--navy);border-radius:999px;padding:6px 12px}
+.aud a:hover,.aud a:focus-visible,.aud button:hover,.aud button:focus-visible{background:var(--navy);color:var(--bg)}
+.evline{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--ink);padding-left:12px;border-left:3px solid var(--coral)}
+.evline a{color:var(--navy);font-weight:600}
+.ev-warn{margin:18px 0 0;max-width:56em;padding:14px 16px;border-radius:8px;background:var(--panel);border-left:4px solid var(--coral);font-size:15px;line-height:1.5;color:var(--ink)}
+.ev-grid{display:grid;gap:18px;margin-top:22px}
+.ev-card{border:1px solid var(--rule);border-radius:10px;padding:18px 20px;background:var(--bg);scroll-margin-top:90px}
+.ev-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ev-head h3{margin:0;font:600 20px/1.25 var(--display);color:var(--navy)}
+.ev-head button{all:unset;cursor:pointer;font-size:13px;font-weight:600;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.ev-gap{margin:6px 0 0;font-size:14.5px;color:var(--ink)}
+.ev-gap b{color:var(--navy)}
+.ev-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+.ev-col{padding:12px 14px;border-radius:8px;background:var(--panel)}
+.ev-col .ik{display:block;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11.5px;color:var(--soft)}
+.ev-col .big{display:block;margin-top:6px;font:600 24px/1.1 var(--display);color:var(--navy)}
+.ev-col .unit{display:block;margin-top:2px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.ev-col p{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--ink)}
+.ev-col small{display:block;margin-top:6px;font-size:12.5px;line-height:1.45;color:var(--soft)}
+.ev-col sup a,.ev-src a{color:var(--navy)}
+.ev-total{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--ink)}
+.ev-src{margin-top:26px;font-size:13px;line-height:1.5;color:var(--soft);padding-left:1.4em}
+.ev-src li{margin:4px 0;scroll-margin-top:90px}
+.ev-src li:target{background:var(--panel)}
+.ev-sh{font:600 20px/1.25 var(--display);color:var(--navy);margin:30px 0 0}
+.copied{font-size:13px;color:var(--soft);align-self:center}
+@media (max-width:700px){.ev-cols{grid-template-columns:1fr}.ev-card{padding:16px}}
+
 .tomap{display:none}
 /* whole picture */
 .wp{margin-top:0}
@@ -262,7 +291,8 @@
           <li data-s="3"><b>3</b><span>Read the result and all 19 measures</span></li>
         </ol>
         <p class="tourlink"><button type="button" id="tourbtn">How to use this map (20 seconds)</button></p>
-        <nav class="jump" aria-label="On this page"><span>Jump to:</span> <a href="#mapbox">Map</a> <a href="#picture">All 19 measures</a> <a href="#potential">Improvement potential</a> <a href="#list">Ranked list</a> <a href="#methods">Methods</a></nav>
+        <nav class="jump" aria-label="On this page"><span>Jump to:</span> <a href="#mapbox">Map</a> <a href="#picture">All 19 measures</a> <a href="#potential">Improvement potential</a> <a href="#evidence">What the research says</a> <a href="#list">Ranked list</a> <a href="#methods">Methods</a></nav>
+        <p class="aud"><span>Start as:</span> <button type="button" id="aud-clinic">A health center</button> <a href="#evidence">A funder or investor</a> <a href="#ev-sources">A researcher or reporter</a></p>
     </div>
   </div>
 </section>
@@ -336,7 +366,35 @@
   </div>
 </section>
 
-<section class="chapter wash-panel" id="list">
+
+<section class="chapter wash-panel" id="evidence">
+  <div class="wrap">
+    <div class="kicker"><i></i>What the research says</div>
+    <h2 class="h2">What closing five of these gaps has cost elsewhere, and what the care does.</h2>
+    <p class="lede" style="margin-top:12px;max-width:44em" id="ev-lede"></p>
+    <p class="ev-warn"><b>Read these side by side, not multiplied.</b> Improvement potential counts people in one year. The health results are lifetime results for 1,000 people who keep up the care for decades. Multiplying one by the other would overstate what closing the gap does.</p>
+    <div class="ev-grid" id="ev-grid"></div>
+    <h3 class="ev-sh">Sources</h3>
+    <p class="small" style="max-width:56em">Each figure was checked against the source's own text or table in December 2026. Dollar amounts are shown in the year the study reports and are not adjusted for inflation.</p>
+    <ol class="ev-src" id="ev-sources">
+      <li id="ev-s1">Pignone M, Lanier B, Kluz N, Valencia V, Chang P, Olmstead T. Effectiveness and cost-effectiveness of mailed FIT in a safety net clinic population. <i>J Gen Intern Med</i>. 2021;36(11):3441-3447. <a href="https://doi.org/10.1007/s11606-021-06691-y">doi:10.1007/s11606-021-06691-y</a>. Base case: $54.83 direct and $72.90 total cost per patient screened, assuming no one would have screened without the mailing; $91.47 total if 5% would have. 2019 dollars; one health-center system, no control group.</li>
+      <li id="ev-s2">Somsouk M, Rachocki C, Mannalithara A, et al. Effectiveness and cost of organized outreach for colorectal cancer screening: a randomized, controlled trial. <i>J Natl Cancer Inst</i>. 2020;112(3):305-313. <a href="https://doi.org/10.1093/jnci/djz110">doi:10.1093/jnci/djz110</a>. Screening 57.9% with outreach vs 37.4% without; outreach cost about $23 per patient and $112 per additional patient screened. Costs incurred 2016 and 2017; price year not stated.</li>
+      <li id="ev-s3">U.S. Preventive Services Task Force. Colorectal cancer: screening. Final recommendation statement, May 2021. <a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/colorectal-cancer-screening">uspreventiveservicestaskforce.org</a>. Modeling: Knudsen AB, Rutter CM, Peterse EFP, et al. <i>JAMA</i>. 2021;325(19):1998-2011. <a href="https://doi.org/10.1001/jama.2021.5746">doi:10.1001/jama.2021.5746</a>. Per 1,000 adults screened from 45 to 75, lifetime, full adherence.</li>
+      <li id="ev-s4">Mohan G, Chattopadhyay SK, Ekwueme DU, et al. Economics of multicomponent interventions to increase breast, cervical, and colorectal cancer screening: a Community Guide systematic review. <i>Am J Prev Med</i>. 2019;57(4):557-567. <a href="https://doi.org/10.1016/j.amepre.2019.03.006">doi:10.1016/j.amepre.2019.03.006</a>. Median cost per additional person screened, 2016 dollars: breast $147.64 (interquartile interval $32.92 to $924.98), cervical $159.49 ($64.74 to $331.46), colorectal $582.44 ($91.10 to $1,452.12).</li>
+      <li id="ev-s5">Trentham-Dietz A, Chapman CH, Jayasekera J, et al. Collaborative modeling to compare different breast cancer screening strategies: a decision analysis for the US Preventive Services Task Force. <i>JAMA</i>. 2024;331(22):1947-1960. <a href="https://doi.org/10.1001/jama.2023.24766">doi:10.1001/jama.2023.24766</a>. Table 2, biennial digital mammography 50 to 74, per 1,000 women: 6.9 deaths averted (4.8 to 8.6 across models), 114.6 life-years gained, 1,021 false-positive recalls, 10 overdiagnosed cancers.</li>
+      <li id="ev-s6">U.S. Preventive Services Task Force. Cervical cancer: screening. Final recommendation statement, August 2018. <a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/cervical-cancer-screening">uspreventiveservicestaskforce.org</a>.</li>
+      <li id="ev-s7">Kim JJ, Burger EA, Regan C, Sy S. Screening for cervical cancer in primary care: a decision analysis for the US Preventive Services Task Force. <i>JAMA</i>. 2018;320(7):706-714. <a href="https://doi.org/10.1001/jama.2017.19872">doi:10.1001/jama.2017.19872</a>. Table 3: 8.34 deaths per 1,000 women with no screening, 0.76 with cytology every 3 years; women not vaccinated against HPV.</li>
+      <li id="ev-s8">Jacob V, Chattopadhyay SK, Thota AB, et al. Economics of team-based care in controlling blood pressure: a Community Guide systematic review. <i>Am J Prev Med</i>. 2015;49(5):772-783. <a href="https://doi.org/10.1016/j.amepre.2015.04.003">doi:10.1016/j.amepre.2015.04.003</a>. Median $3,316 per additional person achieving blood pressure control (interquartile interval $2,047 to $5,422; 16 estimates from 11 studies; 2010 dollars).</li>
+      <li id="ev-s9">Jacob V, Reynolds JA, Chattopadhyay SK, et al. Economics of team-based care for blood pressure control: updated Community Guide systematic review. <i>Am J Prev Med</i>. 2023;65(4):735-754. <a href="https://doi.org/10.1016/j.amepre.2023.04.013">doi:10.1016/j.amepre.2023.04.013</a>. U.S. studies: $438 per patient per year, $12,897 per quality-adjusted life year; 2020 dollars.</li>
+      <li id="ev-s10">Ettehad D, Emdin CA, Kiran A, et al. Blood pressure lowering for prevention of cardiovascular disease and death: a systematic review and meta-analysis. <i>Lancet</i>. 2016;387(10022):957-967. <a href="https://doi.org/10.1016/S0140-6736(15)01225-8">doi:10.1016/S0140-6736(15)01225-8</a>. Per 10 mm Hg lower systolic pressure: relative risk 0.80 for major cardiovascular events, 0.73 stroke, 0.72 heart failure, 0.87 death from any cause.</li>
+      <li id="ev-s11">Dehmer SP, Baker-Goering MM, Maciosek MV, et al. Modeled health and economic impact of team-based care for hypertension. <i>Am J Prev Med</i>. 2016;50(5 Suppl 1):S34-S44. <a href="https://doi.org/10.1016/j.amepre.2016.01.027">doi:10.1016/j.amepre.2016.01.027</a>. Over 10 years: 4.7 million fewer people with uncontrolled hypertension, 638,000 cardiovascular events and about 165,000 deaths from cardiovascular disease averted.</li>
+      <li id="ev-s12">Jacob V, Chattopadhyay SK, Hopkins DP, et al. Increasing coverage of appropriate vaccinations: a Community Guide systematic economic review. <i>Am J Prev Med</i>. 2016;50(6):797-808. <a href="https://doi.org/10.1016/j.amepre.2015.11.003">doi:10.1016/j.amepre.2015.11.003</a>. Client reminder and recall: median $15 per additional person vaccinated ($8 to $184). Clinic-based, childhood series: median $225 per vaccinated person. 2013 dollars.</li>
+      <li id="ev-s13">Zhou F, Jatlaoui TC, Leidner AJ, et al. Health and economic benefits of routine childhood immunizations in the era of the Vaccines for Children Program, United States, 1994-2023. <i>MMWR</i>. 2024;73(31):682-685. <a href="https://doi.org/10.15585/mmwr.mm7331a2">doi:10.15585/mmwr.mm7331a2</a>. Benefit-cost ratio 3.3 for payers and 10.9 for society.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="chapter" id="list">
   <div class="wrap">
     <div class="tbl-head">
       <div>
@@ -359,6 +417,7 @@
     <details><summary>The best 10% of centers</summary><p>In plain terms: the rate that the best tenth of health centers already reach. Technically, the benchmark is the 90th-percentile threshold of center rates: 9 in 10 centers with at least 50 patients in the measure are at or below it (the 10th percentile where a lower rate is better). It is a single center's rate, not an average of the best centers, and it shows what health centers already achieve, not a national target. For colorectal screening the Healthy People 2030 target, 72.8% of adults 45 to 75, is shown too; it is measured by national survey, so it is close to the health-center measure, not identical.</p></details>
     <details><summary>How improvement potential is worked out</summary><p>In plain terms: how many more people would get this care if every center below the best 10% caught up with them. Arithmetic, not a forecast: for every center below the 90th-percentile center, the gap in points times its patients in the measure, added up, then rounded. It assumes the same patients and says nothing about cost, uptake or what any intervention would do. Each measure is calculated on its own; the same patient can appear in several measures, so the figures are never added together.</p></details>
     <details><summary>Small numbers and missing rates</summary><p>Centers with fewer than 30 patients in a measure are not given a rate or a rank, following HRSA's own rule for its quartile rankings. States need at least 50 patients across 3 or more centers. HRSA withholds some centers' rates to protect patient privacy (for 2025 it published no colorectal screening rate for 61 centers nationally, 4 of them in Michigan). The map shows no rate or rank for those centers and never estimates one; their patient counts, which HRSA does publish, still count in state and national totals, as in HRSA's own totals. HIV care within 30 days and low birth weight are reported by few centers, so read them with care.</p></details>
+    <details><summary>Cost and health evidence</summary><p>For five measures with strong published evidence, the page shows what outreach has cost elsewhere per additional person reached, and the health result that national models or trials report. Sources are the U.S. Preventive Services Task Force modeling, the Community Preventive Services Task Force economic reviews, randomized trials and CDC's MMWR, listed under <a href="#ev-sources">Sources</a>. These figures come from other places and other years, so they describe what is possible, not what any center here would spend or achieve. They are never multiplied by improvement potential. A rough total is shown only for colorectal screening, where two published costs come from safety-net programs using mailed stool tests, the same kind of outreach the Prevention Adoption Initiative proposes.</p></details>
     <details><summary>Where the dots are</summary><p>Each dot is a health-center organization, placed at the ZIP code of its main address. Most organizations run several sites, and HRSA reports quality for the organization as a whole, not for each building.</p></details>
     <details><summary>Ages</summary><p>HRSA names the colorectal measure for adults 45 to 75 and counts patients aged 46 to 75 by the end of the year. Each measure's population is shown under its name.</p></details>
     <details><summary>Not a ranking of quality</summary><p>A lower rate is a reason to look at barriers, not a judgment of care. Centers serve different patients with different resources.</p></details>
@@ -536,8 +595,9 @@ function panel(){
     <div class="cmp" aria-label="Comparison">${bars.map(([c,l,x])=>`<div class="${c}"><span>${l}</span><span class="t"><span class="f" style="width:${x==null?0:Math.min(100,x)}%"></span></span><span class="v">${x==null?'n/a':pct(x)}</span></div>`).join('')}</div>
     <dl class="facts2"><div><dt>${st.p||st.c?'Rank':'Compared'}</dt><dd>${rankTxt}</dd></div><div><dt>People counted</dt><dd>${den?fmt(den):'n/a'}</dd></div></dl>
     ${impTxt}
+    ${EV[k]?`<p class="evline">Research elsewhere: ${EV[k].panel} <a href="#ev-${k}">What the research says</a></p>`:''}
     ${m.sparse?'<p class="flag">Few centers report this measure. Read it with care.</p>':''}
-    <div class="p-links"><a class="btn btn-line btn-small tomap" href="#mapbox">Back to the map &uarr;</a>${st.c?`<button class="btn btn-line btn-small" type="button" data-go="state">All of ${S[byK[st.c].st].name}</button>`:''}<a class="btn btn-line btn-small" href="#picture">See all 19 measures</a><a class="btn btn-line btn-small" href="#list">${st.p?'Rank the health centers':'Rank the states'}</a></div>`;
+    <div class="p-links"><a class="btn btn-line btn-small tomap" href="#mapbox">Back to the map &uarr;</a>${st.c?`<button class="btn btn-line btn-small" type="button" data-go="state">All of ${S[byK[st.c].st].name}</button>`:''}<a class="btn btn-line btn-small" href="#picture">See all 19 measures</a><a class="btn btn-line btn-small" href="#list">${st.p?'Rank the health centers':'Rank the states'}</a><button class="btn btn-line btn-small" type="button" id="copylink">Copy link to this view</button></div>`;
   document.querySelector('[data-go=state]')?.addEventListener('click',()=>go(byK[st.c].st,null));
 }
 
@@ -646,9 +706,48 @@ function potential(){
 }
 document.getElementById('pt').addEventListener('click',e=>{ const r=e.target.closest('.pt-row[data-m]'); if(!r) return; st.m=r.dataset.m; render(); document.getElementById('mapbox').scrollIntoView({behavior:'smooth',block:'center'}); });
 document.getElementById('pt').addEventListener('keydown',e=>{ const r=e.target.closest('.pt-row[data-m]'); if(r&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); r.click(); } });
+
+/* evidence: verified December 2026; see #ev-sources */
+const EV={
+ crc:{panel:'mailed stool-test outreach has cost about $73 to $112 per additional adult screened.',
+  cost:{big:'$73 to $112',unit:'per additional adult screened',txt:'Two published mailed-kit (FIT) programs in safety-net care: $72.90 per person screened in a Texas health-center system, counting start-up and overhead (2019 dollars), and about $112 per additional person screened in a randomized trial in San Francisco safety-net clinics (2016 and 2017 costs).',note:'Costs of the mailing program; follow-up colonoscopy is not included.',s:[1,2]},
+  out:{big:'24 to 28',unit:'fewer colorectal cancer deaths per 1,000 adults',txt:'Screening on schedule from 45 to 75 is estimated to prevent 24 to 28 colorectal cancer deaths and 42 to 61 cancers, and to add 286 to 337 years of life, for every 1,000 adults over their lifetime, compared with no screening.',note:'Three national models; assumes every test and follow-up is done on time.',s:[3]},
+  tot:[72.90,112]},
+ breast:{panel:'outreach programs combining several methods have cost a median $148 per additional woman screened (2016 dollars).',
+  cost:{big:'$148',unit:'median per additional woman screened',txt:'Median across published programs that combine outreach methods, such as reminders plus help with travel or cost. The middle half of studies ranged from $33 to $925 (2016 dollars).',note:'Not specific to health centers.',s:[4]},
+  out:{big:'About 7',unit:'fewer breast cancer deaths per 1,000 women',txt:'Mammograms every two years from 50 to 74 are estimated to prevent a median 6.9 breast cancer deaths per 1,000 women over their lifetime (4.8 to 8.6 across six models), compared with no screening. The same screening brings about 1,021 false-positive recalls and 10 overdiagnosed cancers per 1,000 women.',note:'Digital mammography; assumes every screen is done.',s:[5]}},
+ cerv:{panel:'outreach programs combining several methods have cost a median $159 per additional woman screened (2016 dollars).',
+  cost:{big:'$159',unit:'median per additional woman screened',txt:'Median across published programs that combine outreach methods. The middle half of studies ranged from $65 to $331 (2016 dollars).',note:'Not specific to health centers.',s:[4]},
+  out:{big:'8.34 to 0.76',unit:'cervical cancer deaths per 1,000 women',txt:'A Pap test every 3 years is estimated to cut lifetime cervical cancer deaths from 8.34 to 0.76 per 1,000 women, compared with no screening.',note:'One model, for women not vaccinated against HPV; assumes every screen is done.',s:[6,7]}},
+ bp:{panel:'team-based care has cost a median $3,316 per additional person brought under control (2010 dollars).',
+  cost:{big:'$3,316',unit:'median per additional person brought under control',txt:'Team-based care, where a pharmacist or nurse shares blood pressure care with the doctor, compared with usual care. The middle half of studies ranged from $2,047 to $5,422 (11 studies, 2010 dollars). A 2023 update found $438 per patient per year and $12,897 per quality-adjusted life year in U.S. studies (2020 dollars).',note:'Studies from 1980 to 2021; not specific to health centers.',s:[8,9]},
+  out:{big:'20%',unit:'fewer major heart events and strokes for each 10 mm Hg lower',txt:'Across 123 trials, every 10 mm Hg drop in systolic pressure cut major cardiovascular events by 20%, strokes by 27% and heart failure by 28%. A national model of team-based care estimated 4.7 million fewer people with uncontrolled blood pressure, 638,000 fewer cardiovascular events and about 165,000 fewer cardiovascular deaths over 10 years.',note:'Trial results are relative; the national model covers U.S. adults 35 and older.',s:[10,11]}},
+ imm:{panel:'reminder and recall has cost a median $15 per additional person vaccinated, and clinic programs $225 per child (2013 dollars).',
+  cost:{big:'$15 to $225',unit:'per vaccinated person, by method',txt:'Reminder and recall messages to families: median $15 per additional person vaccinated (middle half $8 to $184). Clinic-based programs for the childhood series: median $225 per vaccinated child. Costs were higher where coverage was already above 65% (median $204). 2013 dollars.',note:'Studies from 1980 to 2012 in many settings. The health-center measure counts children with the full set of vaccines by age 2.',s:[12]},
+  out:{big:'$11',unit:'saved for every $1 spent, counting costs to society',txt:'Routine vaccination of the 117 million U.S. children born from 1994 to 2023 is estimated to prevent 508 million illnesses, 32 million hospital stays and 1,129,000 early deaths over their lifetimes. It saves about $11 for every $1 spent when costs to society are counted, and $3.30 for health-care payers alone.',note:'The whole vaccine program compared with none; it does not say what one more fully vaccinated child gains.',s:[13]}}
+};
+const EVK=['crc','breast','cerv','bp','imm'];
+const money = n => n>=1e9?'$'+(n/1e9).toFixed(1)+' billion':n>=1e6?'$'+(n/1e6).toFixed(n>=1e8?0:1)+' million':n>=1e4?'$'+fmt(Math.round(n/1000)*1000):'$'+fmt(Math.round(n/100)*100);
+function impFor(k){ const m=M[k];
+  if(st.c){ const c=byK[st.c], v=cRate(c,k), den=c.m[k]?.[1]||0; return v==null?null:Math.max(0,(m.bench-v)*m.dir)/100*den; }
+  const r = st.p ? S[st.p].m[k] : D.us[k]; return r&&r[0]!=null ? r[3] : null; }
+function evidence(){
+  const place = st.c?byK[st.c].n : st.p?S[st.p].name:'U.S. health centers';
+  document.getElementById('ev-lede').textContent = `For colorectal, breast and cervical cancer screening, blood pressure control and childhood vaccines, published research reports a cost per additional person reached and a health result. Each card puts that evidence next to the improvement potential for ${place}.`;
+  const sup = a => `<sup>${a.map(n=>`<a href="#ev-s${n}" aria-label="Source ${n}">${n}</a>`).join(',')}</sup>`;
+  document.getElementById('ev-grid').innerHTML = EVK.map(k=>{ const e=EV[k], m=M[k], imp=impFor(k);
+    const gap = imp==null ? `No published rate for ${place} on this measure.` : imp>0 ? `Improvement potential for ${place}: <b>about ${approx(Math.round(imp))} ${m.impact}</b> if ${st.c?'it':'every center below them'} caught up with the best 10% of centers.` : `${place} is already level with or ahead of the best 10% of centers.`;
+    const tot = (e.tot && imp>0) ? `<p class="ev-total"><b>Rough order of magnitude:</b> at those published costs, reaching about ${approx(Math.round(imp))} more adults would take roughly ${money(imp*e.tot[0])} to ${money(imp*e.tot[1])} in outreach. Not a budget: the prices are from 2016 to 2019, the cost of follow-up care is left out, and the last patients may cost more to reach.</p>` : '';
+    const col=(lab,x)=>`<div class="ev-col"><span class="ik">${lab}</span><span class="big">${x.big}</span><span class="unit">${x.unit}</span><p>${x.txt}${sup(x.s)}</p><small>${x.note}</small></div>`;
+    return `<article class="ev-card" id="ev-${k}"><div class="ev-head"><h3>${m.label}</h3><button type="button" data-evm="${k}">Map this measure</button></div><p class="ev-gap">${gap}</p><div class="ev-cols">${col('What outreach has cost elsewhere',e.cost)}${col('What the care does',e.out)}</div>${tot}</article>`; }).join('');
+}
+document.getElementById('ev-grid').addEventListener('click',e=>{ const b=e.target.closest('[data-evm]'); if(!b) return; st.m=b.dataset.evm; render(); document.getElementById('mapbox').scrollIntoView({behavior:'smooth',block:'center'}); });
+document.getElementById('aud-clinic').addEventListener('click',()=>{ const q=document.getElementById('q'); q.focus({preventScroll:true}); q.scrollIntoView({behavior:'smooth',block:'center'}); });
+document.addEventListener('click',e=>{ const b=e.target.closest('#copylink'); if(!b) return; push(); const u=location.href; const done=()=>{ b.textContent='Link copied'; setTimeout(()=>{ b.textContent='Copy link to this view'; },2000); };
+  if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(u).then(done,()=>{ prompt('Copy this link:',u); }); } else { prompt('Copy this link:',u); } });
 function render(){
   const m=M[st.m]; document.getElementById('mlabel').textContent=m.label; document.getElementById('mgroup').textContent=m.group;
-  buildSheet(); paintMap(); panel(); picture(); potential(); table(); crumbs(); pick(); push();
+  buildSheet(); paintMap(); panel(); picture(); potential(); evidence(); table(); crumbs(); pick(); push();
   const stage = st.c ? 3 : st.p ? 3 : (st.m!=='crc'||explored) ? 2 : 1;
   document.getElementById('starts').style.display = (st.p||explored) ? 'none' : 'flex';
 

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T00:16:09+00:00",
+ "updated": "2026-12-16T15:19:14+00:00",
  "source": "GA4 Data API, Cloudflare GraphQL, Search Console API",
  "window": {
   "from": "2026-07-22",
@@ -14,7 +14,7 @@
  },
  "raw": {
   "ga_users": 958,
-  "sessions": 1045,
+  "sessions": 1046,
   "pageviews": 1823,
   "engagement_rate": 40,
   "avg_engaged_seconds": 28,
@@ -37,24 +37,28 @@
  },
  "machines": {
   "window_days": 7,
-  "ai_fetches": 248,
+  "ai_fetches": 280,
   "user_prompted": 16,
   "agents": [
    [
     "Meta-ExternalAgent",
-    74
-   ],
-   [
-    "OAI-SearchBot",
-    52
+    101
    ],
    [
     "Amazonbot",
-    49
+    53
+   ],
+   [
+    "OAI-SearchBot",
+    50
    ],
    [
     "GPTBot",
     21
+   ],
+   [
+    "PerplexityBot",
+    17
    ],
    [
     "Applebot",
@@ -65,24 +69,20 @@
     16
    ],
    [
-    "PerplexityBot",
-    15
-   ],
-   [
     "Bytespider",
-    4
+    5
    ]
   ],
-  "search_crawlers": 1799,
-  "all_bot_requests": 15197,
+  "search_crawlers": 1806,
+  "all_bot_requests": 16859,
   "human_visits": 49,
   "google_clicks": 17,
   "google_impressions": 1727,
   "google_position": 11.7,
   "pages_indexed": 20,
-  "all_requests": 15197,
-  "cached_requests": 1238,
-  "unique_ips": 2083,
+  "all_requests": 16859,
+  "cached_requests": 1297,
+  "unique_ips": 2181,
   "agent_days": 7,
   "pages_with_impressions": 42,
   "gsc_through": "2026-12-13"

@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-14T20:43:55+00:00",
+ "updated": "2026-12-16T00:16:09+00:00",
  "source": "GA4 Data API, Cloudflare GraphQL, Search Console API",
  "window": {
   "from": "2026-07-22",
-  "to": "2026-12-14"
+  "to": "2026-12-16"
  },
  "readers": {
-  "s30": 209,
+  "s30": 210,
   "s60": 118,
   "s120": 94,
   "s240": 81,
   "bottom": 67
  },
  "raw": {
-  "ga_users": 956,
-  "sessions": 1040,
-  "pageviews": 1815,
+  "ga_users": 958,
+  "sessions": 1045,
+  "pageviews": 1823,
   "engagement_rate": 40,
   "avg_engaged_seconds": 28,
-  "excluded_datacentre": 187,
+  "excluded_datacentre": 188,
   "excluded_cities": [
    "Ashburn",
    "Boardman",
@@ -28,37 +28,29 @@
   "excluded_is_floor": true
  },
  "arrival": {
-  "direct": 667,
-  "social": 254,
+  "direct": 668,
+  "social": 255,
   "search": 39,
   "referral": 2,
-  "facebook": 161,
+  "facebook": 162,
   "linkedin": 22
  },
  "machines": {
   "window_days": 7,
-  "ai_fetches": 297,
-  "user_prompted": 21,
+  "ai_fetches": 248,
+  "user_prompted": 16,
   "agents": [
    [
     "Meta-ExternalAgent",
-    73
+    74
    ],
    [
     "OAI-SearchBot",
-    55
+    52
    ],
    [
     "Amazonbot",
-    50
-   ],
-   [
-    "ClaudeBot",
-    47
-   ],
-   [
-    "ChatGPT-User",
-    21
+    49
    ],
    [
     "GPTBot",
@@ -69,27 +61,31 @@
     17
    ],
    [
+    "ChatGPT-User",
+    16
+   ],
+   [
     "PerplexityBot",
-    9
+    15
    ],
    [
     "Bytespider",
     4
    ]
   ],
-  "search_crawlers": 1735,
-  "all_bot_requests": 14542,
+  "search_crawlers": 1799,
+  "all_bot_requests": 15197,
   "human_visits": 49,
   "google_clicks": 17,
-  "google_impressions": 1703,
-  "google_position": 11.6,
+  "google_impressions": 1727,
+  "google_position": 11.7,
   "pages_indexed": 20,
-  "all_requests": 14542,
-  "cached_requests": 1056,
-  "unique_ips": 2248,
+  "all_requests": 15197,
+  "cached_requests": 1238,
+  "unique_ips": 2083,
   "agent_days": 7,
   "pages_with_impressions": 42,
-  "gsc_through": "2026-12-11"
+  "gsc_through": "2026-12-13"
  },
  "actions": {
   "cta": {
@@ -99,22 +95,22 @@
    "book_call": 9,
    "season_open": 9,
    "download_pdf": 6,
+   "founder_site": 5,
    "newsletter": 5,
-   "founder_site": 4,
    "respond": 4,
    "partner": 2,
    "linkedin": 1
   },
-  "cta_total": 120,
+  "cta_total": 121,
   "cta_people": 34,
-  "cta_labelled": 101,
+  "cta_labelled": 102,
   "downloads": 11,
   "film_plays": 17,
   "shares": 11,
   "form_submits": 14,
   "outbound": {
+   "shafaatalichoyon.com": 6,
    "buttondown.com": 5,
-   "shafaatalichoyon.com": 5,
    "calendly.com": 4,
    "tally.so": 4,
    "easternecho.com": 2,
@@ -124,10 +120,10 @@
   }
  },
  "pages": {
-  "home": 1239,
+  "home": 1241,
   "initiative": 267,
   "season": 130,
-  "about": 117,
+  "about": 121,
   "other": 96,
   "article": 88,
   "media": 72,

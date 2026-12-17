@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-16T15:19:14+00:00",
+ "updated": "2026-12-17T10:54:53+00:00",
  "source": "GA4 Data API, Cloudflare GraphQL, Search Console API",
  "window": {
   "from": "2026-07-22",
-  "to": "2026-12-16"
+  "to": "2026-12-17"
  },
  "readers": {
   "s30": 210,
@@ -13,12 +13,12 @@
   "bottom": 67
  },
  "raw": {
-  "ga_users": 958,
-  "sessions": 1046,
-  "pageviews": 1823,
+  "ga_users": 960,
+  "sessions": 1048,
+  "pageviews": 1825,
   "engagement_rate": 40,
   "avg_engaged_seconds": 28,
-  "excluded_datacentre": 188,
+  "excluded_datacentre": 189,
   "excluded_cities": [
    "Ashburn",
    "Boardman",
@@ -29,32 +29,36 @@
  },
  "arrival": {
   "direct": 668,
-  "social": 255,
+  "social": 257,
   "search": 39,
   "referral": 2,
-  "facebook": 162,
+  "facebook": 164,
   "linkedin": 22
  },
  "machines": {
   "window_days": 7,
-  "ai_fetches": 280,
-  "user_prompted": 16,
+  "ai_fetches": 272,
+  "user_prompted": 19,
   "agents": [
    [
     "Meta-ExternalAgent",
-    101
+    90
    ],
    [
     "Amazonbot",
-    53
+    54
    ],
    [
     "OAI-SearchBot",
-    50
+    52
+   ],
+   [
+    "ChatGPT-User",
+    19
    ],
    [
     "GPTBot",
-    21
+    19
    ],
    [
     "PerplexityBot",
@@ -65,27 +69,23 @@
     17
    ],
    [
-    "ChatGPT-User",
-    16
-   ],
-   [
     "Bytespider",
-    5
+    4
    ]
   ],
-  "search_crawlers": 1806,
-  "all_bot_requests": 16859,
-  "human_visits": 49,
+  "search_crawlers": 1807,
+  "all_bot_requests": 19042,
+  "human_visits": 51,
   "google_clicks": 17,
-  "google_impressions": 1727,
+  "google_impressions": 1739,
   "google_position": 11.7,
   "pages_indexed": 20,
-  "all_requests": 16859,
-  "cached_requests": 1297,
-  "unique_ips": 2181,
+  "all_requests": 19042,
+  "cached_requests": 1386,
+  "unique_ips": 2145,
   "agent_days": 7,
   "pages_with_impressions": 42,
-  "gsc_through": "2026-12-13"
+  "gsc_through": "2026-12-14"
  },
  "actions": {
   "cta": {
@@ -122,7 +122,7 @@
  "pages": {
   "home": 1241,
   "initiative": 267,
-  "season": 130,
+  "season": 131,
   "about": 121,
   "other": 96,
   "article": 88,

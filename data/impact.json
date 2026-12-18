@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-17T10:54:53+00:00",
+ "updated": "2026-12-18T10:29:11+00:00",
  "source": "GA4 Data API, Cloudflare GraphQL, Search Console API",
  "window": {
   "from": "2026-07-22",
-  "to": "2026-12-17"
+  "to": "2026-12-18"
  },
  "readers": {
-  "s30": 210,
-  "s60": 118,
-  "s120": 94,
-  "s240": 81,
-  "bottom": 67
+  "s30": 212,
+  "s60": 119,
+  "s120": 95,
+  "s240": 82,
+  "bottom": 68
  },
  "raw": {
-  "ga_users": 960,
-  "sessions": 1048,
-  "pageviews": 1825,
+  "ga_users": 968,
+  "sessions": 1057,
+  "pageviews": 1834,
   "engagement_rate": 40,
-  "avg_engaged_seconds": 28,
-  "excluded_datacentre": 189,
+  "avg_engaged_seconds": 27,
+  "excluded_datacentre": 194,
   "excluded_cities": [
    "Ashburn",
    "Boardman",
@@ -28,37 +28,37 @@
   "excluded_is_floor": true
  },
  "arrival": {
-  "direct": 668,
+  "direct": 675,
   "social": 257,
   "search": 39,
-  "referral": 2,
+  "referral": 3,
   "facebook": 164,
   "linkedin": 22
  },
  "machines": {
   "window_days": 7,
-  "ai_fetches": 272,
-  "user_prompted": 19,
+  "ai_fetches": 304,
+  "user_prompted": 20,
   "agents": [
    [
     "Meta-ExternalAgent",
-    90
-   ],
-   [
-    "Amazonbot",
-    54
+    98
    ],
    [
     "OAI-SearchBot",
-    52
+    57
    ],
    [
-    "ChatGPT-User",
-    19
+    "Amazonbot",
+    55
    ],
    [
     "GPTBot",
-    19
+    38
+   ],
+   [
+    "ChatGPT-User",
+    20
    ],
    [
     "PerplexityBot",
@@ -66,26 +66,26 @@
    ],
    [
     "Applebot",
-    17
+    15
    ],
    [
     "Bytespider",
     4
    ]
   ],
-  "search_crawlers": 1807,
-  "all_bot_requests": 19042,
-  "human_visits": 51,
+  "search_crawlers": 1775,
+  "all_bot_requests": 19281,
+  "human_visits": 58,
   "google_clicks": 17,
-  "google_impressions": 1739,
-  "google_position": 11.7,
+  "google_impressions": 1752,
+  "google_position": 11.8,
   "pages_indexed": 20,
-  "all_requests": 19042,
-  "cached_requests": 1386,
-  "unique_ips": 2145,
+  "all_requests": 19281,
+  "cached_requests": 1823,
+  "unique_ips": 2291,
   "agent_days": 7,
   "pages_with_impressions": 42,
-  "gsc_through": "2026-12-14"
+  "gsc_through": "2026-12-15"
  },
  "actions": {
   "cta": {
@@ -124,7 +124,7 @@
   "initiative": 267,
   "season": 131,
   "about": 121,
-  "other": 96,
+  "other": 99,
   "article": 88,
   "media": 72,
   "roundtable": 43,

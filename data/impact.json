@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-19T09:58:44+00:00",
+ "updated": "2026-12-20T10:03:14+00:00",
  "source": "GA4 Data API, Cloudflare GraphQL, Search Console API",
  "window": {
   "from": "2026-07-22",
-  "to": "2026-12-19"
+  "to": "2026-12-20"
  },
  "readers": {
-  "s30": 212,
+  "s30": 213,
   "s60": 119,
   "s120": 95,
   "s240": 82,
   "bottom": 68
  },
  "raw": {
-  "ga_users": 973,
-  "sessions": 1062,
-  "pageviews": 1839,
+  "ga_users": 975,
+  "sessions": 1064,
+  "pageviews": 1841,
   "engagement_rate": 40,
   "avg_engaged_seconds": 27,
   "excluded_datacentre": 194,
@@ -28,64 +28,64 @@
   "excluded_is_floor": true
  },
  "arrival": {
-  "direct": 676,
-  "social": 257,
+  "direct": 677,
+  "social": 258,
   "search": 39,
   "referral": 3,
-  "facebook": 164,
+  "facebook": 165,
   "linkedin": 22
  },
  "machines": {
   "window_days": 7,
-  "ai_fetches": 350,
-  "user_prompted": 27,
+  "ai_fetches": 332,
+  "user_prompted": 24,
   "agents": [
    [
     "Meta-ExternalAgent",
-    134
-   ],
-   [
-    "Amazonbot",
-    55
+    116
    ],
    [
     "OAI-SearchBot",
-    54
+    58
+   ],
+   [
+    "Amazonbot",
+    56
    ],
    [
     "GPTBot",
-    38
-   ],
-   [
-    "ChatGPT-User",
-    27
+    41
    ],
    [
     "Applebot",
     25
    ],
    [
+    "ChatGPT-User",
+    24
+   ],
+   [
     "PerplexityBot",
-    14
+    10
    ],
    [
     "Bytespider",
-    3
+    2
    ]
   ],
-  "search_crawlers": 1756,
-  "all_bot_requests": 20015,
-  "human_visits": 36,
+  "search_crawlers": 1774,
+  "all_bot_requests": 19881,
+  "human_visits": 30,
   "google_clicks": 17,
-  "google_impressions": 1760,
+  "google_impressions": 1775,
   "google_position": 11.8,
   "pages_indexed": 20,
-  "all_requests": 20015,
-  "cached_requests": 1652,
-  "unique_ips": 2286,
+  "all_requests": 19881,
+  "cached_requests": 1656,
+  "unique_ips": 2264,
   "agent_days": 7,
   "pages_with_impressions": 42,
-  "gsc_through": "2026-12-16"
+  "gsc_through": "2026-12-17"
  },
  "actions": {
   "cta": {

@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-21T11:43:10+00:00",
+ "updated": "2026-12-22T11:27:06+00:00",
  "source": "GA4 Data API, Cloudflare GraphQL, Search Console API",
  "window": {
   "from": "2026-07-22",
-  "to": "2026-12-21"
+  "to": "2026-12-22"
  },
  "readers": {
   "s30": 213,
@@ -13,9 +13,9 @@
   "bottom": 68
  },
  "raw": {
-  "ga_users": 977,
-  "sessions": 1066,
-  "pageviews": 1843,
+  "ga_users": 979,
+  "sessions": 1069,
+  "pageviews": 1852,
   "engagement_rate": 40,
   "avg_engaged_seconds": 27,
   "excluded_datacentre": 194,
@@ -28,7 +28,7 @@
   "excluded_is_floor": true
  },
  "arrival": {
-  "direct": 678,
+  "direct": 680,
   "social": 258,
   "search": 39,
   "referral": 4,
@@ -37,20 +37,20 @@
  },
  "machines": {
   "window_days": 7,
-  "ai_fetches": 324,
-  "user_prompted": 12,
+  "ai_fetches": 321,
+  "user_prompted": 13,
   "agents": [
    [
     "Meta-ExternalAgent",
-    120
+    116
    ],
    [
     "OAI-SearchBot",
-    63
+    66
    ],
    [
     "Amazonbot",
-    57
+    54
    ],
    [
     "GPTBot",
@@ -62,7 +62,7 @@
    ],
    [
     "ChatGPT-User",
-    12
+    13
    ],
    [
     "PerplexityBot",
@@ -77,38 +77,38 @@
     1
    ]
   ],
-  "search_crawlers": 1819,
-  "all_bot_requests": 19942,
-  "human_visits": 27,
+  "search_crawlers": 1846,
+  "all_bot_requests": 21527,
+  "human_visits": 24,
   "google_clicks": 17,
-  "google_impressions": 1788,
-  "google_position": 11.8,
+  "google_impressions": 1805,
+  "google_position": 12.1,
   "pages_indexed": 20,
-  "all_requests": 19942,
-  "cached_requests": 1620,
-  "unique_ips": 2309,
+  "all_requests": 21527,
+  "cached_requests": 1600,
+  "unique_ips": 2295,
   "agent_days": 7,
   "pages_with_impressions": 43,
-  "gsc_through": "2026-12-18"
+  "gsc_through": "2026-12-19"
  },
  "actions": {
   "cta": {
-   "initiative": 36,
+   "initiative": 37,
    "roundtable": 13,
    "article_open": 12,
    "book_call": 9,
    "season_open": 9,
-   "download_pdf": 6,
+   "download_pdf": 7,
    "founder_site": 5,
    "newsletter": 5,
    "respond": 4,
    "partner": 2,
    "linkedin": 1
   },
-  "cta_total": 121,
+  "cta_total": 123,
   "cta_people": 34,
-  "cta_labelled": 102,
-  "downloads": 11,
+  "cta_labelled": 104,
+  "downloads": 13,
   "film_plays": 17,
   "shares": 11,
   "form_submits": 14,
@@ -124,12 +124,12 @@
   }
  },
  "pages": {
-  "home": 1241,
-  "initiative": 267,
+  "home": 1243,
+  "initiative": 268,
   "season": 131,
   "about": 121,
-  "other": 99,
-  "article": 88,
+  "other": 101,
+  "article": 91,
   "media": 72,
   "roundtable": 43,
   "demo": 26,

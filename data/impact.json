@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-23T11:24:21+00:00",
+ "updated": "2026-12-24T11:24:42+00:00",
  "source": "GA4 Data API, Cloudflare GraphQL, Search Console API",
  "window": {
   "from": "2026-07-22",
-  "to": "2026-12-23"
+  "to": "2026-12-24"
  },
  "readers": {
-  "s30": 213,
-  "s60": 119,
+  "s30": 214,
+  "s60": 120,
   "s120": 95,
   "s240": 82,
   "bottom": 68
  },
  "raw": {
-  "ga_users": 980,
-  "sessions": 1070,
-  "pageviews": 1853,
+  "ga_users": 984,
+  "sessions": 1075,
+  "pageviews": 1857,
   "engagement_rate": 40,
   "avg_engaged_seconds": 27,
   "excluded_datacentre": 194,
@@ -28,7 +28,7 @@
   "excluded_is_floor": true
  },
  "arrival": {
-  "direct": 681,
+  "direct": 685,
   "social": 258,
   "search": 39,
   "referral": 4,
@@ -37,36 +37,36 @@
  },
  "machines": {
   "window_days": 7,
-  "ai_fetches": 358,
-  "user_prompted": 16,
+  "ai_fetches": 320,
+  "user_prompted": 22,
   "agents": [
    [
     "Meta-ExternalAgent",
-    144
+    104
    ],
    [
     "OAI-SearchBot",
     74
    ],
    [
-    "Amazonbot",
-    51
+    "GPTBot",
+    49
    ],
    [
-    "GPTBot",
+    "Amazonbot",
     47
+   ],
+   [
+    "ChatGPT-User",
+    22
    ],
    [
     "Applebot",
     20
    ],
    [
-    "ChatGPT-User",
-    16
-   ],
-   [
     "PerplexityBot",
-    4
+    2
    ],
    [
     "Bytespider",
@@ -77,19 +77,19 @@
     1
    ]
   ],
-  "search_crawlers": 1808,
-  "all_bot_requests": 20495,
-  "human_visits": 23,
+  "search_crawlers": 1744,
+  "all_bot_requests": 19129,
+  "human_visits": 25,
   "google_clicks": 17,
-  "google_impressions": 1816,
-  "google_position": 12.1,
+  "google_impressions": 1843,
+  "google_position": 12.2,
   "pages_indexed": 20,
-  "all_requests": 20495,
-  "cached_requests": 1626,
-  "unique_ips": 2380,
+  "all_requests": 19129,
+  "cached_requests": 1584,
+  "unique_ips": 2405,
   "agent_days": 7,
   "pages_with_impressions": 43,
-  "gsc_through": "2026-12-20"
+  "gsc_through": "2026-12-21"
  },
  "actions": {
   "cta": {
@@ -103,12 +103,13 @@
    "newsletter": 5,
    "respond": 4,
    "partner": 2,
+   "download_file": 1,
    "linkedin": 1
   },
-  "cta_total": 123,
-  "cta_people": 34,
-  "cta_labelled": 104,
-  "downloads": 13,
+  "cta_total": 124,
+  "cta_people": 35,
+  "cta_labelled": 105,
+  "downloads": 15,
   "film_plays": 17,
   "shares": 11,
   "form_submits": 14,

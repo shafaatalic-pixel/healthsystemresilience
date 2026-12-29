@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-28T12:58:34+00:00",
+ "updated": "2026-12-29T12:23:53+00:00",
  "source": "GA4 Data API, Cloudflare GraphQL, Search Console API",
  "window": {
   "from": "2026-07-22",
-  "to": "2026-12-28"
+  "to": "2026-12-29"
  },
  "readers": {
   "s30": 214,
   "s60": 120,
   "s120": 95,
   "s240": 82,
-  "bottom": 71
+  "bottom": 72
  },
  "raw": {
-  "ga_users": 993,
-  "sessions": 1084,
-  "pageviews": 1866,
+  "ga_users": 996,
+  "sessions": 1087,
+  "pageviews": 1869,
   "engagement_rate": 40,
   "avg_engaged_seconds": 27,
   "excluded_datacentre": 194,
@@ -28,7 +28,7 @@
   "excluded_is_floor": true
  },
  "arrival": {
-  "direct": 693,
+  "direct": 696,
   "social": 259,
   "search": 39,
   "referral": 4,
@@ -37,59 +37,59 @@
  },
  "machines": {
   "window_days": 7,
-  "ai_fetches": 299,
-  "user_prompted": 21,
+  "ai_fetches": 283,
+  "user_prompted": 20,
   "agents": [
    [
-    "Meta-ExternalAgent",
-    100
+    "OAI-SearchBot",
+    85
    ],
    [
-    "OAI-SearchBot",
-    83
+    "Meta-ExternalAgent",
+    74
    ],
    [
     "Amazonbot",
-    44
-   ],
-   [
-    "GPTBot",
-    28
+    46
    ],
    [
     "Applebot",
-    19
+    32
+   ],
+   [
+    "GPTBot",
+    22
    ],
    [
     "ChatGPT-User",
-    16
+    15
    ],
    [
     "Claude-User",
     5
    ],
    [
-    "Bytespider",
+    "PerplexityBot",
     2
    ],
    [
-    "PerplexityBot",
+    "Bytespider",
     2
    ]
   ],
-  "search_crawlers": 1724,
-  "all_bot_requests": 18642,
-  "human_visits": 19,
+  "search_crawlers": 1702,
+  "all_bot_requests": 18156,
+  "human_visits": 18,
   "google_clicks": 17,
-  "google_impressions": 1909,
-  "google_position": 12.5,
+  "google_impressions": 1932,
+  "google_position": 12.9,
   "pages_indexed": 20,
-  "all_requests": 18642,
-  "cached_requests": 1019,
-  "unique_ips": 2286,
+  "all_requests": 18156,
+  "cached_requests": 960,
+  "unique_ips": 2222,
   "agent_days": 7,
   "pages_with_impressions": 43,
-  "gsc_through": "2026-12-25"
+  "gsc_through": "2026-12-26"
  },
  "actions": {
   "cta": {
@@ -125,7 +125,7 @@
   }
  },
  "pages": {
-  "home": 1243,
+  "home": 1253,
   "initiative": 268,
   "season": 131,
   "about": 121,

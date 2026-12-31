@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-30T11:47:50+00:00",
+ "updated": "2026-12-31T12:12:30+00:00",
  "source": "GA4 Data API, Cloudflare GraphQL, Search Console API",
  "window": {
   "from": "2026-07-22",
-  "to": "2026-12-30"
+  "to": "2026-12-31"
  },
  "readers": {
   "s30": 214,
@@ -13,9 +13,9 @@
   "bottom": 72
  },
  "raw": {
-  "ga_users": 997,
-  "sessions": 1089,
-  "pageviews": 1870,
+  "ga_users": 1000,
+  "sessions": 1095,
+  "pageviews": 1881,
   "engagement_rate": 40,
   "avg_engaged_seconds": 27,
   "excluded_datacentre": 194,
@@ -28,25 +28,25 @@
   "excluded_is_floor": true
  },
  "arrival": {
-  "direct": 696,
-  "social": 259,
+  "direct": 698,
+  "social": 260,
   "search": 40,
   "referral": 4,
-  "facebook": 166,
+  "facebook": 167,
   "linkedin": 22
  },
  "machines": {
   "window_days": 7,
-  "ai_fetches": 292,
-  "user_prompted": 18,
+  "ai_fetches": 289,
+  "user_prompted": 10,
   "agents": [
    [
     "OAI-SearchBot",
-    97
+    103
    ],
    [
     "Meta-ExternalAgent",
-    72
+    71
    ],
    [
     "Amazonbot",
@@ -62,7 +62,7 @@
    ],
    [
     "ChatGPT-User",
-    13
+    5
    ],
    [
     "Claude-User",
@@ -77,23 +77,23 @@
     2
    ]
   ],
-  "search_crawlers": 1704,
-  "all_bot_requests": 16755,
-  "human_visits": 18,
+  "search_crawlers": 1763,
+  "all_bot_requests": 16201,
+  "human_visits": 17,
   "google_clicks": 17,
-  "google_impressions": 1943,
-  "google_position": 13.1,
+  "google_impressions": 1971,
+  "google_position": 13.3,
   "pages_indexed": 20,
-  "all_requests": 16755,
-  "cached_requests": 854,
-  "unique_ips": 2210,
+  "all_requests": 16201,
+  "cached_requests": 665,
+  "unique_ips": 2255,
   "agent_days": 7,
-  "pages_with_impressions": 43,
-  "gsc_through": "2026-12-27"
+  "pages_with_impressions": 44,
+  "gsc_through": "2026-12-28"
  },
  "actions": {
   "cta": {
-   "initiative": 37,
+   "initiative": 38,
    "roundtable": 13,
    "article_open": 12,
    "book_call": 9,
@@ -106,9 +106,9 @@
    "download_file": 1,
    "linkedin": 1
   },
-  "cta_total": 124,
+  "cta_total": 125,
   "cta_people": 35,
-  "cta_labelled": 105,
+  "cta_labelled": 106,
   "downloads": 15,
   "film_plays": 17,
   "shares": 11,
@@ -125,11 +125,11 @@
   }
  },
  "pages": {
-  "home": 1255,
+  "home": 1257,
   "initiative": 268,
   "season": 131,
   "about": 121,
-  "other": 101,
+  "other": 105,
   "article": 91,
   "media": 72,
   "roundtable": 49,

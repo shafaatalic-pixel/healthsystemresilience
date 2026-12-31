@@ -1,0 +1,32 @@
+/* gap story: only what the Gap Map does not already have */
+html,body{background:#FBFCFD!important}
+#cs .txs>.sc{min-height:0}#cs h1{font:600 44px/1.14 "Spectral",serif}#cs .kick{display:flex;align-items:center;gap:12px;margin:0;font:600 14px/1.4 "Inter",sans-serif;color:#4F5B6A}#cs .kick::before{content:"";width:11px;height:11px;border-radius:50%;border:3px solid #1C2E4A}
+#cs .sc{gap:18px;padding-top:48px;padding-bottom:56px}#cs #s0{min-height:calc(100svh - 247px)}#cs #s1,#cs #s2{min-height:calc(100svh - 64px)}#cs #s3{min-height:calc(100svh - 64px);align-content:center}
+#cs .ly[data-l="0"] canvas{object-position:50% 90%}#cs .ly[data-l="3"] img{object-position:50% 50%}
+#cs .n{font:600 104px/.92 "Spectral",serif;color:#1C2E4A;letter-spacing:-.03em;margin:0;font-variant-numeric:lining-nums tabular-nums}#cs .n small{font:400 18px/1 "Inter",sans-serif;letter-spacing:0;color:#4F5B6A;margin-left:12px}
+#cs .o{margin:0;padding:2px 0 2px 18px;box-shadow:inset 3px 0 0 #1C2E4A;color:#28333F}#cs .o b{color:#1C2E4A}
+#cs .cmp{margin:0;font-size:16px;color:#4F5B6A}#cs .cmp b{color:#1C2E4A;font-variant-numeric:tabular-nums}#cs .fn{font-size:14px}
+#cs input[type=range]{height:44px}#cs input::-webkit-slider-runnable-track{height:6px}#cs input::-webkit-slider-thumb{width:28px;height:28px;margin-top:-11px;border:3px solid #fff;transition:transform .16s ease-out}#cs input:active::-webkit-slider-thumb{transform:scale(1.14)}#cs input::-moz-range-track,#cs input::-moz-range-progress{height:6px}#cs input::-moz-range-thumb{width:22px;height:22px;border:3px solid #fff}
+#cs .row{display:flex;flex-wrap:wrap;gap:12px;margin:0}#cs .go{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border:0;border-radius:8px;background:#C4432E;color:#fff;font:600 18px/1.1 "Inter",sans-serif;cursor:pointer;text-decoration:none}#cs .go:hover{background:#A93622;transform:none}#cs .go.s{background:#EAEFF5;color:#1C2E4A}#cs .go.s:hover{background:#DCE4EE}#cs .go:disabled{opacity:.4}#cs .go svg{width:18px;height:18px;margin-left:10px;transition:transform .2s}#cs .go:hover svg{transform:translateX(4px)}
+#cs .rws .it.on{background:#F1F4F8;border-radius:10px}#cs .rws .it.on .rw{padding-left:10px;padding-right:10px}
+#cs .hot.tp{box-shadow:0 0 0 3px #F26D5A}#cs .hot[aria-pressed=true]{box-shadow:0 0 0 4px #fff,0 0 0 7px #1C2E4A}
+#cs #s2 h2{font:600 16px/1.4 "Inter",sans-serif;color:#4F5B6A;letter-spacing:0}#cs #s2 h2::after{display:none}#cs #fq{font:600 32px/1.2 "Spectral",serif;color:#1C2E4A;margin:0;text-wrap:balance}#cs #fq::after{content:"";display:block;width:72px;height:4px;margin-top:20px;background:#F26D5A;transform:scaleX(0);transform-origin:0 0;transition:transform .5s .1s cubic-bezier(.2,.7,.2,1)}#cs .act #fq::after{transform:none}
+#cs #fb{display:grid;gap:16px}#cs #fb p{margin:0}#cs ol{margin:0;padding-left:24px;display:grid;gap:10px}#cs .why{margin:0;color:#28333F}
+#cs .ly .tg{transition:background-color .2s,color .2s,opacity .3s}#cs .tg{min-height:44px;padding:0 16px;border:0;border-radius:8px;background:#fff;color:#1C2E4A;font:600 16px/1 "Inter",sans-serif;box-shadow:0 6px 20px rgba(15,32,54,.35);position:absolute;transform:translate(-50%,-50%);white-space:nowrap;cursor:pointer}#cs .tg[aria-pressed=true]{background:#C4432E;color:#fff}
+#cs .end h2{font-size:44px}#cs .end p{margin:0;max-width:30em}
+#gl .trust{padding:72px 0 80px}
+#cs #hb.s{order:3}#cs #hx{order:2}
+#cs .cap{position:absolute;left:28px;bottom:64px;margin:0;color:#DCE4EE;font:500 16px/1.3 "Inter",sans-serif}#cs .hot::after{content:"";position:absolute;inset:-4px}
+@media(max-width:1023px){html body nav.hs-mbar{display:none!important}#cs .hot::after{inset:-8px -7px}#cs .cap{left:20px;bottom:12px;font-size:14px}#cs h1,#cs .end h2{font-size:29px}#cs .sc{padding:24px 20px 34px;gap:14px}#cs #s0,#cs #s1,#cs #s2{min-height:0}#cs #s3{min-height:calc(66svh - 56px)}#cs .n{font-size:76px}#cs .n small{font-size:17px}#cs #fq{font-size:29px}#cs .tg{font-size:14px;padding:0 12px;min-height:38px}#cs .go{padding:0 20px;font-size:16px}#cs #s0 .wy{display:none}}
+@media(min-width:1024px) and (max-height:800px){#cs h1,#cs .end h2{font-size:32px}#cs .sc{gap:14px;padding-top:32px;padding-bottom:36px}#cs .n{font-size:80px}}
+@media(prefers-reduced-motion:reduce){#cs *{transition:none!important}}
+
+/* ---------- one type scale, both gap pages: 44 32 24 18 16 14, phone 29 22 17 16 14 ---------- */
+#cs #s0 h1,#cs .sc>h2{font-size:44px;line-height:1.1}#cs p.fd{font-size:32px}#cs .hit b{font-size:32px}#cs .now b#nn{font-size:24px}#cs .rw>b{font-size:18px}#cs .rw>em{font-size:24px}#cs .rw>small,#cs .cap{font-size:16px}#cs .rw>b>u{font-size:14px}#cs .go{font-size:16px}#gl sup{font-size:14px;line-height:1}
+@media(max-width:1023px){#cs #s0 h1,#cs .sc>h2,#gl .trust h2,#gl h2,#gl .mt h2{font-size:29px}#cs p.fd,#cs .hit b,#cs p#fq,#cs .now b#nn,#cs .rw>em{font-size:22px}#cs .rw>b,#cs .find label,#cs .wh b,#gl .gl span b,#gl .ac>summary,#gl .ev-gap,#gl .ev-gap b,#gl .two span{font-size:17px}#gl .tf dt,#gl .ev-col .big,#gl .two b{font-size:29px}#gl .two .r b{font-size:0}#gl th.c-o{font-size:14px;color:transparent}#gl h3{font-size:22px}}
+@media(min-width:1024px) and (max-height:820px){#cs #s0 h1{font-size:32px}}
+#gl .side{max-width:62ch}
+
+/* the bars above the page join the same scale */
+html body header.site.site.site.site.site nav a:not(.hs-top-cta),html body header.site.site.site.site.site .hs-ask span{font-size:14px!important}html body header.site.site.site.site.site a.hs-top-cta{font-size:16px!important}html body #secnav#secnav#secnav a{font-size:14px!important}html body #secnav#secnav#secnav .sn-label{font:600 14px/1.3 "Inter",sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#4F5B6A!important}
+@media(max-width:1023px){html body header.site.site.site.site.site a.hs-top-cta{font-size:14px!important;padding-left:12px!important;padding-right:12px!important}}

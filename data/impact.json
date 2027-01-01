@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-31T12:12:30+00:00",
+ "updated": "2027-01-01T12:41:45+00:00",
  "source": "GA4 Data API, Cloudflare GraphQL, Search Console API",
  "window": {
   "from": "2026-07-22",
-  "to": "2026-12-31"
+  "to": "2027-01-01"
  },
  "readers": {
   "s30": 214,
@@ -13,10 +13,10 @@
   "bottom": 72
  },
  "raw": {
-  "ga_users": 1000,
-  "sessions": 1095,
-  "pageviews": 1881,
-  "engagement_rate": 40,
+  "ga_users": 1001,
+  "sessions": 1099,
+  "pageviews": 1886,
+  "engagement_rate": 39,
   "avg_engaged_seconds": 27,
   "excluded_datacentre": 194,
   "excluded_cities": [
@@ -28,7 +28,7 @@
   "excluded_is_floor": true
  },
  "arrival": {
-  "direct": 698,
+  "direct": 699,
   "social": 260,
   "search": 40,
   "referral": 4,
@@ -37,59 +37,59 @@
  },
  "machines": {
   "window_days": 7,
-  "ai_fetches": 289,
-  "user_prompted": 10,
+  "ai_fetches": 274,
+  "user_prompted": 14,
   "agents": [
    [
     "OAI-SearchBot",
-    103
-   ],
-   [
-    "Meta-ExternalAgent",
-    71
+    102
    ],
    [
     "Amazonbot",
-    47
+    48
    ],
    [
     "Applebot",
-    32
+    42
+   ],
+   [
+    "Meta-ExternalAgent",
+    42
    ],
    [
     "GPTBot",
-    22
+    21
    ],
    [
     "ChatGPT-User",
-    5
+    9
    ],
    [
     "Claude-User",
     5
    ],
    [
-    "PerplexityBot",
-    2
+    "Bytespider",
+    3
    ],
    [
-    "Bytespider",
+    "PerplexityBot",
     2
    ]
   ],
-  "search_crawlers": 1763,
-  "all_bot_requests": 16201,
-  "human_visits": 17,
-  "google_clicks": 17,
-  "google_impressions": 1971,
+  "search_crawlers": 1783,
+  "all_bot_requests": 15282,
+  "human_visits": 15,
+  "google_clicks": 18,
+  "google_impressions": 2000,
   "google_position": 13.3,
   "pages_indexed": 20,
-  "all_requests": 16201,
-  "cached_requests": 665,
-  "unique_ips": 2255,
+  "all_requests": 15282,
+  "cached_requests": 886,
+  "unique_ips": 2337,
   "agent_days": 7,
   "pages_with_impressions": 44,
-  "gsc_through": "2026-12-28"
+  "gsc_through": "2026-12-29"
  },
  "actions": {
   "cta": {

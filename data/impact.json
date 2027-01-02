@@ -1,24 +1,24 @@
 {
- "updated": "2027-01-01T12:41:45+00:00",
+ "updated": "2027-01-02T11:23:00+00:00",
  "source": "GA4 Data API, Cloudflare GraphQL, Search Console API",
  "window": {
   "from": "2026-07-22",
-  "to": "2027-01-01"
+  "to": "2027-01-02"
  },
  "readers": {
-  "s30": 214,
+  "s30": 215,
   "s60": 120,
   "s120": 95,
   "s240": 82,
-  "bottom": 72
+  "bottom": 73
  },
  "raw": {
-  "ga_users": 1001,
-  "sessions": 1099,
-  "pageviews": 1886,
-  "engagement_rate": 39,
+  "ga_users": 1004,
+  "sessions": 1102,
+  "pageviews": 1888,
+  "engagement_rate": 40,
   "avg_engaged_seconds": 27,
-  "excluded_datacentre": 194,
+  "excluded_datacentre": 195,
   "excluded_cities": [
    "Ashburn",
    "Boardman",
@@ -29,44 +29,44 @@
  },
  "arrival": {
   "direct": 699,
-  "social": 260,
-  "search": 40,
+  "social": 261,
+  "search": 41,
   "referral": 4,
-  "facebook": 167,
+  "facebook": 168,
   "linkedin": 22
  },
  "machines": {
   "window_days": 7,
-  "ai_fetches": 274,
-  "user_prompted": 14,
+  "ai_fetches": 276,
+  "user_prompted": 12,
   "agents": [
    [
     "OAI-SearchBot",
-    102
+    101
    ],
    [
     "Amazonbot",
     48
    ],
    [
-    "Applebot",
-    42
+    "Meta-ExternalAgent",
+    41
    ],
    [
-    "Meta-ExternalAgent",
-    42
+    "Applebot",
+    33
    ],
    [
     "GPTBot",
     21
    ],
    [
-    "ChatGPT-User",
-    9
+    "ClaudeBot",
+    15
    ],
    [
-    "Claude-User",
-    5
+    "ChatGPT-User",
+    10
    ],
    [
     "Bytespider",
@@ -75,21 +75,25 @@
    [
     "PerplexityBot",
     2
+   ],
+   [
+    "Claude-User",
+    2
    ]
   ],
-  "search_crawlers": 1783,
-  "all_bot_requests": 15282,
-  "human_visits": 15,
+  "search_crawlers": 1741,
+  "all_bot_requests": 17416,
+  "human_visits": 17,
   "google_clicks": 18,
-  "google_impressions": 2000,
-  "google_position": 13.3,
+  "google_impressions": 2013,
+  "google_position": 13.4,
   "pages_indexed": 20,
-  "all_requests": 15282,
-  "cached_requests": 886,
-  "unique_ips": 2337,
+  "all_requests": 17416,
+  "cached_requests": 2271,
+  "unique_ips": 2350,
   "agent_days": 7,
   "pages_with_impressions": 44,
-  "gsc_through": "2026-12-29"
+  "gsc_through": "2026-12-30"
  },
  "actions": {
   "cta": {
@@ -126,8 +130,8 @@
  },
  "pages": {
   "home": 1257,
-  "initiative": 268,
-  "season": 131,
+  "initiative": 274,
+  "season": 132,
   "about": 121,
   "other": 105,
   "article": 91,
